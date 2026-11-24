@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mhpmevent24h — Machine Hardware Performance Counter 24 Control, High half — RISC-V Reference</title>
+<meta name="description" content="Machine Hardware Performance Counter 24 Control, High half">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>mhpmevent24h</h1>
+<p class="sub">Machine Hardware Performance Counter 24 Control, High half</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x738</span></td></tr><tr><th>Indirect address</th><td><span class='mono'>0x58</span> (slot 5)</td></tr><tr><th>Privilege mode</th><td>M</td></tr><tr><th>Length</th><td>32</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td>(<a href="../ext/Sm.html">Sm</a> and RV32 and <a href="../ext/Sscofpmf.html">Sscofpmf</a>)</td></tr></table>
+<p>Alias of <code>mhpmevent24</code>[63:32].</p>
+<p>Introduced with the <code>Sscofpmf</code> extension. Prior to that, there was no way to access the upper 32-bits of <code>mhpmevent#<var>hpm_num</var></code>.</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='OF'><td class='mono'>31</td><td class='mono'>OF</td><td><details><summary>computed</summary><pre class='idl'>if (HPM_COUNTER_EN[24]) {
+  return CsrFieldType::RWH;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HPM_COUNTER_EN[24]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>Alias of mhpmevent24.OF.</p><p class='dim small'>Defined by: <a href="../ext/Sscofpmf.html">Sscofpmf</a></p></td></tr>
+<tr id='MINH'><td class='mono'>30</td><td class='mono'>MINH</td><td><details><summary>computed</summary><pre class='idl'>if (HPM_COUNTER_EN[24]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HPM_COUNTER_EN[24]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>Alias of mhpmevent24.MINH.</p><p class='dim small'>Defined by: <a href="../ext/Sscofpmf.html">Sscofpmf</a></p></td></tr>
+<tr id='SINH'><td class='mono'>29</td><td class='mono'>SINH</td><td><details><summary>computed</summary><pre class='idl'>if ((HPM_COUNTER_EN[24]) &amp;&amp; implemented?(ExtensionName::S) &amp;&amp; (CSR[misa].S == 1&#x27;b1)) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if ((HPM_COUNTER_EN[24]) &amp;&amp; implemented?(ExtensionName::S)) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>Alias of mhpmevent24.SINH.</p><p class='dim small'>Defined by: <a href="../ext/Sscofpmf.html">Sscofpmf</a></p></td></tr>
+<tr id='UINH'><td class='mono'>28</td><td class='mono'>UINH</td><td><details><summary>computed</summary><pre class='idl'>if ((HPM_COUNTER_EN[24]) &amp;&amp; implemented?(ExtensionName::U) &amp;&amp; (CSR[misa].U == 1&#x27;b1)) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if ((HPM_COUNTER_EN[24]) &amp;&amp; implemented?(ExtensionName::U)) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>Alias of mhpmevent24.UINH.</p><p class='dim small'>Defined by: <a href="../ext/Sscofpmf.html">Sscofpmf</a></p></td></tr>
+<tr id='VSINH'><td class='mono'>27</td><td class='mono'>VSINH</td><td><details><summary>computed</summary><pre class='idl'>if ((HPM_COUNTER_EN[24]) &amp;&amp; implemented?(ExtensionName::H) &amp;&amp; (CSR[misa].H == 1&#x27;b1)) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if ((HPM_COUNTER_EN[24]) &amp;&amp; implemented?(ExtensionName::H)) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>Alias of mhpmevent24.VSINH.</p><p class='dim small'>Defined by: <a href="../ext/Sscofpmf.html">Sscofpmf</a></p></td></tr>
+<tr id='VUINH'><td class='mono'>26</td><td class='mono'>VUINH</td><td><details><summary>computed</summary><pre class='idl'>if ((HPM_COUNTER_EN[24]) &amp;&amp; implemented?(ExtensionName::H) &amp;&amp; (CSR[misa].H == 1&#x27;b1)) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if ((HPM_COUNTER_EN[24]) &amp;&amp; implemented?(ExtensionName::H)) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>Alias of mhpmevent24.VUINH.</p><p class='dim small'>Defined by: <a href="../ext/Sscofpmf.html">Sscofpmf</a></p></td></tr>
+<tr id='EVENT'><td class='mono'>25-0</td><td class='mono'>EVENT</td><td><details><summary>computed</summary><pre class='idl'>if (HPM_COUNTER_EN[24]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HPM_COUNTER_EN[24]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>High part of event selector for performance counter <code>mhpmcounter24</code>.</p></td></tr>
+</table>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/Zihpm/mhpmevent24h.yaml">spec/std/isa/csr/Zihpm/mhpmevent24h.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

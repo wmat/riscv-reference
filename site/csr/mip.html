@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mip — Machine Interrupt Pending — RISC-V Reference</title>
+<meta name="description" content="Machine Interrupt Pending">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>mip</h1>
+<p class="sub">Machine Interrupt Pending</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x344</span></td></tr><tr><th>Privilege mode</th><td>M</td></tr><tr><th>Length</th><td>MXLEN</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td><a href="../ext/Sm.html">Sm</a></td></tr></table>
+<p>The <code>mie</code> and <code>mip</code> CSRs are MXLEN-bit read/write registers used when the CLINT or PLIC interrupt controllers are present. Note that the CLINT refers to an interrupt controller used by some RISC-V implementations but isn&#x27;t a ratified RISC-V International standard.</p>
+<p>The <code>mip</code> CSR contains information on pending interrupts, while <code>mie</code> is the corresponding CSR containing interrupt enable bits. Interrupt cause number <em>i</em> (as reported in the <code>mcause</code> CSR) corresponds to bit <em>i</em> in both <code>mip</code> and <code>mie</code>. Bits 15:0 are allocated to standard interrupt causes only, while bits 16 and above are designated for platform use.</p>
+<p>NOTE: Interrupts designated for platform use may be designated for custom use at the platform&#x27;s discretion.</p>
+<p>An interrupt <em>i</em> will trap to M-mode (causing the privilege mode to change to M-mode) if all of the following are true:</p>
+<ul><li>either the current privilege mode is M and the MIE bit in the <code>mstatus</code> register is set, or the current privilege mode has less privilege than M-mode;</li><li>bit <em>i</em> is set in both <code>mip</code> and <code>mie</code></li><li>if register <code>mideleg</code> exists, bit <em>i</em> is not set in <code>mideleg</code>.</li></ul>
+<p>These conditions for an interrupt trap to occur must be evaluated in a bounded amount of time from when an interrupt becomes, or ceases to be, pending in <code>mip</code>, and must also be evaluated immediately following the execution of an __x__RET instruction or an explicit write to a CSR on which these interrupt trap conditions expressly depend (including <code>mip</code>, <code>mie</code>, <code>mstatus</code>, and <code>mideleg</code>).</p>
+<p>Interrupts to M-mode take priority over any interrupts to lower privilege modes.</p>
+<p>Each individual bit in register <code>mip</code> may be writable or may be read-only. When bit <em>i</em> in <code>mip</code> is writable, a pending interrupt <em>i</em> can be cleared by writing 0 to this bit. If interrupt <em>i</em> can become pending but bit <em>i</em> in <code>mip</code> is read-only, the implementation must provide some other mechanism for clearing the pending interrupt.</p>
+<p>A bit in <code>mie</code> must be writable if the corresponding interrupt can ever become pending. Bits of <code>mie</code> that are not writable must be read-only zero.</p>
+<p class='admon'><b>Note</b></p>
+<p>The machine-level interrupt registers handle a few root interrupt sources which are assigned a fixed service priority for simplicity, while separate external interrupt controllers can implement a more complex prioritization scheme over a much larger set of interrupts that are then muxed into the machine-level interrupt sources.</p>
+<p>&#x27;&#x27;&#x27;</p>
+<p>The non-maskable interrupt is not made visible via the <code>mip</code> register as its presence is implicitly known when executing the NMI trap handler.</p>
+<p>If supervisor mode is implemented, bits <code>mip</code>.SEIP and <code>mie</code>.SEIE are the interrupt-pending and interrupt-enable bits for supervisor-level external interrupts. SEIP is writable in <code>mip</code>, and may be written by M-mode software to indicate to S-mode that an external interrupt is pending. Additionally, the platform-level interrupt controller may generate supervisor-level external interrupts. Supervisor-level external interrupts are made pending based on the logical-OR of the software-writable SEIP bit and the signal from the external interrupt controller. When <code>mip</code> is read with a CSR instruction, the value of the SEIP bit returned in the <code>rd</code> destination register is the logical-OR of the software-writable bit and the interrupt signal from the interrupt controller, but the signal from the interrupt controller is not used to calculate the value written to SEIP. Only the software-writable SEIP bit participates in the read-modify-write sequence of a CSRRS or CSRRC instruction.</p>
+<p class='admon'><b>Note</b></p>
+<p>For example, if we name the software-writable SEIP bit <code>B</code> and the signal from the external interrupt controller <code>E</code>, then if <code>csrrs t0, mip, t1</code> is executed, <code>t0[9]</code> is written with <code>B || E</code>, then <code>B</code> is written with <code>B || t1[9]</code>. If <code>csrrw t0, mip, t1</code> is executed, then <code>t0[9]</code> is written with <code>B || E</code>, and <code>B</code> is simply written with <code>t1[9]</code>. In neither case does <code>B</code> depend upon <code>E</code>.</p>
+<p>The SEIP field behavior is designed to allow a higher privilege layer to mimic external interrupts cleanly, without losing any real external interrupts. The behavior of the CSR instructions is slightly modified from regular CSR accesses as a result.</p>
+<p>If supervisor mode is implemented, bits <code>mip</code>.STIP and <code>mie</code>.STIE are the interrupt-pending and interrupt-enable bits for supervisor-level timer interrupts. STIP is writable in <code>mip</code>, and may be written by M-mode software to deliver timer interrupts to S-mode.</p>
+<p>If supervisor mode is implemented, bits <code>mip</code>.SSIP and <code>mie</code>.SSIE are the interrupt-pending and interrupt-enable bits for supervisor-level software interrupts. SSIP is writable in <code>mip</code> and may also be set to 1 by a platform-specific interrupt controller.</p>
+<p>&lt;% if ext?(:Sscofpmf) -%&gt; bits <code>mip</code>.LCOFIP and <code>mie</code>.LCOFIE are the interrupt-pending and interrupt-enable bits for local counter-overflow interrupts. LCOFIP is read-write in <code>mip</code> and reflects the occurrence of a local counter-overflow overflow interrupt request resulting from any of the <code>mhpmevent__n__</code>.OF bits being set. &lt;% end -%&gt;</p>
+<p>Multiple simultaneous interrupts destined for M-mode are handled in the following decreasing priority order: MEI, MSI, MTI, SEI, SSI, STI, LCOFI.</p>
+<p class='admon'><b>Note</b></p>
+<p>The machine-level interrupt fixed-priority ordering rules were developed with the following rationale.</p>
+<p>Interrupts for higher privilege modes must be serviced before interrupts for lower privilege modes to support preemption.</p>
+<p>The platform-specific machine-level interrupt sources in bits 16 and above have platform-specific priority, but are typically chosen to have the highest service priority to support very fast local vectored interrupts.</p>
+<p>External interrupts are handled before internal (timer/software) interrupts as external interrupts are usually generated by devices that might require low interrupt service times.</p>
+<p>Software interrupts are handled before internal timer interrupts, because internal timer interrupts are usually intended for time slicing, where time precision is less important, whereas software interrupts are used for inter-processor messaging. Software interrupts can be avoided when high-precision timing is required, or high-precision timer interrupts can be routed via a different interrupt path. Software interrupts are located in the lowest four bits of <code>mip</code> as these are often written by software, and this position allows the use of a single CSR instruction with a five-bit immediate.</p>
+<p>Restricted views of the <code>mip</code> and <code>mie</code> registers appear as the <code>sip</code> and <code>sie</code> registers for supervisor level. If an interrupt is delegated to S-mode by setting a bit in the <code>mideleg</code> register, it becomes visible in the <code>sip</code> register and is maskable using the <code>sie</code> register. Otherwise, the corresponding bits in <code>sip</code> and <code>sie</code> are read-only zero.</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='LCOFIP'><td class='mono'>13</td><td class='mono'>LCOFIP</td><td>RW-H</td><td>0</td><td><b></b><p><strong>Local Counter Overflow Interrupt pending</strong></p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hideleg.LCOFI</code> is set, <code>vsip.LCOFIP</code>, <code>sip.LCOFIP</code>, and <code>mip.LCOFIP</code> are all aliases. &lt;%- end -%&gt;</p>
+<p>When a counter overflow interrupt occurs, a hidden sticky bit is set.</p>
+<p>Software writes 0 to <code>mip.LCOFIP</code> to clear the pending interrupt.</p>
+<p>&lt;% if ext?(:H) %&gt;<em>Aliases</em>&lt;% else %&gt;<em>Alias</em>&lt;% end %&gt;:</p>
+<ul><li><code>sip.LCOFIP</code> when <code>mideleg.LCOFI</code> is set &lt;%- if ext?(:H) -%&gt;</li><li><code>vsip.LCOFIP</code> when <code>hideleg.LCOFI</code> is set &lt;%- end -%&gt;</li></ul><p class='dim small'>Defined by: <a href="../ext/Sscofpmf.html">Sscofpmf</a></p></td></tr>
+<tr id='SGEIP'><td class='mono'>12</td><td class='mono'>SGEIP</td><td>RO-H</td><td>0</td><td><b></b><p><strong>Supervisor Guest External Interrupt Pending</strong></p>
+<p>Read-only summary of any pending Supervisor Guest External Interrupt Pending, i.e.: the logical-OR reduction of the <code>hgeip</code> register.</p>
+<p><em>Alias</em>:</p>
+<ul><li><code>hip.SGEIP</code></li></ul><p class='dim small'>Defined by: <a href="../ext/H.html">H</a></p></td></tr>
+<tr id='MEIP'><td class='mono'>11</td><td class='mono'>MEIP</td><td><details><summary>computed</summary><pre class='idl'>return MEI_INTR_IMPL ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td>0</td><td><b></b><p><strong>Machine External Interrupt Pending</strong></p>
+<p>Reports the current pending state of an M-mode external interrupt.</p>
+<p>MEIP is controlled by the external interrupt controller &lt;% if ext?(:Smaia) %&gt;(AIA) &lt;% end %&gt;. It is not writable by software.</p></td></tr>
+<tr id='VSEIP'><td class='mono'>10</td><td class='mono'>VSEIP</td><td>RO-H</td><td>0</td><td><b></b><p><strong>Virtual Supervisor External Interrupt Pending</strong></p>
+<p>Reports the current pending state of a VS-mode external interrupt.</p>
+<p>This field is the logical OR of <code>hvip.VSEIP</code> and the wire coming from the interrupt controller.</p>
+<p>The field is not writable by software &lt;%- if ext?(:Smaia) -%&gt; (<em>i.e.</em>, unlike the behavior of <code>mip.SEIP</code>/<code>mvip.SEIP</code>, attempted writes to <code>mip.VSEIP</code> do not propagate to <code>hvip.VSEIP</code>) &lt;%- end -%&gt; .</p>
+<p><em>Aliases</em>:</p>
+<ul><li><code>hip.VSEIP</code></li><li><code>vsip.SEIP</code> when <code>hideleg.VSEI</code> is set</li></ul><p class='dim small'>Defined by: <a href="../ext/H.html">H</a></p></td></tr>
+<tr id='SEIP'><td class='mono'>9</td><td class='mono'>SEIP</td><td><details><summary>computed</summary><pre class='idl'>return SEI_INTR_IMPL ? CsrFieldType::RWH : CsrFieldType::RO;</pre></details></td><td>0</td><td><b></b><p><strong>Supervisor External Interrupt Pending</strong></p>
+<p>Reports the current pending state of an (H)S-mode external interrupt.</p>
+<p>This field has two parts: a software-writable shadow value and a wire from the interrupt controller. The value presented to software in the bit on a CSR read is the logical OR of the software-writable value and the interrupt controller value. When software writes this bit, only the shadow value is updated (the interrupt controller is not notified of the write).</p>
+<p>&lt;%- if ext?(:Smaia) -%&gt; The software-writable shadow value is aliased in <code>mvip.SEIP</code> (<code>Smaia</code> extension). &lt;%- end -%&gt;</p>
+<p><em>Alias</em>:</p>
+<ul><li><code>sip.SEIP</code> when <code>mideleg.SEI</code> is set (though <code>sip.SEIP</code> is read-only)</li></ul><p class='dim small'>Defined by: <a href="../ext/S.html">S</a></p></td></tr>
+<tr id='MTIP'><td class='mono'>7</td><td class='mono'>MTIP</td><td><details><summary>computed</summary><pre class='idl'>return MTI_INTR_IMPL ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td>0</td><td><b></b><p><strong>Machine Timer Interrupt Pending</strong></p>
+<p>Reports the current pending state of an M-mode timer interrupt.</p>
+<p>Bit is controlled by the timer device (using <code>mtimecmp</code>), and is not writable.</p></td></tr>
+<tr id='VSTIP'><td class='mono'>6</td><td class='mono'>VSTIP</td><td>RO-H</td><td>0</td><td><b></b><p><strong>Virtual Supervisor Timer Interrupt Pending</strong></p>
+<p>Reports the current pending state of a VS-mode timer interrupt &lt;%- if ext?(:Sstc) -%&gt; , which is normally controlled by the <code>vstimecmp</code> CSR, but can also be injected by the hypervisor through <code>hvip.VSTIP</code>. &lt;%- else -%&gt; , which is generated by M-mode and/or HS-mode software by writing to <code>hvip.VSTIP</code>. &lt;%- end -%&gt;</p>
+<p>&lt;%-if ext?(:Sstc) -%&gt; When <code>menvcfg.STCE</code> is set (enabling the <code>Sstc</code> extension), <code>mip.VSTIP</code> is the logical OR of <code>hvip.VSTIP</code> and the VS-level interrupt signal generated by the timer device (controlled by the value of <code>vstimecmp</code>).</p>
+<p>When <code>menvcfg.STCE</code> is clear (disabling the <code>Sstc</code> extension), <code>mip.VSTIP</code> is exactly the value of <code>hvip.VSTIP</code>. &lt;%- end -%&gt;</p>
+<p><code>mip.VSTIP</code> is never writable. If VS-mode software wants to clear the bit, it must do so &lt;%- if ext?(:Sstc) -%&gt; by writing the <code>vstimecmp</code> register or &lt;%- end -%&gt; by calling into the hypervisor (which can then clear <code>hvip.VSTIP</code>).</p>
+<p><em>Aliases</em>:</p>
+<ul><li><code>hip.VSTIP</code></li><li><code>vsip.STIP</code> when <code>hideleg.VSTI</code> is set</li><li><code>hvip.VSTIP</code> &lt;% if ext?(:Sstc) %&gt;when <code>menvcfg.STCE</code> is clear&lt;% end %&gt; (though <code>hvip.VSTIP</code> is writable)</li></ul><p class='dim small'>Defined by: <a href="../ext/H.html">H</a></p></td></tr>
+<tr id='STIP'><td class='mono'>5</td><td class='mono'>STIP</td><td><details><summary>computed</summary><pre class='idl'>return STI_INTR_IMPL ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td>0</td><td><b></b><p><strong>Supervisor Timer Interrupt Pending</strong></p>
+<p>Reports the current pending state of an (H)S-mode timer interrupt &lt;%- if ext?(:Sstc) -%&gt; , which is normally controlled by the <code>stimecmp</code> CSR. &lt;%- else -%&gt; , which is generated by software by writing to <code>mip.STIP</code>&lt;% if ext?(:Smaia) %&gt;or its alias <code>mvip.STIP</code>&lt;% end %&gt;. &lt;%- end -%&gt;</p>
+<p>&lt;%-if ext?(:Sstc) -%&gt; When <code>menvcfg.STCE</code> is set, <code>mip.STIP</code> is RO-H, and is completely controlled by the timer interrupt device (using <code>stimecmp</code>).</p>
+<p>When <code>menvcfg.STCE</code> is clear, <code>mip.STIP</code> is RW, and M-mode software may write the bit to inject a Supervisor Timer Interrupt. &lt;%- end -%&gt;</p>
+<p>&lt;% if ext?(:Smaia) %&gt;<em>Aliases</em>&lt;% else %&gt;<em>Alias</em>&lt;% end %&gt;:</p>
+<ul><li><code>sip.STIP</code> when <code>mideleg.STI</code> is set (though <code>sip.STIP</code> is a read-only view) &lt;%- if ext?(:Smaia) -%&gt;</li><li><code>mvip.STIP</code> when when <code>menvcfg.STCE</code> is clear &lt;%- end -%&gt;</li></ul><p class='dim small'>Defined by: <a href="../ext/S.html">S</a></p></td></tr>
+<tr id='MSIP'><td class='mono'>3</td><td class='mono'>MSIP</td><td><details><summary>computed</summary><pre class='idl'>return MSI_INTR_IMPL ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td>0</td><td><b></b><p><strong>Machine Software Interrupt Pending</strong></p>
+<p>Interrupt-pending bit for machine-level software interrupts. MSIP is read-only in mip, and is written by accesses to memory-mapped control registers, which are used to provide machine-level interprocessor interrupts.</p>
+<p>&lt;%- if ext?(:Smaia) -%&gt; With AIA/IMSIC, IPIs are delivered as external interrupts. As a result, this bit is unused and hardwired to 0. &lt;%- end -%&gt;</p></td></tr>
+<tr id='VSSIP'><td class='mono'>2</td><td class='mono'>VSSIP</td><td>RW</td><td>0</td><td><b></b><p><strong>Virtual Supervisor Software Interrupt Pending</strong></p>
+<p>Reports the current pending state of a VS-mode software interrupt, which is generated by writing to this field.</p>
+<p>&lt;%- if ext?(:Smaia) -%&gt; When using AIA/IMSIC, IPIs are expected to be delivered as external interrupts and VSSIP is not backed by any hardware update (aside from any aliased writes). However, VSSIP is still writable by M-mode software and, when written, can be used to generate a VS-mode Software Interrupt. &lt;%- end -%&gt;</p>
+<p><em>Aliases</em>:</p>
+<ul><li><code>hip.VSSIP</code></li><li><code>hvip.VSSIP</code></li><li><code>vsip.SSIP</code> when <code>hideleg.VSSI</code> is set</li></ul><p class='dim small'>Defined by: <a href="../ext/H.html">H</a></p></td></tr>
+<tr id='SSIP'><td class='mono'>1</td><td class='mono'>SSIP</td><td><details><summary>computed</summary><pre class='idl'>return SSI_INTR_IMPL ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td>0</td><td><b></b><p><strong>Supervisor Software Interrupt Pending</strong></p>
+<p>Reports the current pending state of an (H)S-mode software interrupt, which is generated by writing to this field.</p>
+<p>&lt;%- if ext?(:Smaia) -%&gt; When using AIA/IMSIC, IPIs are expected to be delivered as external interrupts and SSIP is not backed by any hardware update (aside from any aliasing effects). However, SSIP is still writable by M-mode software and, when written, can be used to generate an S-mode Software Interrupt. &lt;%- end -%&gt;</p>
+<p>&lt;% if ext?(:Smaia) %&gt;<em>Aliases</em>&lt;% else %&gt;<em>Alias</em>&lt;% end %&gt;:</p>
+<ul><li><code>sip.SSIP</code> when <code>mideleg.SSI</code> is set &lt;%- if ext?(:Smaia) -%&gt;</li><li><code>mvip.SSIP</code> &lt;%- end -%&gt;</li></ul><p class='dim small'>Defined by: <a href="../ext/S.html">S</a></p></td></tr>
+</table>
+<h2>Software Read</h2><pre class='idl'># OR in the hidden smode external interrupt
+return
+  $bits(CSR[mip])
+  | ((CSR[misa].S == 1&#x27;b1 &amp;&amp; pending_smode_external_interrupt)
+       ? 10&#x27;h200
+       : 0);</pre>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/mip.yaml">spec/std/isa/csr/mip.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

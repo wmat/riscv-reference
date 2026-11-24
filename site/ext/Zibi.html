@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zibi extension — RISC-V Reference</title>
+<meta name="description" content="Branch with Immediate">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>Zibi</h1>
+<p class="sub">Branch with Immediate</p>
+<table class='ops'><tr><th>Version</th><th>State</th><th>Ratified</th></tr><tr><td>0.7.0</td><td>frozen</td><td></td></tr></table>
+<p>The Zibi extension adds conditional branch instructions that compare an integer register with a small immediate constant.</p>
+<p>Existing conditional branch instructions, such as <code>beq</code> and <code>bne</code>, compare two integer registers. When a branch compares against a constant, software must otherwise materialize that constant in an integer register before branching, which can increase register pressure and potentially cause register spills and reloads.</p>
+<p>The <code>beqi</code> and <code>bnei</code> instructions use the B-type instruction format. The instruction bits that would otherwise carry <em>rs2</em> in a B-type branch carry a 5-bit <em>cimm</em> field. All <em>cimm</em> encodings are valid: the <em>cimm</em> field is not sign-extended; it decodes to an XLEN-bit comparison constant where <code>cimm=0</code> encodes the value -1, and <code>cimm</code> values 1 through 31 encode the corresponding positive integer values 1 through 31.</p>
+<h2>Instructions (2)</h2><ul class='idx'><li><a href="../inst/beqi.html">beqi</a>: Branch if equal immediate</li><li><a href="../inst/bnei.html">bnei</a>: Branch if not equal immediate</li></ul>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zve32x extension — RISC-V Reference</title>
+<meta name="description" content="Vector Extension for Minimal Vector Register Length of 32 Bits">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>Zve32x</h1>
+<p class="sub">Vector Extension for Minimal Vector Register Length of 32 Bits</p>
+<table class='ops'><tr><th>Version</th><th>State</th><th>Ratified</th></tr><tr><td>1.0.0</td><td>ratified</td><td>2021-11</td></tr></table>
+<p>The Zve32x extension provides support for vector integer operations with a maximum element width (ELEN) of 32 bits. This is a base embedded vector extension that excludes floating-point vector operations.</p>
+<p>Zve32x includes:</p>
+<ul><li>All vector load and store instructions</li><li>All vector integer instructions</li><li>All vector fixed-point arithmetic instructions</li><li>All vector mask instructions</li><li>All vector permutation instructions</li><li>Vector integer reduction instructions</li></ul>
+<p>Zve32x excludes all vector floating-point instructions and does not require implementation of the F extension.</p>
+<p>This extension is intended for embedded processors that need vector operations but do not require floating-point support.</p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

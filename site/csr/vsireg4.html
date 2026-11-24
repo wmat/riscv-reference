@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vsireg4 — Virtual Supervisor Indirect Register Alias 4 — RISC-V Reference</title>
+<meta name="description" content="Virtual Supervisor Indirect Register Alias 4">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>vsireg4</h1>
+<p class="sub">Virtual Supervisor Indirect Register Alias 4</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x255</span></td></tr><tr><th>Virtual address</th><td><span class='mono'>0x255</span></td></tr><tr><th>Privilege mode</th><td>VS</td></tr><tr><th>Length</th><td>VSXLEN</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td>(<a href="../ext/H.html">H</a> and (<a href="../ext/Smcsrind.html">Smcsrind</a> or <a href="../ext/Sscsrind.html">Sscsrind</a>))</td></tr></table>
+<p>The <code>vsireg4</code> CSR is one of several alias registers used to indirectly access virtual supervisor-level CSRs in VS-mode or VU-mode.</p>
+<p>The register addressed by <code>vsireg4</code> is selected by the current value of the <code>vsiselect</code> CSR.</p>
+<p>The alias mechanism allows indirect CSR access, which helps in virtualization and future extensibility.</p>
+<p>A virtual instruction exception is raised for attempts from VS-mode or VU-mode to directly access <code>vsiselect</code> or <code>vsireg4</code>, or from VU-mode to access <code>siselect</code> or <code>siregX</code>.</p>
+<p>The behavior of accesses to <code>vsireg4</code> when <code>vsiselect</code> holds a value that is not implemented at the HS level is UNSPECIFIED.</p>
+<p>Implementations are recommended to raise an illegal instruction exception for accesses to unimplemented targets via <code>vsireg4</code>.</p>
+<p>The width of <code>vsireg4</code> is always the current <code>XLEN</code>, not <code>VSXLEN</code>. For example, if <code>HSXLEN = 64</code> and <code>VSXLEN = 32</code>, then <code>vsireg4</code> is 64 bits wide when accessed from HS-mode (RV64), but 32 bits when accessed from VS-mode (RV32).</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='VALUE'><td class='mono'><span class='dim'>RV32</span> 31-0<br><span class='dim'>RV64</span> 63-0</td><td class='mono'>VALUE</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b>Indirectly Selected Register Value</b><p>The data read or written based on the currently selected <code>vsiselect</code> value.</p></td></tr>
+</table>
+<h2>Software Read</h2><pre class='idl'>Csr handle = indirect_csr_lookup(PrivilegeMode::VS, CSR[vsiselect].VALUE, 4);
+if (!handle.valid) {
+  unimplemented_csr($encoding);
+}
+return csr_sw_read(handle);</pre>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/Smcsrind/vsireg4.yaml">spec/std/isa/csr/Smcsrind/vsireg4.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

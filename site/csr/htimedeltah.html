@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>htimedeltah — Hypervisor time delta, upper half — RISC-V Reference</title>
+<meta name="description" content="Hypervisor time delta, upper half">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>htimedeltah</h1>
+<p class="sub">Hypervisor time delta, upper half</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x615</span></td></tr><tr><th>Privilege mode</th><td>S</td></tr><tr><th>Length</th><td>32</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td>(RV32 and <a href="../ext/H.html">H</a>)</td></tr></table>
+<p>Upper half of the <code>htimedelta</code> CSR.</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='DELTA'><td class='mono'>31-0</td><td class='mono'>DELTA</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>Signed delta</p></td></tr>
+</table>
+<h2>Software Read</h2><pre class='idl'>return CSR[htimedelta].DELTA[63:32];</pre>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/H/htimedeltah.yaml">spec/std/isa/csr/H/htimedeltah.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

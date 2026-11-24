@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mnstatus — Machine NMI Status — RISC-V Reference</title>
+<meta name="description" content="Machine NMI Status">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>mnstatus</h1>
+<p class="sub">Machine NMI Status</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x744</span></td></tr><tr><th>Privilege mode</th><td>M</td></tr><tr><th>Length</th><td>MXLEN</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td><a href="../ext/Smrnmi.html">Smrnmi</a></td></tr></table>
+<p>The mnstatus register tracks and controls the hart&#x27;s current NMI operating state.</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='MNPP'><td class='mono'>12-11</td><td class='mono'>MNPP</td><td>RW-H</td><td>UNDEFINED_LEGAL</td><td><b></b><p>M-mode NMI Previous Privilege.</p>
+<p>Written by hardware in two cases:</p>
+<ul><li>Written with the prior nominal privilege level when entering M-mode NMI from an exception/interrupt.</li><li>Written with 0 when executing an <code>mnret</code> instruction to return from a double exception / NMI in M-mode.</li></ul>
+<p>Can also be written by software without immediate side-effect.</p>
+<p>Affects execution in two cases:</p>
+<ul><li>On a return from a double exception / NMI from M-mode, the machine will enter the privilege level stored in MNPP before clearing the field.</li><li>When <code>mnstatus.MNPRV</code> is set, loads and stores behave as if the current privilege level were MNPP.</li></ul></td></tr>
+<tr id='MNPELP'><td class='mono'>9</td><td class='mono'>MNPELP</td><td>RW-H</td><td>UNDEFINED_LEGAL</td><td><b></b><p>M-mode NMI Previous Expected Landing Pad state.</p>
+<p>Defined by the Zicfilp extension. Holds the previous Expected Landing Pad (ELP) state when entering M-mode NMI.</p><p class='dim small'>Defined by: <a href="../ext/Zicfilp.html">Zicfilp</a></p></td></tr>
+<tr id='MNPV'><td class='mono'>7</td><td class='mono'>MNPV</td><td>RW-H</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Machine Previous NMI Virtualization mode</strong></p>
+<p>Written with the prior virtualization mode when entering M-mode from an exception/interrupt. When returning via an MRET instruction, the virtualization mode becomes the value of MPV unless MPP=3, in which case the virtualization mode is always 0. Can also be written by software.</p><p class='dim small'>Defined by: <a href="../ext/H.html">H</a></p></td></tr>
+<tr id='NMIE'><td class='mono'>3</td><td class='mono'>NMIE</td><td>RW-H</td><td>0</td><td><b></b><p><strong>M-mode NMI Enable</strong></p>
+<p>Written by hardware in two cases:</p>
+<ul><li>Written with the value 0 when entering M-mode NMI.</li><li>Written with the value 0 when entering M-mode double trap.</li></ul>
+<p>Written by software in one case only:</p>
+<ul><li>The NMIE is 0 on reset for boot code to initialize system to service NMIs. Once SW writes NMIE to 1, it cannot be changed anymore by SW.</li></ul>
+<p>Affects execution by:</p>
+<ul><li>When 0, all non-maskable interrupts and exceptions are disabled when the current privilege level is M.</li><li>When 1, NMI or double trap is possible.</li></ul></td></tr>
+</table>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/Smrnmi/mnstatus.yaml">spec/std/isa/csr/Smrnmi/mnstatus.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

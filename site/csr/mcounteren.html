@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mcounteren — Machine Counter Enable — RISC-V Reference</title>
+<meta name="description" content="Machine Counter Enable">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>mcounteren</h1>
+<p class="sub">Machine Counter Enable</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x306</span></td></tr><tr><th>Privilege mode</th><td>M</td></tr><tr><th>Length</th><td>32</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td><a href="../ext/U.html">U</a></td></tr></table>
+<p>The counter-enable <code>mcounteren</code> register is a 32-bit register that controls the availability of the hardware performance-monitoring counters to &lt;%- if ext?(:S) -%&gt; S-mode &lt;%- elsif ext?(:U) -%&gt; U-mode &lt;%- else -%&gt; the next-lower privileged mode &lt;%- end -%&gt; .</p>
+<p>The settings in this register only control accessibility. The act of reading or writing this register does not affect the underlying counters, which continue to increment even when not accessible.</p>
+<p>When the CY, TM, IR, or HPMn bit in the mcounteren register is clear, attempts to read the <code>cycle</code>, <code>time</code>, <code>instret</code>, or <code>hpmcountern</code> register while executing in &lt;%- if ext?(:S) -%&gt; S-mode &lt;%- elsif ext?(:U) -%&gt; U-mode &lt;%- else -%&gt; S-mode or U-mode &lt;%- end -%&gt; will cause an <code>IllegalInstruction</code> exception. When one of these bits is set, access to the corresponding register is permitted in &lt;%- if ext?(:S) -%&gt; S-mode &lt;%- elsif ext?(:U) -%&gt; U-mode &lt;%- else -%&gt; the next implemented privilege mode (S-mode if implemented, otherwise U-mode). &lt;%- end -%&gt;</p>
+<p class='admon'><b>Note</b></p>
+<p>The counter-enable bits support two common use cases with minimal hardware. For harts that do not need high-performance timers and counters, machine-mode software can trap accesses and implement all features in software. For harts that need high-performance timers and counters but are not concerned with obfuscating the underlying hardware counters, the counters can be directly exposed to lower privilege modes.</p>
+<p>The <code>cycle</code>, <code>instret</code>, and <code>hpmcountern</code> CSRs are read-only shadows of <code>mcycle</code>, <code>minstret</code>, and <code>mhpmcounter n</code>, respectively. The <code>time</code> CSR is a read-only shadow of the memory-mapped <code>mtime</code> register. &lt;%- if possible_xlens.include?(32) -%&gt; Analogously, on RV32I the <code>cycleh</code>, <code>instreth</code> and <code>hpmcounternh</code> CSRs are read-only shadows of <code>mcycleh</code>, <code>minstreth</code> and <code>mhpmcounternh</code>, respectively. On RV32I the <code>timeh</code> CSR is a read-only shadow of the upper 32 bits of the memory-mapped <code>mtime</code> register, while time shadows only the lower 32 bits of <code>mtime</code>. &lt;%- end -%&gt;</p>
+<p class='admon'><b>Note</b></p>
+<p>Implementations can convert reads of the <code>time</code> and <code>timeh</code> CSRs into loads to the memory-mapped <code>mtime</code> register, or emulate this functionality on behalf of less-privileged modes in M-mode software.</p>
+<p>&lt;%- if !ext?(:U) -%&gt; In harts with U-mode, the <code>mcounteren</code> CSR must be implemented, but all fields are WARL and may be read-only zero, indicating reads to the corresponding counter will cause an <code>IllegalInstruction</code> exception when executing in a less-privileged mode. In harts without U-mode, the <code>mcounteren</code> register should not exist. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt;</p>
+<p>The <code>cycle</code>, <code>instret</code>, and <code>hpmcountern</code> CSRs can also be made available to U-mode through the <code>scounteren</code> CSR &lt;%- if ext?(:H) -%&gt; and to VS-mode and/or VU-mode through <code>hcounteren</code> &lt;%- end -%&gt; . &lt;%- end -%&gt; &lt;%- if ext?(:Smcdeleg) -%&gt;</p>
+<p>When the Smcdeleg/Ssccfg extensions are enabled (<code>menvcfg.CDE</code>=1), <code>mcounteren</code> further allows M-mode to delegate select counters to S-mode. When a counter <em>i</em> is delegated (<code>mcounteren</code>[<em>i</em>]=1 and <code>menvcfg.CDE</code>=1), the register state associated with counter <em>i</em> can be read or written via <code>sireg*</code>, while <code>siselect</code> holds 0x40+<em>i</em>. &lt;%- end -%&gt;</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='HPM31'><td class='mono'>31</td><td class='mono'>HPM31</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[31]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[31]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter31</code> CSR (an alias of <code>mhpmcounter31</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM31</code> is also set, <code>hpmcounter31</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM31</code> is also set, <code>hpmcounter31</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM31</code> &amp;&amp; <code>scounteren.HPM31</code> are both set, <code>hpmcounter31</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='HPM30'><td class='mono'>30</td><td class='mono'>HPM30</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[30]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[30]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter30</code> CSR (an alias of <code>mhpmcounter30</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM30</code> is also set, <code>hpmcounter30</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM30</code> is also set, <code>hpmcounter30</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM30</code> &amp;&amp; <code>scounteren.HPM30</code> are both set, <code>hpmcounter30</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='HPM29'><td class='mono'>29</td><td class='mono'>HPM29</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[29]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[29]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter29</code> CSR (an alias of <code>mhpmcounter29</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM29</code> is also set, <code>hpmcounter29</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM29</code> is also set, <code>hpmcounter29</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM29</code> &amp;&amp; <code>scounteren.HPM29</code> are both set, <code>hpmcounter29</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='HPM28'><td class='mono'>28</td><td class='mono'>HPM28</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[28]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[28]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter28</code> CSR (an alias of <code>mhpmcounter28</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM28</code> is also set, <code>hpmcounter28</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM28</code> is also set, <code>hpmcounter28</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM28</code> &amp;&amp; <code>scounteren.HPM28</code> are both set, <code>hpmcounter28</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='HPM27'><td class='mono'>27</td><td class='mono'>HPM27</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[27]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[27]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter27</code> CSR (an alias of <code>mhpmcounter27</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM27</code> is also set, <code>hpmcounter27</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM27</code> is also set, <code>hpmcounter27</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM27</code> &amp;&amp; <code>scounteren.HPM27</code> are both set, <code>hpmcounter27</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='HPM26'><td class='mono'>26</td><td class='mono'>HPM26</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[26]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[26]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter26</code> CSR (an alias of <code>mhpmcounter26</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM26</code> is also set, <code>hpmcounter26</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM26</code> is also set, <code>hpmcounter26</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM26</code> &amp;&amp; <code>scounteren.HPM26</code> are both set, <code>hpmcounter26</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='HPM25'><td class='mono'>25</td><td class='mono'>HPM25</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[25]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[25]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter25</code> CSR (an alias of <code>mhpmcounter25</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM25</code> is also set, <code>hpmcounter25</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM25</code> is also set, <code>hpmcounter25</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM25</code> &amp;&amp; <code>scounteren.HPM25</code> are both set, <code>hpmcounter25</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='HPM24'><td class='mono'>24</td><td class='mono'>HPM24</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[24]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[24]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter24</code> CSR (an alias of <code>mhpmcounter24</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM24</code> is also set, <code>hpmcounter24</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM24</code> is also set, <code>hpmcounter24</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM24</code> &amp;&amp; <code>scounteren.HPM24</code> are both set, <code>hpmcounter24</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='HPM23'><td class='mono'>23</td><td class='mono'>HPM23</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[23]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[23]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter23</code> CSR (an alias of <code>mhpmcounter23</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM23</code> is also set, <code>hpmcounter23</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM23</code> is also set, <code>hpmcounter23</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM23</code> &amp;&amp; <code>scounteren.HPM23</code> are both set, <code>hpmcounter23</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='HPM22'><td class='mono'>22</td><td class='mono'>HPM22</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[22]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[22]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter22</code> CSR (an alias of <code>mhpmcounter22</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM22</code> is also set, <code>hpmcounter22</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM22</code> is also set, <code>hpmcounter22</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM22</code> &amp;&amp; <code>scounteren.HPM22</code> are both set, <code>hpmcounter22</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='HPM21'><td class='mono'>21</td><td class='mono'>HPM21</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[21]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[21]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter21</code> CSR (an alias of <code>mhpmcounter21</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM21</code> is also set, <code>hpmcounter21</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM21</code> is also set, <code>hpmcounter21</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM21</code> &amp;&amp; <code>scounteren.HPM21</code> are both set, <code>hpmcounter21</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='HPM20'><td class='mono'>20</td><td class='mono'>HPM20</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[20]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[20]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter20</code> CSR (an alias of <code>mhpmcounter20</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM20</code> is also set, <code>hpmcounter20</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM20</code> is also set, <code>hpmcounter20</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM20</code> &amp;&amp; <code>scounteren.HPM20</code> are both set, <code>hpmcounter20</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='HPM19'><td class='mono'>19</td><td class='mono'>HPM19</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[19]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[19]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter19</code> CSR (an alias of <code>mhpmcounter19</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM19</code> is also set, <code>hpmcounter19</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM19</code> is also set, <code>hpmcounter19</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM19</code> &amp;&amp; <code>scounteren.HPM19</code> are both set, <code>hpmcounter19</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='HPM18'><td class='mono'>18</td><td class='mono'>HPM18</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[18]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[18]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter18</code> CSR (an alias of <code>mhpmcounter18</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM18</code> is also set, <code>hpmcounter18</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM18</code> is also set, <code>hpmcounter18</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM18</code> &amp;&amp; <code>scounteren.HPM18</code> are both set, <code>hpmcounter18</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='HPM17'><td class='mono'>17</td><td class='mono'>HPM17</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[17]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[17]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter17</code> CSR (an alias of <code>mhpmcounter17</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM17</code> is also set, <code>hpmcounter17</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM17</code> is also set, <code>hpmcounter17</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM17</code> &amp;&amp; <code>scounteren.HPM17</code> are both set, <code>hpmcounter17</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='HPM16'><td class='mono'>16</td><td class='mono'>HPM16</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[16]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[16]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter16</code> CSR (an alias of <code>mhpmcounter16</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM16</code> is also set, <code>hpmcounter16</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM16</code> is also set, <code>hpmcounter16</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM16</code> &amp;&amp; <code>scounteren.HPM16</code> are both set, <code>hpmcounter16</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='HPM15'><td class='mono'>15</td><td class='mono'>HPM15</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[15]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[15]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter15</code> CSR (an alias of <code>mhpmcounter15</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM15</code> is also set, <code>hpmcounter15</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM15</code> is also set, <code>hpmcounter15</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM15</code> &amp;&amp; <code>scounteren.HPM15</code> are both set, <code>hpmcounter15</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='HPM14'><td class='mono'>14</td><td class='mono'>HPM14</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[14]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[14]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter14</code> CSR (an alias of <code>mhpmcounter14</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM14</code> is also set, <code>hpmcounter14</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM14</code> is also set, <code>hpmcounter14</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM14</code> &amp;&amp; <code>scounteren.HPM14</code> are both set, <code>hpmcounter14</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='HPM13'><td class='mono'>13</td><td class='mono'>HPM13</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[13]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[13]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter13</code> CSR (an alias of <code>mhpmcounter13</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM13</code> is also set, <code>hpmcounter13</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM13</code> is also set, <code>hpmcounter13</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM13</code> &amp;&amp; <code>scounteren.HPM13</code> are both set, <code>hpmcounter13</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='HPM12'><td class='mono'>12</td><td class='mono'>HPM12</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[12]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[12]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter12</code> CSR (an alias of <code>mhpmcounter12</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM12</code> is also set, <code>hpmcounter12</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM12</code> is also set, <code>hpmcounter12</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM12</code> &amp;&amp; <code>scounteren.HPM12</code> are both set, <code>hpmcounter12</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='HPM11'><td class='mono'>11</td><td class='mono'>HPM11</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[11]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[11]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter11</code> CSR (an alias of <code>mhpmcounter11</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM11</code> is also set, <code>hpmcounter11</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM11</code> is also set, <code>hpmcounter11</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM11</code> &amp;&amp; <code>scounteren.HPM11</code> are both set, <code>hpmcounter11</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='HPM10'><td class='mono'>10</td><td class='mono'>HPM10</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[10]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[10]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter10</code> CSR (an alias of <code>mhpmcounter10</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM10</code> is also set, <code>hpmcounter10</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM10</code> is also set, <code>hpmcounter10</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM10</code> &amp;&amp; <code>scounteren.HPM10</code> are both set, <code>hpmcounter10</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='HPM9'><td class='mono'>9</td><td class='mono'>HPM9</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[9]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[9]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter9</code> CSR (an alias of <code>mhpmcounter9</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM9</code> is also set, <code>hpmcounter9</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM9</code> is also set, <code>hpmcounter9</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM9</code> &amp;&amp; <code>scounteren.HPM9</code> are both set, <code>hpmcounter9</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='HPM8'><td class='mono'>8</td><td class='mono'>HPM8</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[8]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[8]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter8</code> CSR (an alias of <code>mhpmcounter8</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM8</code> is also set, <code>hpmcounter8</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM8</code> is also set, <code>hpmcounter8</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM8</code> &amp;&amp; <code>scounteren.HPM8</code> are both set, <code>hpmcounter8</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='HPM7'><td class='mono'>7</td><td class='mono'>HPM7</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[7]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[7]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter7</code> CSR (an alias of <code>mhpmcounter7</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM7</code> is also set, <code>hpmcounter7</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM7</code> is also set, <code>hpmcounter7</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM7</code> &amp;&amp; <code>scounteren.HPM7</code> are both set, <code>hpmcounter7</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='HPM6'><td class='mono'>6</td><td class='mono'>HPM6</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[6]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[6]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter6</code> CSR (an alias of <code>mhpmcounter6</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM6</code> is also set, <code>hpmcounter6</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM6</code> is also set, <code>hpmcounter6</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM6</code> &amp;&amp; <code>scounteren.HPM6</code> are both set, <code>hpmcounter6</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='HPM5'><td class='mono'>5</td><td class='mono'>HPM5</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[5]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[5]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter5</code> CSR (an alias of <code>mhpmcounter5</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM5</code> is also set, <code>hpmcounter5</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM5</code> is also set, <code>hpmcounter5</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM5</code> &amp;&amp; <code>scounteren.HPM5</code> are both set, <code>hpmcounter5</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='HPM4'><td class='mono'>4</td><td class='mono'>HPM4</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[4]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[4]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter4</code> CSR (an alias of <code>mhpmcounter4</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM4</code> is also set, <code>hpmcounter4</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM4</code> is also set, <code>hpmcounter4</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM4</code> &amp;&amp; <code>scounteren.HPM4</code> are both set, <code>hpmcounter4</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='HPM3'><td class='mono'>3</td><td class='mono'>HPM3</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[3]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[3]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>hpmcounter3</code> CSR (an alias of <code>mhpmcounter3</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.HPM3</code> is also set, <code>hpmcounter3</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.HPM3</code> is also set, <code>hpmcounter3</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM3</code> &amp;&amp; <code>scounteren.HPM3</code> are both set, <code>hpmcounter3</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='IR'><td class='mono'>2</td><td class='mono'>IR</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[2]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[2]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>instret</code> CSR (an alias of <code>minstret</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.IR</code> is also set, <code>instret</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.IR</code> is also set, <code>instret</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.IR</code> &amp;&amp; <code>scounteren.IR</code> are both set, <code>instret</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+<tr id='TM'><td class='mono'>1</td><td class='mono'>TM</td><td>RO</td><td>0</td><td><b></b><p>Placeholder for delegating <code>time</code> to less-privileged modes; however, since <code>time</code> is memory-mapped rather than a CSR, this field is always read-only zero.</p></td></tr>
+<tr id='CY'><td class='mono'>0</td><td class='mono'>CY</td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[0]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (MCOUNTENABLE_EN[0]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When set, the <code>cycle</code> CSR (an alias of <code>mcycle</code>) is accessible to &lt;%- if ext?(:S) -%&gt; S-mode. &lt;%- else -%&gt; U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:S) -%&gt; When <code>scounteren.CY</code> is also set, <code>cycle</code> is further accessible to U-mode. &lt;%- end -%&gt;</p>
+<p>&lt;%- if ext?(:H) -%&gt; When <code>hcounteren.CY</code> is also set, <code>cycle</code> is further accessible to VS-mode.</p>
+<p>When <code>hcounteren.CY</code> &amp;&amp; <code>scounteren.CY</code> are both set, <code>cycle</code> is further accessible to VU-mode. &lt;%- end -%&gt;</p></td></tr>
+</table>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/I/mcounteren.yaml">spec/std/isa/csr/I/mcounteren.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

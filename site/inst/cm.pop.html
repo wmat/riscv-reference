@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cm.pop — Destroy function call stack frame — RISC-V Reference</title>
+<meta name="description" content="Destroy function call stack frame">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>cm.pop</h1>
+<p class="sub">Destroy function call stack frame</p>
+<p>Destroys a stack frame: load <code>ra</code> and 0 to 12 saved registers from the stack frame, deallocate the stack frame. This instruction pops (loads) the registers in <code>reg_list</code> from stack memory, and then adjusts the stack pointer by <code>stack_adj</code>.</p>
+<p>Restrictions on stack_adj:</p>
+<ul><li>it must be enough to store all of the listed registers</li><li>it must be a multiple of 16 (bytes):</li><li>for RV32 the allowed values are: 16, 32, 48, 64, 80, 96, 112</li><li>for RV64 the allowed values are: 16, 32, 48, 64, 80, 96, 112, 128, 144, 160</li></ul>
+<p class="meta"><b>Defined by:</b> <a href="../ext/Zcmp.html">Zcmp</a> &nbsp;·&nbsp; <b>Category:</b> <a href="../inst/compressed.html">Compressed</a></p>
+<h2>Encoding</h2>
+<table class="enc w16"><tr><td colspan="8" class="bn"><span class="l">15</span><span class="r">8</span></td><td colspan="4" class="bn"><span class="l">7</span><span class="r">4</span></td><td colspan="2" class="bn"><span class="l">3</span><span class="r">2</span></td><td colspan="2" class="bn"><span class="l">1</span><span class="r">0</span></td></tr><tr><td colspan="8" class="fixed">10111010</td><td colspan="4" class="var">rlist</td><td colspan="2" class="var">spimm[5:4]</td><td colspan="2" class="fixed">10</td></tr></table>
+<p class="meta mono">16-bit &nbsp; match 0xba02 &nbsp; mask 0xff03</p>
+<h2>Assembly</h2>
+<pre class="asm">cm.pop {reg_list}, stack_adj</pre>
+<h2>Operands</h2><table class='ops'><tr><th>Field</th><th>Bits</th><th>Notes</th></tr>
+<tr><td class='mono'>rlist</td><td class='mono'>7-4</td><td>must not be [0, 1, 2, 3]</td></tr>
+<tr><td class='mono'>spimm</td><td class='mono'>3-2</td><td>scaled: value &lt;&lt; 4 (low 4 bits zero)</td></tr>
+</table>
+<h2>Execution Modes</h2><table class='ops'><tr><th>S</th><th>U</th><th>VS</th><th>VU</th></tr><tr><td>always</td><td>always</td><td>always</td><td>always</td></tr></table>
+<h2>Operation</h2>
+<pre class="idl">if (implemented?(ExtensionName::Zcmp) &amp;&amp; MISA_CSR_IMPLEMENTED &amp;&amp; (CSR[misa].C == 1&#x27;b0)) {
+  reserved_instruction($encoding);
+}
+
+XReg size = xlen() / 8;
+XReg nreg = (rlist == 15) ? 13 : (rlist - 3);
+XReg stack_aligned_adj = (nreg * 4 + 15) &amp; ~0xF;
+XReg virtual_address_sp = X[2];
+XReg virtual_address_new_sp = virtual_address_sp + stack_aligned_adj + spimm;
+XReg virtual_address_base = virtual_address_new_sp - (nreg * size);
+
+X[ 1] = read_memory_xlen_aligned(virtual_address_base +  0*size, $encoding);
+if (nreg &gt; 1) {
+  X[ 8] = read_memory_xlen_aligned(virtual_address_base +  1*size, $encoding);
+}
+if (nreg &gt; 2) {
+  X[ 9] = read_memory_xlen_aligned(virtual_address_base +  2*size, $encoding);
+}
+if (nreg &gt; 3) {
+  X[18] = read_memory_xlen_aligned(virtual_address_base +  3*size, $encoding);
+}
+if (nreg &gt; 4) {
+  X[19] = read_memory_xlen_aligned(virtual_address_base +  4*size, $encoding);
+}
+if (nreg &gt; 5) {
+  X[20] = read_memory_xlen_aligned(virtual_address_base +  5*size, $encoding);
+}
+if (nreg &gt; 6) {
+  X[21] = read_memory_xlen_aligned(virtual_address_base +  6*size, $encoding);
+}
+if (nreg &gt; 7) {
+  X[22] = read_memory_xlen_aligned(virtual_address_base +  7*size, $encoding);
+}
+if (nreg &gt; 8) {
+  X[23] = read_memory_xlen_aligned(virtual_address_base +  8*size, $encoding);
+}
+if (nreg &gt; 9) {
+  X[24] = read_memory_xlen_aligned(virtual_address_base +  9*size, $encoding);
+}
+if (nreg &gt; 10) {
+  X[25] = read_memory_xlen_aligned(virtual_address_base + 10*size, $encoding);
+}
+if (nreg &gt; 11) {
+  X[26] = read_memory_xlen_aligned(virtual_address_base + 11*size, $encoding);
+  X[27] = read_memory_xlen_aligned(virtual_address_base + 12*size, $encoding);
+}
+
+X[2] = virtual_address_new_sp;</pre>
+<p class='dim small'>Written in the UDB's Instruction Definition Language (IDL).</p>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/inst/Zcmp/cm.pop.yaml">spec/std/isa/inst/Zcmp/cm.pop.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ssstrict extension — RISC-V Reference</title>
+<meta name="description" content="Unimplemented reserved encodings trap and no non-conforming extensions">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>Ssstrict</h1>
+<p class="sub">Unimplemented reserved encodings trap and no non-conforming extensions</p>
+<table class='ops'><tr><th>Version</th><th>State</th><th>Ratified</th></tr><tr><td>1.0.0</td><td>ratified</td><td>2024-10</td></tr></table>
+<p>No non-conforming extensions are present.  Attempts to execute unimplemented opcodes or access unimplemented CSRs in the standard or reserved encoding spaces raises an illegal instruction exception that results in a contained trap to the supervisor-mode trap handler.</p>
+<p class='admon'><b>Note</b></p>
+<p>Ssstrict does not prescribe behavior for the custom encoding spaces or CSRs.</p>
+<p class='admon'><b>Note</b></p>
+<p>Ssstrict definition applies to the execution environment claiming to be RVA23/RVB23-compatible. If the hypervisor extension is present, that execution environment will take a contained trap to supervisor-mode (however that trap is implemented, including, but not limited to, emulation/delegation in the outer execution environment). Ssstrict (and all the other RVA23/RVB23 mandates and options) do not apply to any guest VMs run by a hypervisor. An RVA23/RVB23 hypervisor can provide guest VMs that are also RVA23/RVB23-compatible but with an expanded set of emulated standard instructions. An RVA23/RVB23 hypervisor can also choose to implement guest VMs that are not RVA23/RVB23 compatible (e.g., lacking H, or only RVA20).</p>
+<p class='admon'><b>Note</b></p>
+<p>Ssstrict is a new RVA23/RVB23 profile-defined extension that restricts the behavior of reserved encoding spaces.  The extension will be added to the supervisor chapter of the privileged architecture.</p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

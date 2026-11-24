@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tdata1 — Trigger Data 1 — RISC-V Reference</title>
+<meta name="description" content="Trigger Data 1">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>tdata1</h1>
+<p class="sub">Trigger Data 1</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x7a1</span></td></tr><tr><th>Privilege mode</th><td>M</td></tr><tr><th>Length</th><td>XLEN</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td><a href="../ext/Sdtrig.html">Sdtrig</a></td></tr></table>
+<p>This register provides access to the trigger selected by <code>tselect</code>. The reset values listed here apply to every underlying trigger.</p>
+<p>This register is optional if no triggers are implemented. Writing 0 to this register must result in a trigger that is disabled. If this trigger supports multiple types, then the hardware should disable it by changing type to 15.</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='TYPE'><td class='mono'><span class='dim'>RV32</span> 31-28<br><span class='dim'>RV64</span> 63-60</td><td class='mono'>TYPE</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>0 (none):: There is no trigger at this <code>tselect</code>. 1 (legacy):: The trigger is a legacy SiFive address match trigger. These should not be implemented and aren’t further documented here. 2 (mcontrol):: The trigger is an address/data match trigger. The remaining bits in this register act as described in <code>mcontrol</code>. 3 (icount):: The trigger is an instruction count trigger. The remaining bits in this register act as described in <code>icount</code>. 4 (itrigger):: The trigger is an interrupt trigger. The remaining bits in this register act as described in <code>itrigger</code>. 5 (etrigger):: The trigger is an exception trigger. The remaining bits in this register act as described in <code>etrigger</code>. 6 (mcontrol6):: The trigger is an address/data match trigger. The remaining bits in this register act as described in <code>mcontrol6</code>. This is similar to a type 2 trigger, but provides additional functionality and should be used instead of type 2 in newer implementations. 7 (tmexttrigger):: The trigger is a trigger source external to the TM. The remaining bits in this register act as described in <code>tmexttrigger</code>. 12—14 (custom):: These trigger types are available for non-standard use. 15 (disabled):: This trigger is disabled. In this state, <code>tdata2</code> and <code>tdata3</code> can be written with any value that is supported for any of the types this trigger implements. The remaining bits in this register, except for <code>DMODE</code>, are ignored.</p>
+<p>Other values are reserved for future use.</p></td></tr>
+<tr id='DMODE'><td class='mono'><span class='dim'>RV32</span> 27<br><span class='dim'>RV64</span> 59</td><td class='mono'>DMODE</td><td>RW</td><td>0</td><td><b></b><p>If type is 0, then this bit is hard-wired to 0.</p>
+<p>0 (both): Both Debug and M-mode can write the <code>tdata</code> registers at the selected <code>tselect</code>. 1 (dmode): Only Debug Mode can write the <code>tdata</code> registers at the selected <code>tselect</code>. Writes from other modes are ignored.</p>
+<p>This bit is only writable from Debug Mode. In ordinary use, external debuggers will always set this bit when configuring a trigger. When clearing this bit, debuggers should also set the action field (whose location depends on type) to something other than 1.</p></td></tr>
+<tr id='DATA'><td class='mono'><span class='dim'>RV32</span> 26-0<br><span class='dim'>RV64</span> 58-0</td><td class='mono'>DATA</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>If type is 0, then this field is hard-wired to 0. Trigger-specific data.</p></td></tr>
+</table>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/tdata1.yaml">spec/std/isa/csr/tdata1.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

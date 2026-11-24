@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zimop extension — RISC-V Reference</title>
+<meta name="description" content="May-Be-Operations">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>Zimop</h1>
+<p class="sub">May-Be-Operations</p>
+<table class='ops'><tr><th>Version</th><th>State</th><th>Ratified</th></tr><tr><td>1.0.0</td><td>ratified</td><td>2024-03</td></tr></table>
+<p>The &quot;Zimop&quot; extension introduces the concept of instructions that <em>may be operations</em> (MOPs).  MOPs are initially defined to simply write zero to <code>x[rd]</code>, but are designed to be redefined by later extensions to perform some other action. The Zimop extension defines an encoding space for 40 MOPs.</p>
+<p class='admon'><b>Note</b></p>
+<p>It is sometimes desirable to define instruction-set extensions whose instructions, rather than raising illegal-instruction exceptions when the extension is not implemented, take no useful action (beyond writing <code>x[rd]</code>). For example, programs with control-flow integrity checks can execute correctly on implementations without the corresponding extension, provided the checks are simply ignored.  Implementing these checks as MOPs allows the same programs to run on implementations with or without the corresponding extension.</p>
+<p>Although similar in some respects to HINTs, MOPs cannot be encoded as HINTs, because unlike HINTs, MOPs are allowed to alter architectural state.</p>
+<p>Because MOPs may be redefined by later extensions, standard software should not execute a MOP unless it is deliberately targeting an extension that has redefined that MOP.</p>
+<p>The Zimop extension defines 32 MOP instructions named MOP.R.__n__, where __n__ is an integer between 0 and 31, inclusive. Unless redefined by another extension, these instructions simply write 0 to <code>x[rd]</code>.  Their encoding allows future extensions to define them to read <code>x[rs1]</code>, as well as write <code>x[rd]</code>.</p>
+<p>The Zimop extension additionally defines 8 MOP instructions named MOP.RR.__n__, where __n__ is an integer between 0 and 7, inclusive. Unless redefined by another extension, these instructions simply write 0 to <code>x[rd]</code>.  Their encoding allows future extensions to define them to read <code>x[rs1]</code> and <code>x[rs2]</code>, as well as write <code>x[rd]</code>.</p>
+<p>NOTE: The recommended assembly syntax for MOP.R.__n__ is MOP.R.__n__ rd, rs1, with any <code>x</code>-register specifier being valid for either argument.  Similarly for MOP.RR.__n__, the recommended syntax is MOP.RR.__n__ rd, rs1, rs2. The extension that redefines a MOP may define an alternate assembly mnemonic.</p>
+<p>NOTE: These MOPs are encoded in the SYSTEM major opcode in part because it is expected their behavior will be modulated by privileged CSR state.</p>
+<p>NOTE: These MOPs are defined to write zero to <code>x[rd]</code>, rather than performing no operation, to simplify instruction decoding and to allow testing the presence of features by branching on the zeroness of the result.</p>
+<p>The MOPs defined in the Zimop extension do not carry a syntactic dependency from <code>x[rs1]</code> or <code>x[rs2]</code> to <code>x[rd]</code>, though an extension that redefines the MOP may impose such a requirement.</p>
+<p>NOTE: Not carrying a syntactic dependency relieves straightforward implementations of reading <code>x[rs1]</code> and <code>x[rs2]</code>.</p>
+<h2>Instructions (40)</h2><ul class='idx'><li><a href="../inst/mop.r.0.html">mop.r.0</a>: May-be-operation 0 (1 source register)</li><li><a href="../inst/mop.r.1.html">mop.r.1</a>: May-be-operation 1 (1 source register)</li><li><a href="../inst/mop.r.10.html">mop.r.10</a>: May-be-operation 10 (1 source register)</li><li><a href="../inst/mop.r.11.html">mop.r.11</a>: May-be-operation 11 (1 source register)</li><li><a href="../inst/mop.r.12.html">mop.r.12</a>: May-be-operation 12 (1 source register)</li><li><a href="../inst/mop.r.13.html">mop.r.13</a>: May-be-operation 13 (1 source register)</li><li><a href="../inst/mop.r.14.html">mop.r.14</a>: May-be-operation 14 (1 source register)</li><li><a href="../inst/mop.r.15.html">mop.r.15</a>: May-be-operation 15 (1 source register)</li><li><a href="../inst/mop.r.16.html">mop.r.16</a>: May-be-operation 16 (1 source register)</li><li><a href="../inst/mop.r.17.html">mop.r.17</a>: May-be-operation 17 (1 source register)</li><li><a href="../inst/mop.r.18.html">mop.r.18</a>: May-be-operation 18 (1 source register)</li><li><a href="../inst/mop.r.19.html">mop.r.19</a>: May-be-operation 19 (1 source register)</li><li><a href="../inst/mop.r.2.html">mop.r.2</a>: May-be-operation 2 (1 source register)</li><li><a href="../inst/mop.r.20.html">mop.r.20</a>: May-be-operation 20 (1 source register)</li><li><a href="../inst/mop.r.21.html">mop.r.21</a>: May-be-operation 21 (1 source register)</li><li><a href="../inst/mop.r.22.html">mop.r.22</a>: May-be-operation 22 (1 source register)</li><li><a href="../inst/mop.r.23.html">mop.r.23</a>: May-be-operation 23 (1 source register)</li><li><a href="../inst/mop.r.24.html">mop.r.24</a>: May-be-operation 24 (1 source register)</li><li><a href="../inst/mop.r.25.html">mop.r.25</a>: May-be-operation 25 (1 source register)</li><li><a href="../inst/mop.r.26.html">mop.r.26</a>: May-be-operation 26 (1 source register)</li><li><a href="../inst/mop.r.27.html">mop.r.27</a>: May-be-operation 27 (1 source register)</li><li><a href="../inst/mop.r.28.html">mop.r.28</a>: May-be-operation 28 (1 source register)</li><li><a href="../inst/mop.r.29.html">mop.r.29</a>: May-be-operation 29 (1 source register)</li><li><a href="../inst/mop.r.3.html">mop.r.3</a>: May-be-operation 3 (1 source register)</li><li><a href="../inst/mop.r.30.html">mop.r.30</a>: May-be-operation 30 (1 source register)</li><li><a href="../inst/mop.r.31.html">mop.r.31</a>: May-be-operation 31 (1 source register)</li><li><a href="../inst/mop.r.4.html">mop.r.4</a>: May-be-operation 4 (1 source register)</li><li><a href="../inst/mop.r.5.html">mop.r.5</a>: May-be-operation 5 (1 source register)</li><li><a href="../inst/mop.r.6.html">mop.r.6</a>: May-be-operation 6 (1 source register)</li><li><a href="../inst/mop.r.7.html">mop.r.7</a>: May-be-operation 7 (1 source register)</li><li><a href="../inst/mop.r.8.html">mop.r.8</a>: May-be-operation 8 (1 source register)</li><li><a href="../inst/mop.r.9.html">mop.r.9</a>: May-be-operation 9 (1 source register)</li><li><a href="../inst/mop.rr.0.html">mop.rr.0</a>: May-be-operation 0 (2 source registers)</li><li><a href="../inst/mop.rr.1.html">mop.rr.1</a>: May-be-operation 1 (2 source registers)</li><li><a href="../inst/mop.rr.2.html">mop.rr.2</a>: May-be-operation 2 (2 source registers)</li><li><a href="../inst/mop.rr.3.html">mop.rr.3</a>: May-be-operation 3 (2 source registers)</li><li><a href="../inst/mop.rr.4.html">mop.rr.4</a>: May-be-operation 4 (2 source registers)</li><li><a href="../inst/mop.rr.5.html">mop.rr.5</a>: May-be-operation 5 (2 source registers)</li><li><a href="../inst/mop.rr.6.html">mop.rr.6</a>: May-be-operation 6 (2 source registers)</li><li><a href="../inst/mop.rr.7.html">mop.rr.7</a>: May-be-operation 7 (2 source registers)</li></ul>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

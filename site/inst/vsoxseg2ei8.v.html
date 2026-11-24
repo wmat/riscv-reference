@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vsoxseg2ei8.v — Vector ordered store 2 elements of 8 bits with index — RISC-V Reference</title>
+<meta name="description" content="Vector ordered store 2 elements of 8 bits with index">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>vsoxseg2ei8.v</h1>
+<p class="sub">Vector ordered store 2 elements of 8 bits with index</p>
+<p>Stores 2 segments of 8-bit elements from vector register vs2 to memory using ordered access pattern with index register vs1, starting at address in xs1 register, using vector mask vm. The effective element width is 8 bits.</p>
+<p class="meta"><b>Defined by:</b> <a href="../ext/Zvl32b.html">Zvl32b</a> &nbsp;·&nbsp; <b>Category:</b> <a href="../inst/vector.html">Vector</a></p>
+<h2>Encoding</h2>
+<table class="enc w32"><tr><td colspan="6" class="bn"><span class="l">31</span><span class="r">26</span></td><td colspan="1" class="bn"><span class="l">25</span></td><td colspan="5" class="bn"><span class="l">24</span><span class="r">20</span></td><td colspan="5" class="bn"><span class="l">19</span><span class="r">15</span></td><td colspan="3" class="bn"><span class="l">14</span><span class="r">12</span></td><td colspan="5" class="bn"><span class="l">11</span><span class="r">7</span></td><td colspan="7" class="bn"><span class="l">6</span><span class="r">0</span></td></tr><tr><td colspan="6" class="fixed">001011</td><td colspan="1" class="var">vm</td><td colspan="5" class="var">vs2</td><td colspan="5" class="var">xs1</td><td colspan="3" class="fixed">000</td><td colspan="5" class="var">vs3</td><td colspan="7" class="fixed">0100111</td></tr></table>
+<p class="meta mono">32-bit &nbsp; match 0x2c000027 &nbsp; mask 0xfc00707f</p>
+<h2>Assembly</h2>
+<pre class="asm">vsoxseg2ei8.v vs3, (xs1), vs2, vm</pre>
+<h2>Operands</h2><table class='ops'><tr><th>Field</th><th>Bits</th><th>Notes</th></tr>
+<tr><td class='mono'>vm</td><td class='mono'>25-25</td><td></td></tr>
+<tr><td class='mono'>vs2</td><td class='mono'>24-20</td><td></td></tr>
+<tr><td class='mono'>xs1</td><td class='mono'>19-15</td><td></td></tr>
+<tr><td class='mono'>vs3</td><td class='mono'>11-7</td><td></td></tr>
+</table>
+<h2>Execution Modes</h2><table class='ops'><tr><th>S</th><th>U</th><th>VS</th><th>VU</th></tr><tr><td>always</td><td>always</td><td>always</td><td>always</td></tr></table>
+<h2>Operational Information</h2>
+<p>This instruction is not required to have data-independent timing.</p>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/inst/V/vsoxseg2ei8.v.yaml">spec/std/isa/inst/V/vsoxseg2ei8.v.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

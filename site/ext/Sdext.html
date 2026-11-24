@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sdext extension — RISC-V Reference</title>
+<meta name="description" content="External debug support">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>Sdext</h1>
+<p class="sub">External debug support</p>
+<table class='ops'><tr><th>Version</th><th>State</th><th>Ratified</th></tr><tr><td>1.0.0</td><td>ratified</td><td>2025-02</td></tr></table>
+<p>Sdext is the hart-visible portion of the RISC-V Debug Specification. It defines Debug Mode, the <code>dret</code> instruction, and the <code>dcsr</code>, <code>dpc</code>, <code>dscratch0</code>, and <code>dscratch1</code> CSRs that allow an external debugger (via the Debug Module) to halt, inspect, and resume a hart.</p>
+<p><strong>Debug Mode</strong></p>
+<p>Debug Mode is a special processor mode used only when a hart is halted for external debugging. While in Debug Mode:</p>
+<ul><li>All operations are executed with machine-mode privilege, except that <code>mstatus.MPRV</code> is ignored unless <code>dcsr.MPRVEN</code> is set.</li><li>Interrupts (including NMI) are not taken.</li><li>Exceptions do not update any registers (including <code>mcause</code>, <code>mepc</code>, and <code>mtval</code>); the hart instead returns to the Debug Module&#x27;s park loop.</li><li>Triggers do not fire.</li><li>Counters and <code>time</code> may be stopped, as controlled by <code>dcsr.STOPCOUNT</code> and <code>dcsr.STOPTIME</code>.</li><li>The debug CSRs (<code>dcsr</code>, <code>dpc</code>, <code>dscratch0</code>, <code>dscratch1</code>) are accessible. Accessing them outside of Debug Mode raises an Illegal Instruction exception.</li></ul>
+<p><strong>Halting</strong></p>
+<p>A hart enters Debug Mode (halts) in response to a halt request from the debugger, a halt-on-reset request, an <code>ebreak</code> executed in a mode whose <code>dcsr.EBREAK*</code> bit is set, a trigger with <code>action</code>=1, completion of a single step, membership in a halt group, or (with Smdbltrp and <code>dcsr.CETRIG</code>=1) a critical error. On entry:</p>
+<ol><li><code>dcsr.CAUSE</code> (and, where applicable, <code>dcsr.EXTCAUSE</code>) records why Debug Mode was entered.</li><li><code>dcsr.PRV</code> and <code>dcsr.V</code> record the privilege and virtualization mode the hart was in.</li><li><code>dpc</code> records the virtual address of the next instruction that would have executed.</li><li>If Zicfilp is implemented, <code>dcsr.PELP</code> records the current <code>ELP</code> state and <code>ELP</code> is set to <code>NO_LP_EXPECTED</code>.</li></ol>
+<p><strong>Resuming</strong></p>
+<p>The debugger resumes the hart by having it execute <code>dret</code> from Debug Mode. On resume, the PC is set to <code>dpc</code>, the privilege and virtualization mode are restored from <code>dcsr.PRV</code> and <code>dcsr.V</code>, <code>mstatus.MPRV</code> (and, with Smdbltrp/Ssdbltrp, the double-trap bits) are cleared when returning to a less-privileged mode, <code>ELP</code> is restored from <code>dcsr.PELP</code> when Zicfilp is implemented, and the hart leaves Debug Mode. A debugger may write <code>dcsr</code> and <code>dpc</code> before resuming to change where and in what mode execution continues.</p>
+<p><strong>Single step</strong></p>
+<p>When <code>dcsr.STEP</code> is set and the hart resumes, it executes exactly one instruction and then re-enters Debug Mode with <code>dcsr.CAUSE</code> = 4 (step). If that instruction takes an exception, the hart enters Debug Mode immediately after the PC is updated to the trap handler. <code>dcsr.STEPIE</code> controls whether interrupts may be taken while single stepping.</p>
+<h2>Instructions (1)</h2><ul class='idx'><li><a href="../inst/dret.html">dret</a>: Return from Debug Mode</li></ul>
+<h2>Registers (4)</h2><ul class='idx'><li><a href="../csr/dcsr.html">dcsr</a>: Debug Control and Status Register</li><li><a href="../csr/dpc.html">dpc</a>: Debug PC Register</li><li><a href="../csr/dscratch0.html">dscratch0</a>: Debug scratch register</li><li><a href="../csr/dscratch1.html">dscratch1</a>: Debug scratch register</li></ul>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

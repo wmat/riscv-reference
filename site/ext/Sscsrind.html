@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sscsrind extension — RISC-V Reference</title>
+<meta name="description" content="Supervisor-mode Indirect CSR Access">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>Sscsrind</h1>
+<p class="sub">Supervisor-mode Indirect CSR Access</p>
+<table class='ops'><tr><th>Version</th><th>State</th><th>Ratified</th></tr><tr><td>1.0.0</td><td>ratified</td><td>2024-11</td></tr></table>
+<p>Smcsrind/Sscsrind is an ISA extension that extends the indirect CSR access mechanism originally defined as part of the Smaia/Ssaia extensions, in order to make it available for use by other extensions without creating an unnecessary dependence on Smaia/Ssaia.</p>
+<p>This extension confers two benefits:</p>
+<p>It provides a means to access an array of registers via CSRs without requiring allocation of large chunks of the limited CSR address space.</p>
+<p>It enables software to access each of an array of registers by index, without requiring a switch statement with a case for each register.</p>
+<p>CSRs are accessed indirectly via this extension using select values, in contrast to being accessed directly using standard CSR numbers. A CSR accessible via one method may or may not be accessible via the other method. Select values are a separate address space from CSR numbers, and from tselect values in the Sdtrig extension. If a CSR is both directly and indirectly accessible, the CSR’s select value is unrelated to its CSR number.</p>
+<p>Further, Machine-level and Supervisor-level select values are separate address spaces from each other; however, Machine-level and Supervisor-level CSRs with the same select value may be defined by an extension as partial or full aliases with respect to each other. This typically would be done for CSRs that can be delegated from Machine-level to Supervisor-level.</p>
+<p>For a supervisor-level environment, extension Sscsrind is essentially the same as Smcsrind except excluding the machine-level CSRs and behavior not directly visible to supervisor level.</p>
+<h2>Registers (14)</h2><ul class='idx'><li><a href="../csr/sireg.html">sireg</a>: Supervisor Indirect Register Alias</li><li><a href="../csr/sireg2.html">sireg2</a>: Supervisor Indirect Register Alias 2</li><li><a href="../csr/sireg3.html">sireg3</a>: Supervisor Indirect Register Alias 3</li><li><a href="../csr/sireg4.html">sireg4</a>: Supervisor Indirect Register Alias 4</li><li><a href="../csr/sireg5.html">sireg5</a>: Supervisor Indirect Register Alias 5</li><li><a href="../csr/sireg6.html">sireg6</a>: Supervisor Indirect Register Alias 6</li><li><a href="../csr/siselect.html">siselect</a>: Supervisor Indirect Register Select</li><li><a href="../csr/vsireg.html">vsireg</a>: Virtual Supervisor Indirect Register Alias</li><li><a href="../csr/vsireg2.html">vsireg2</a>: Virtual Supervisor Indirect Register Alias 2</li><li><a href="../csr/vsireg3.html">vsireg3</a>: Virtual Supervisor Indirect Register Alias 3</li><li><a href="../csr/vsireg4.html">vsireg4</a>: Virtual Supervisor Indirect Register Alias 4</li><li><a href="../csr/vsireg5.html">vsireg5</a>: Virtual Supervisor Indirect Register Alias 5</li><li><a href="../csr/vsireg6.html">vsireg6</a>: Virtual Supervisor Indirect Register Alias 6</li><li><a href="../csr/vsiselect.html">vsiselect</a>: Virtual Supervisor Indirect Register Select</li></ul>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

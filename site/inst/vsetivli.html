@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vsetivli — Vector Set Vector Type Immediate and Vector Length Immediate — RISC-V Reference</title>
+<meta name="description" content="Vector Set Vector Type Immediate and Vector Length Immediate">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>vsetivli</h1>
+<p class="sub">Vector Set Vector Type Immediate and Vector Length Immediate</p>
+<p>Set the vtype and vl CSRs, and write the new value of vl into xd.</p>
+<p class="meta"><b>Defined by:</b> <a href="../ext/Zvl32b.html">Zvl32b</a> &nbsp;·&nbsp; <b>Category:</b> <a href="../inst/vector.html">Vector</a></p>
+<h2>Encoding</h2>
+<table class="enc w32"><tr><td colspan="2" class="bn"><span class="l">31</span><span class="r">30</span></td><td colspan="10" class="bn"><span class="l">29</span><span class="r">20</span></td><td colspan="5" class="bn"><span class="l">19</span><span class="r">15</span></td><td colspan="3" class="bn"><span class="l">14</span><span class="r">12</span></td><td colspan="5" class="bn"><span class="l">11</span><span class="r">7</span></td><td colspan="7" class="bn"><span class="l">6</span><span class="r">0</span></td></tr><tr><td colspan="2" class="fixed">11</td><td colspan="10" class="var">vtypei</td><td colspan="5" class="var">uimm</td><td colspan="3" class="fixed">111</td><td colspan="5" class="var">xd</td><td colspan="7" class="fixed">1010111</td></tr></table>
+<p class="meta mono">32-bit &nbsp; match 0xc0007057 &nbsp; mask 0xc000707f</p>
+<h2>Assembly</h2>
+<pre class="asm">vsetivli xd, uimm, vtypei</pre>
+<h2>Operands</h2><table class='ops'><tr><th>Field</th><th>Bits</th><th>Notes</th></tr>
+<tr><td class='mono'>vtypei</td><td class='mono'>29-20</td><td></td></tr>
+<tr><td class='mono'>uimm</td><td class='mono'>19-15</td><td></td></tr>
+<tr><td class='mono'>xd</td><td class='mono'>11-7</td><td></td></tr>
+</table>
+<h2>Execution Modes</h2><table class='ops'><tr><th>S</th><th>U</th><th>VS</th><th>VU</th></tr><tr><td>always</td><td>always</td><td>always</td><td>always</td></tr></table>
+<h2>Operation</h2>
+<pre class="idl">XReg new_vtype = vtypei;
+if ((new_vtype[xlen() - 1] == 1&#x27;b1) # software is setting the illegal bit
+    || ((new_vtype &amp; 8&#x27;d0) != 0)    # reserved bits
+    || (new_vtype[5] == 1)          # reserved vsew encoding
+    || (new_vtype[2:0] == 3&#x27;b100)   # reserved vlmul encoding
+    || (xlen() == 32 &amp;&amp; new_vtype[2:0] == 3&#x27;b101)) # reserved LMUL in RV32
+{
+  CSR[vtype].VILL = 1;
+  CSR[vtype].VMA = 0;
+  CSR[vtype].VTA = 0;
+  CSR[vtype].VSEW = 0;
+  CSR[vtype].VLMUL = 0;
+} else {
+  # valid, do the write
+  CSR[vtype].VILL = 0;
+  CSR[vtype].VMA = new_vtype[7];
+  CSR[vtype].VTA = new_vtype[6];
+  CSR[vtype].VSEW = new_vtype[5:3];
+  CSR[vtype].VLMUL = new_vtype[2:0];
+}
+
+VectorState state = vector_state();
+XReg vlen = VLEN;
+XReg vlmax = (vlen &lt;&lt; state.log2_lmul) &gt;&gt; state.log2_sew;
+XReg AVL = uimm;
+XReg CEIL_AVL_OVER_TWO = (AVL + 1) / 2;
+if (AVL &lt;= vlmax) {
+  CSR[vl].VALUE = AVL;
+} else if (AVL &lt; 2 * vlmax) {
+  if (RVV_VL_WHEN_AVL_LT_DOUBLE_VLMAX == &quot;ceil(AVL/2)&quot;) {
+    CSR[vl].VALUE = CEIL_AVL_OVER_TWO;
+  } else if (RVV_VL_WHEN_AVL_LT_DOUBLE_VLMAX == &quot;VLMAX&quot;) {
+    CSR[vl].VALUE = vlmax;
+  } else {
+    unpredictable(&quot;Implementations may choose a custom value for vl in the case AVL &lt; (2*VLMAX), so long as ceil(AVL/2) &lt;= vl &lt;= VLMAX&quot;);
+  }
+} else {
+  CSR[vl].VALUE = vlmax;
+}
+
+X[xd] = CSR[vl].VALUE;
+CSR[vstart].VALUE = 0;</pre>
+<p class='dim small'>Written in the UDB's Instruction Definition Language (IDL).</p>
+<h2>Operational Information</h2>
+<p>This instruction is not required to have data-independent timing.</p>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/inst/V/vsetivli.yaml">spec/std/isa/inst/V/vsetivli.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

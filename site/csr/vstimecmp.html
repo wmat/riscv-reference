@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vstimecmp — Virtual supervisor timer compare — RISC-V Reference</title>
+<meta name="description" content="Virtual supervisor timer compare">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>vstimecmp</h1>
+<p class="sub">Virtual supervisor timer compare</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x24d</span></td></tr><tr><th>Virtual address</th><td><span class='mono'>0x14d</span></td></tr><tr><th>Privilege mode</th><td>VS</td></tr><tr><th>Length</th><td>64</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td>(<a href="../ext/H.html">H</a> and <a href="../ext/Sstc.html">Sstc</a>)</td></tr></table>
+<p>Virtual supervisor timer compare register.</p>
+<p>When <code>menvcfg.STCE</code> and <code>henvcfg.STCE</code> are set, <code>vstimecmp</code> is operational and provides VS-mode with a CSR-based timer interrupt facility.</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='TIME'><td class='mono'>63-0</td><td class='mono'>TIME</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>Time compare value for virtual supervisor timer interrupts.</p></td></tr>
+</table>
+<h2>Software Read</h2><pre class='idl'>if (CSR[menvcfg].STCE == 1&#x27;b0 || CSR[mcounteren].TM == 1&#x27;b0) {
+  raise(ExceptionCode::IllegalInstruction, mode(), $encoding);
+} else if (CSR[henvcfg].STCE == 1&#x27;b0 || CSR[hcounteren].TM == 1&#x27;b0) {
+  raise(ExceptionCode::VirtualInstruction, mode(), $encoding);
+}
+return CSR[vstimecmp].TIME;</pre>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/Sstc/vstimecmp.yaml">spec/std/isa/csr/Sstc/vstimecmp.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mstateen0h — Upper 32 bits of Machine State Enable 0 Register — RISC-V Reference</title>
+<meta name="description" content="Upper 32 bits of Machine State Enable 0 Register">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>mstateen0h</h1>
+<p class="sub">Upper 32 bits of Machine State Enable 0 Register</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x31c</span></td></tr><tr><th>Privilege mode</th><td>M</td></tr><tr><th>Length</th><td>32</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td>(RV32 and <a href="../ext/Smstateen.html">Smstateen</a>)</td></tr></table>
+<p>For RV64 harts, the Smstateen extension adds four new 64-bit CSRs at machine level: <code>mstateen0</code> (Machine State Enable 0), <code>mstateen1</code>, <code>mstateen2</code>, and <code>mstateen3</code>. For RV32, the registers listed above are 32-bit, and for the machine-level CSRs there is a corresponding set of high-half CSRs for the upper 32 bits of each register: <code>mstateen0h</code>, <code>mstateen1h</code>, <code>mstateen2h</code>, <code>mstateen3h</code>.</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='SE0'><td class='mono'>31</td><td class='mono'>SE0</td><td>RW</td><td>0</td><td><b>hstateen0, hstateen0h, and sstateen0 access control</b><p>The SE0 bit in <code>mstateen0h</code> controls access to the <code>hstateen0</code>, <code>hstateen0h</code>, and the <code>sstateen0</code> CSRs.</p></td></tr>
+<tr id='ENVCFG'><td class='mono'>30</td><td class='mono'>ENVCFG</td><td>RW</td><td>0</td><td><b>henvcfg, henvcfgh, and senvcfg access control</b><p>The ENVCFG bit in <code>mstateen0h</code> controls access to the <code>henvcfg</code>, <code>henvcfgh</code>, and the <code>senvcfg</code> CSRs.</p><p class='dim small'>Defined by: <a href="../ext/S.html">S</a> <span class='dim'>&gt;= 1.11</span></p></td></tr>
+<tr id='CSRIND'><td class='mono'>28</td><td class='mono'>CSRIND</td><td>RW</td><td>0</td><td><b>siselect, sireg*, vsiselect, and vsireg* access control</b><p>The CSRIND bit in <code>mstateen0h</code> controls access to the <code>siselect</code>, <code>sireg*</code>, <code>vsiselect</code>, and the <code>vsireg*</code> CSRs provided by the Sscsrind extensions.</p><p class='dim small'>Defined by: (<a href="../ext/Smcsrind.html">Smcsrind</a> or <a href="../ext/Sscsrind.html">Sscsrind</a>)</p></td></tr>
+<tr id='AIA'><td class='mono'>27</td><td class='mono'>AIA</td><td>RW</td><td>0</td><td><b>Ssaia state access control</b><p>The AIA bit in <code>mstateen0h</code> controls access to all state introduced by the Ssaia extension and is not controlled by either the CSRIND or the IMSIC bits.</p><p class='dim small'>Defined by: <a href="../ext/Ssaia.html">Ssaia</a></p></td></tr>
+<tr id='IMSIC'><td class='mono'>26</td><td class='mono'>IMSIC</td><td>RW</td><td>0</td><td><b>IMSIC state access control</b><p>The IMSIC bit in <code>mstateen0h</code> controls access to the IMSIC state, including CSRs <code>stopei</code> and <code>vstopei</code>, provided by the Ssaia extension.</p><p class='dim small'>Defined by: <a href="../ext/Ssaia.html">Ssaia</a></p></td></tr>
+<tr id='CONTEXT'><td class='mono'>25</td><td class='mono'>CONTEXT</td><td>RW</td><td>0</td><td><b>scontext and hcontext access control</b><p>The CONTEXT bit in <code>mstateen0h</code> controls access to the <code>scontext</code> and <code>hcontext</code> CSRs provided by the Sdtrig extension.</p><p class='dim small'>Defined by: <a href="../ext/Sdtrig.html">Sdtrig</a></p></td></tr>
+<tr id='P1P13'><td class='mono'>24</td><td class='mono'>P1P13</td><td>RW</td><td>0</td><td><b>hedelegh access control</b><p>The P1P13 bit in <code>mstateen0h</code> controls access to the <code>hedelegh</code> introduced by Privileged Specification Version 1.13.</p></td></tr>
+<tr id='SRMCFG'><td class='mono'>23</td><td class='mono'>SRMCFG</td><td>RW</td><td>0</td><td><b>srmcfg access control</b><p>The SRMCFG bit in <code>mstateen0h</code> controls access to the <code>srmcfg</code>` CSR introduced by the Ssqosid Chapter 18 extension.</p><p class='dim small'>Defined by: <a href="../ext/Ssqosid.html">Ssqosid</a></p></td></tr>
+<tr id='CTR'><td class='mono'>22</td><td class='mono'>CTR</td><td>RW</td><td>0</td><td><b>ctr access control</b><p>When Smstateen is implemented, the <code>mstateen0.CTR</code> bit controls access to CTR register state from privilege modes less privileged than M-mode.</p></td></tr>
+</table>
+<h2>Software Read</h2><pre class='idl'>return $bits(CSR[mstateen0])[63:32];</pre>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/mstateen0h.yaml">spec/std/isa/csr/mstateen0h.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RISC-V Reference</title>
+<meta name="description" content="Reference documentation for RISC-V instructions, CSRs and extensions.">
+<link rel="stylesheet" href="static/style.css">
+<script>window.SITE_ROOT = "";</script>
+<script defer src="static/search-index.js"></script>
+<script defer src="static/search.js"></script>
+</head>
+<body>
+
+<main>
+
+<h1>RISC-V Reference</h1>
+<p>This site offers reference documentation for the RISC-V instruction set, control and status registers (CSRs)
+and extensions, generated directly from the machine-readable
+<a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>.</p>
+<p>Use the search field at the top of every page — or the one below — to find any instruction, CSR or extension by name.
+Paste a hex instruction word to decode it. Press <kbd>/</kbd> to focus search.</p>
+<div class="search big"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div>
+<h2>Browse</h2>
+<div class="cols">
+<div><h3><a href="inst/index.html">All Instructions</a> <span class="dim">(1397)</span></h3><ul><li><a href="inst/base.html">Base &amp; Integer</a> <span class="dim">(354)</span></li><li><a href="inst/bitmanip.html">Bit-Manipulation &amp; Scalar Crypto</a> <span class="dim">(80)</span></li><li><a href="inst/fp.html">Floating-Point</a> <span class="dim">(165)</span></li><li><a href="inst/compressed.html">Compressed</a> <span class="dim">(74)</span></li><li><a href="inst/vector.html">Vector</a> <span class="dim">(697)</span></li><li><a href="inst/priv.html">Privileged &amp; Debug</a> <span class="dim">(27)</span></li></ul></div>
+<div><h3><a href="csr/index.html">All Registers</a> <span class="dim">(417)</span></h3><ul><li><a href="csr/U-index.html">Unprivileged</a> <span class="dim">(77)</span></li><li><a href="csr/S-index.html">Supervisor</a> <span class="dim">(58)</span></li><li><a href="csr/VS-index.html">Virtual Supervisor</a> <span class="dim">(19)</span></li><li><a href="csr/M-index.html">Machine</a> <span class="dim">(259)</span></li><li><a href="csr/D-index.html">Debug</a> <span class="dim">(4)</span></li></ul></div>
+<div><h3><a href="ext/index.html">All Extensions</a> <span class="dim">(186)</span></h3>
+<ul><li><a href="decode.html">Instruction Decoder</a></li>
+<li><a href="https://docs.riscv.org/">Ratified specifications</a></li>
+<li><a href="https://github.com/riscv/riscv-isa-manual">ISA manual source</a></li></ul></div>
+</div>
+<p class="dim small">Search works entirely client-side with plain JavaScript — no WebAssembly — so it works offline,
+from <code>file://</code>, and in Lockdown Mode.</p>
+
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>stval — Supervisor Trap Value — RISC-V Reference</title>
+<meta name="description" content="Supervisor Trap Value">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>stval</h1>
+<p class="sub">Supervisor Trap Value</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x143</span></td></tr><tr><th>Privilege mode</th><td>S</td></tr><tr><th>Length</th><td>SXLEN</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td><a href="../ext/S.html">S</a></td></tr></table>
+<p>Holds trap-specific information</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='VALUE'><td class='mono'><span class='dim'>RV32</span> 31-0<br><span class='dim'>RV64</span> 63-0</td><td class='mono'>VALUE</td><td>RW-H</td><td>0</td><td><b></b><p>Written with trap-specific information when a trap is taken into S-mode.</p>
+<p>The values are:</p>
+<p>!=== ! Exception type ! Value</p>
+<p>! [0] Instruction address misaligned ! The misaligned virtual PC (same as the value written to <code>mepc</code>). ! [1] Instruction access fault ! The &lt;% if ext?(:C) %&gt; portion of the &lt;% end %&gt; virtual PC causing the access fault &lt;%- unless ext?(:C) -%&gt;(same as the value written to <code>mepc</code>)&lt;%- end -%&gt;. ! [2] Illegal Instruction ! The encoding of the illegal instruction. ! [3] Breakpoint ! [when,&quot;REPORT_VA_IN_STVAL_ON_BREAKPOINT == true&quot;] When caused by an EBREAK instruction, the virtual PC of the breakpoint instruction.</p>
+<p>When caused by an EBREAK instruction, zero.</p>
+<p>When caused by a data address (<em>i.e.</em>, watchpoint) breakpoint, the faulting virtual address. When caused by an instruction address breakpoint, the faulting virtual PC. ! [4] Load address misaligned ! The misaligned virtual load address. ! [5] Load access fault ! The part of virtual load address causing in the access fault.</p>
+<p>When the load is misaligned, the reported value is the smallest address on the page causing a fault (<em>e.g.</em>, if an 8-byte load is equally split across a page and the fault occurs on the second page, address + 4 is reported).</p>
+<p>(Even though the access fault arises on a physical address, the virtual address is reported) ! [6] Store/AMO address misaligned ! The misaligned virtual store/AMO address. ! [7] Store/AMO access fault ! The virtual store/AMO address causing the access fault.</p>
+<p>When the store/AMO is misaligned, the reported value is the smallest address on the page causing a fault (<em>e.g.</em>, if an 8-byte store is equally split across a page and the fault occurs on the second page, address + 4 is reported).</p>
+<p>(Even though the access fault arises on a physical address, the virtual address is reported) ! [8] Environment call from U-mode &lt;% if ext?(:H) %&gt;or VU-mode&lt;% end %&gt; ! Zero ! [9] Environment call from (H)S-mode ! Zero &lt;%- if ext?(:H) -%&gt; ! [10] Environment call from VS-mode ! Zero &lt;%- end -%&gt; ! [12] Instruction page fault ! The &lt;% if ext?(:C) %&gt; portion of the &lt;% end %&gt; virtual PC causing the page fault &lt;% unless ext?(:C) %&gt;(same as the value written to <code>mepc</code>)&lt;% end %&gt;. ! [13] Load page fault ! The part of the virtual load address causing in the page fault.</p>
+<p>When the load is misaligned, the reported value is the smallest address on the page causing a fault (<em>e.g.</em>, if an 8-byte load is equally split across a page and the fault occurs on the second page, address + 4 is reported). ! [15] Store/AMO page fault ! The virtual store/AMO address causing in the page fault.</p>
+<p>When the store/AMO is misaligned, the reported value is the smallest address on the page causing a fault (<em>e.g.</em>, if an 8-byte store is equally split across a page and the fault occurs on the second page, address + 4 is reported). &lt;%- if ext?(:H) -%&gt; ! [20] Instruction guest-page fault ! The &lt;% if ext?(:C) %&gt; portion of the &lt;% end %&gt; virtual PC causing the fault &lt;% unless ext?(:C) %&gt;(same as the value written to <code>mepc</code>)&lt;% end %&gt;.</p>
+<p>The guest physical address is reported in <code>mtval2</code>. ! [21] Load guest-page fault ! The part of the virtual address causing the fault.</p>
+<p>When the load is misaligned, the reported value is the smallest address on the page causing a fault (<em>e.g.</em>, if an 8-byte load is equally split across a page and the fault occurs on the second page, address + 4 is reported).</p>
+<p>The guest physical address is reported in <code>mtval2</code>. ! [22] Virtual instruction ! The encoding of the faulting virtual instruction. ! [23] Store/AMO guest-page fault ! The part of the virtual address causing the fault.</p>
+<p>When the store/AMO is misaligned, the reported value is the smallest address on the page causing a fault (<em>e.g.</em>, if an 8-byte store is equally split across a page and the fault occurs on the second page, address + 4 is reported).</p>
+<p>The guest physical address is reported in <code>htval</code>. &lt;%- end -%&gt; !===</p></td></tr>
+</table>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/stval.yaml">spec/std/isa/csr/stval.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

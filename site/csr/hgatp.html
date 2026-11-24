@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hgatp — Hypervisor guest address translation and protection — RISC-V Reference</title>
+<meta name="description" content="Hypervisor guest address translation and protection">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>hgatp</h1>
+<p class="sub">Hypervisor guest address translation and protection</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x680</span></td></tr><tr><th>Privilege mode</th><td>S</td></tr><tr><th>Length</th><td>SXLEN</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td><a href="../ext/H.html">H</a></td></tr></table>
+<p>The hgatp register is an HSXLEN-bit read/write register which controls G-stage address translation and protection, the second stage of two-stage translation for guest virtual addresses. Similar to CSR <code>satp</code>, this register holds the physical page number (PPN) of the guest-physical root page table; a virtual machine identifier (VMID), which facilitates address-translation fences on a per-virtual-machine basis; and the MODE field, which selects the address-translation scheme for guest physical addresses. When <code>mstatus.TVM</code>=1, attempts to read or write <code>hgatp</code> while executing in HS-mode will raise an <code>IllegalInstruction</code> exception.</p>
+<p>hgatp-mode shows the encodings of the MODE field when HSXLEN=32 and HSXLEN=64. When MODE=Bare, guest physical addresses are equal to supervisor physical addresses, and there is no further memory protection for a guest virtual machine beyond the physical memory protection scheme described in pmp. In this case, the remaining fields in <code>hgatp</code> must be set to zeros.</p>
+<p>.Encoding of <code>hgatp</code> MODE field.</p>
+<table class='prose'><tr><td>HSXLEN=32</td></tr><tr><td>Value</td><td>Name</td><td>Description</td></tr><tr><td>0 +</td></tr><tr></tr><tr><td>Bare +</td></tr><tr></tr><tr><td>No translation or protection. +</td></tr><tr></tr><tr></tr><tr><td>HSXLEN=64</td></tr><tr><td>Value</td><td>Name</td><td>Description</td></tr><tr><td>0 +</td></tr><tr></tr><tr></tr><tr></tr><tr></tr><tr></tr><tr><td>Bare +</td></tr><tr></tr><tr></tr><tr></tr><tr></tr><tr></tr><tr><td>No translation or protection. +</td></tr><tr></tr><tr></tr><tr></tr><tr></tr><tr></tr><tr></tr><tr></tr><tr></tr></table>
+<p>Implementations are not required to support all defined MODE settings when HSXLEN=64.</p>
+<p>A write to <code>hgatp</code> with an unsupported MODE value is not ignored as it is for <code>satp</code>. Instead, the fields of <code>hgatp</code> are <strong>WARL</strong> in the normal way, when so indicated.</p>
+<p>As explained in guest-addr-translation, for the paged virtual-memory schemes (Sv32x4, Sv39x4, Sv48x4, and Sv57x4), the root page table is 16 KiB and must be aligned to a 16-KiB boundary. In these modes, the lowest two bits of the physical page number (PPN) in <code>hgatp</code> always read as zeros. An implementation that supports only the defined paged virtual-memory schemes and/or Bare may make PPN[1:0] read-only zero.</p>
+<p>The number of VMID bits is UNSPECIFIED and may be zero. The number of implemented VMID bits, termed <em>VMIDLEN</em>, may be determined by writing one to every bit position in the VMID field, then reading back the value in <code>hgatp</code> to see which bit positions in the VMID field hold a one. The least-significant bits of VMID are implemented first: that is, if VMIDLEN &gt; 0, VMID[VMIDLEN-1:0] is writable. The maximal value of VMIDLEN, termed VMIDMAX, is 7 for Sv32x4 or 14 for Sv39x4, Sv48x4, and Sv57x4.</p>
+<p>The <code>hgatp</code> register is considered <em>active</em> for the purposes of the address-translation algorithm <em>unless</em> the effective privilege mode is U and <code>hstatus</code>.HU=0.</p>
+<p class='admon'><b>Note</b></p>
+<p>This definition simplifies the implementation of speculative execution of <code>hlv</code>, <code>hlvx</code>, and &#x27;hsv&#x27; instructions.</p>
+<p>Note that writing <code>hgatp</code> does not imply any ordering constraints between page-table updates and subsequent G-stage address translations. If the new virtual machine&#x27;s guest physical page tables have been modified, or if a VMID is reused, it may be necessary to execute an HFENCE.GVMA instruction (see hfence.vma) before or after writing <code>hgatp</code>.</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='MODE'><td class='mono'><span class='dim'>RV32</span> 31<br><span class='dim'>RV64</span> 63-60</td><td class='mono'>MODE</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>When MODE=Bare, guest physical addresses are equal to supervisor physical addresses, and there is no further memory protection for a guest virtual machine beyond the physical memory protection scheme. In this case, the remaining fields in hgatp must be set to zeros.</p>
+<p>When HSXLEN=32, the only other valid setting for MODE is Sv32x4, which is a modification of the usual Sv32 paged virtual-memory scheme, extended to support 34-bit guest physical addresses. When HSXLEN=64, modes Sv39x4, Sv48x4, and Sv57x4 are defined as modifications of the Sv39, Sv48, and Sv57 paged virtual-memory schemes.</p>
+<p>A write to hgatp with an unsupported MODE value is not ignored as it is for <code>satp</code>. Instead, the fields of hgatp are WARL in the normal way, when so indicated.</p></td></tr>
+<tr id='VMID'><td class='mono'><span class='dim'>RV32</span> 28-22<br><span class='dim'>RV64</span> 57-44</td><td class='mono'>VMID</td><td><details><summary>computed</summary><pre class='idl'>if (VMID_WIDTH == 0) {
+  return CsrFieldType::RO;
+} else {
+  return CsrFieldType::RW;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (VMID_WIDTH == 0) {
+  return 0;
+} else {
+  return UNDEFINED_LEGAL;
+}</pre></details></td><td><b></b><p>Virtual machine ID.</p>
+<p>The number of VMID bits is determined by parameter VMID_WIDTH. VMID_WIDTH may be determined by software by writing one to every bit position in the VMID field, then reading back the value in hgatp to see which bit positions in the VMID field hold a one. The least-significant bits of VMID are implemented first: that is, if VMID_WIDTH &gt; 0, VMID[VMID_WIDTH-1:0] is writable. The maximal value of VMID_WIDTH, termed VMIDMAX, is 7 for Sv32x4 or 14 for Sv39x4, Sv48x4, and Sv57x4.</p></td></tr>
+<tr id='PPN'><td class='mono'><span class='dim'>RV32</span> 21-0<br><span class='dim'>RV64</span> 43-0</td><td class='mono'>PPN</td><td><details><summary>computed</summary><pre class='idl'>if (!SV32X4_TRANSLATION &amp;&amp; !SV39X4_TRANSLATION &amp;&amp; !SV48X4_TRANSLATION &amp;&amp; !SV57X4_TRANSLATION) {
+  # Bare is the only supported mode, PPN is always 0
+  return CsrFieldType::RO;
+} else {
+  return CsrFieldType::RW;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (!SV32X4_TRANSLATION &amp;&amp; !SV39X4_TRANSLATION &amp;&amp; !SV48X4_TRANSLATION &amp;&amp; !SV57X4_TRANSLATION) {
+  # Bare is the only supported mode, PPN is always 0
+  return 0;
+} else {
+  return UNDEFINED_LEGAL_DETERMINISTIC;
+}</pre></details></td><td><b></b><p>The physical page number (PPN) of the guest-physical root page table.</p></td></tr>
+</table>
+<h2>Software Read</h2><pre class='idl'>if ((CSR[hgatp].MODE == $bits(HgatpMode::Sv32x4))
+    || (CSR[hgatp].MODE == $bits(HgatpMode::Sv39x4))
+    || (CSR[hgatp].MODE == $bits(HgatpMode::Sv48x4))
+    || (CSR[hgatp].MODE == $bits(HgatpMode::Sv57x4))) {
+  # bits 1:0 of PPN read as zero
+  return $bits(CSR[hgatp]) &amp; ~64&#x27;h3;
+} else {
+  return $bits(CSR[hgatp]);
+}</pre>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/H/hgatp.yaml">spec/std/isa/csr/H/hgatp.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

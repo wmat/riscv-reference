@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>siselect — Supervisor Indirect Register Select — RISC-V Reference</title>
+<meta name="description" content="Supervisor Indirect Register Select">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>siselect</h1>
+<p class="sub">Supervisor Indirect Register Select</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x150</span></td></tr><tr><th>Privilege mode</th><td>S</td></tr><tr><th>Length</th><td>SXLEN</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td>(<a href="../ext/Smcsrind.html">Smcsrind</a> or <a href="../ext/Sscsrind.html">Sscsrind</a>)</td></tr></table>
+<p>The <code>siselect</code> register will support the value range 0..0xFFF at a minimum. A future extension may define a value range outside of this minimum range. Only if such an extension is implemented will <code>siselect</code> be required to support larger values.</p>
+<p>Requiring a range of 0-0xFFF for <code>siselect</code>, even though most or all of the space may be reserved or inaccessible, permits M-mode to emulate indirectly accessed registers in this implemented range, including registers that may be standardized in the future.</p>
+<p>Values of <code>siselect</code> with the most-significant bit set (bit XLEN - 1 = 1) are designated only for custom use, presumably for accessing custom registers through the alias CSRs. Values of <code>siselect</code> with the most-significant bit clear are designated only for standard use and are reserved until allocated to a standard architecture extension. If XLEN is changed, the most-significant bit of <code>siselect</code> moves to the new position, retaining its value from before.</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='VALUE'><td class='mono'><span class='dim'>RV32</span> 31-0<br><span class='dim'>RV64</span> 63-0</td><td class='mono'>VALUE</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b>Indirect Register Select Value</b><p>Value ranges are allocated to dependent extensions, which specify the register state accessible via each <code>sireg*</code> register, for each <code>siselect</code> value.</p></td></tr>
+</table>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/Smcsrind/siselect.yaml">spec/std/isa/csr/Smcsrind/siselect.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

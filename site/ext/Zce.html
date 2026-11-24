@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zce extension — RISC-V Reference</title>
+<meta name="description" content="Compressed instructions for microcontrollers">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>Zce</h1>
+<p class="sub">Compressed instructions for microcontrollers</p>
+<table class='ops'><tr><th>Version</th><th>State</th><th>Ratified</th></tr><tr><td>1.0.0</td><td>ratified</td><td>2023-04</td></tr></table>
+<p>The Zce extension is intended to be used for microcontrollers, and includes all relevant Zc extensions.</p>
+<ul><li>Specifying <code>Zce</code> on RV32 without <code>F</code> includes <code>Zca</code>, <code>Zcb</code>, <code>Zcmp</code>, <code>Zcmt</code></li><li>Specifying <code>Zce</code> on RV32 with <code>F</code> includes <code>Zca</code>, <code>Zcb</code>, <code>Zcmp</code>, <code>Zcmt</code> and <code>Zcf</code></li><li>Specifying <code>Zce</code> on RV64 always includes <code>Zca</code>, <code>Zcb</code>, <code>Zcmp</code>, <code>Zcmt</code></li><li><code>Zcf</code> doesn&#x27;t exist for RV64</li></ul>
+<p>Therefore common ISA strings can be updated as follows to include the relevant Zc extensions, for example:</p>
+<ul><li>RV32IMC becomes RV32IM_Zce</li><li>RV32IMCF becomes RV32IMF_Zce</li></ul>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

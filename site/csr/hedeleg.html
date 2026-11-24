@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hedeleg — Hypervisor Exception Delegation — RISC-V Reference</title>
+<meta name="description" content="Hypervisor Exception Delegation">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>hedeleg</h1>
+<p class="sub">Hypervisor Exception Delegation</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x602</span></td></tr><tr><th>Privilege mode</th><td>S</td></tr><tr><th>Length</th><td>64</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td><a href="../ext/H.html">H</a></td></tr></table>
+<p>Controls exception delegation from HS-mode to VS-mode.</p>
+<p>By default, all traps at any privilege level are handled in M-mode, though M-mode usually uses the <code>medeleg</code> and <code>mideleg</code> CSRs to delegate some traps to HS-mode. The <code>hedeleg</code> and <code>hideleg</code> CSRs allow these traps to be further delegated to a VS-mode guest; their layout is the same as <code>medeleg</code> and <code>mideleg</code>.</p>
+<p>A synchronous trap that has been delegated to HS-mode (using <code>medeleg</code>) is further delegated to VS-mode if V=1 before the trap and the corresponding <code>hedeleg</code> bit is set. Each bit of <code>hedeleg</code> shall be either writable or read-only zero. Many bits of <code>hedeleg</code> are required specifically to be writable or zero. Bit 0, corresponding to instruction address misaligned exceptions, must be writable if IALIGN=32.</p>
+<p class='admon'><b>Note</b></p>
+<p>Requiring that certain bits of <code>hedeleg</code> be writable reduces some of the burden on a hypervisor to handle variations of implementation.</p>
+<p>When XLEN=32, <code>hedelegh</code> is a 32-bit read/write register that aliases bits 63:32 of <code>hedeleg</code>. Register <code>hedelegh</code> does not exist when XLEN=64.</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='SGPF'><td class='mono'>23</td><td class='mono'>SGPF</td><td>RO</td><td>0</td><td><b></b><p><strong>Store/AMO Guest Page Fault</strong></p>
+<p>Store/AMO Guest Page Fault exceptions <em>cannot be delegated to VS-mode</em>, so this field is read-only 0.</p>
+<p>See <code>medeleg.SGPF</code> for details.</p></td></tr>
+<tr id='VI'><td class='mono'>22</td><td class='mono'>VI</td><td>RO</td><td>0</td><td><b></b><p><strong>Virtual Instruction</strong></p>
+<p>Virtual Instruction exceptions <em>cannot be delegated to VS-mode</em>, so this field is read-only 0.</p>
+<p>See <code>medeleg.VI</code> for details.</p></td></tr>
+<tr id='LGPF'><td class='mono'>21</td><td class='mono'>LGPF</td><td>RO</td><td>0</td><td><b></b><p><strong>Load Guest Page Fault</strong></p>
+<p>Load Guest Page Fault exceptions <em>cannot be delegated to VS-mode</em>, so this field is read-only 0.</p>
+<p>See <code>medeleg.LGPF</code> for details.</p></td></tr>
+<tr id='IGPF'><td class='mono'>20</td><td class='mono'>IGPF</td><td>RO</td><td>0</td><td><b></b><p><strong>Instruction Guest Page Fault</strong></p>
+<p>Instruction Guest Page Fault exceptions <em>cannot be delegated to VS-mode</em>, so this field is read-only 0.</p>
+<p>See <code>medeleg.IGPF</code> for details.</p></td></tr>
+<tr id='HWE'><td class='mono'>19</td><td class='mono'>HWE</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Hardware Error</strong></p>
+<p>Controls delegation of Hardware Error exceptions to VS-mode.</p><p class='dim small'>Defined by: <a href="../ext/Sm.html">Sm</a> <span class='dim'>&gt;= 1.12</span></p></td></tr>
+<tr id='SWC'><td class='mono'>18</td><td class='mono'>SWC</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Software Check</strong></p>
+<p>Controls delegation of Software Check exceptions to VS-mode.</p><p class='dim small'>Defined by: <a href="../ext/Sm.html">Sm</a> <span class='dim'>&gt;= 1.13</span></p></td></tr>
+<tr id='DT'><td class='mono'>16</td><td class='mono'>DT</td><td>RO</td><td>0</td><td><b></b><p><strong>Double Trap</strong></p>
+<p>Double Trap exceptions <em>cannot be delegated to VS-mode</em>, so this field is read-only 0.</p><p class='dim small'>Defined by: (<a href="../ext/Smdbltrp.html">Smdbltrp</a> or <a href="../ext/Ssdbltrp.html">Ssdbltrp</a>)</p></td></tr>
+<tr id='SPF'><td class='mono'>15</td><td class='mono'>SPF</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Store/AMO Page Fault</strong></p>
+<p>Controls delegation of Store/AMO Page Fault exceptions to VS-mode.</p>
+<p>See <code>medeleg.SPF</code> for details.</p></td></tr>
+<tr id='LPF'><td class='mono'>13</td><td class='mono'>LPF</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Load Page Fault</strong></p>
+<p>Controls delegation of Load Page Fault exceptions to VS-mode.</p>
+<p>See <code>medeleg.LPF</code> for details.</p></td></tr>
+<tr id='IPF'><td class='mono'>12</td><td class='mono'>IPF</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Instruction Page Fault</strong></p>
+<p>Controls delegation of Instruction Page Fault exceptions to VS-mode.</p>
+<p>See <code>medeleg.IPF</code> for details.</p></td></tr>
+<tr id='EM'><td class='mono'>11</td><td class='mono'>EM</td><td>RO</td><td>0</td><td><b></b><p><strong>Environment Call from M-mode</strong></p>
+<p>Environment Call from M-mode exceptions <em>cannot be delegated to VS-mode</em>, so this field is read-only 0.</p>
+<p>See <code>medeleg.EM</code> for details.</p></td></tr>
+<tr id='EVS'><td class='mono'>10</td><td class='mono'>EVS</td><td>RO</td><td>0</td><td><b></b><p><strong>Environment Call from VS-mode</strong></p>
+<p>Environment Call from VS-mode exceptions <em>cannot be delegated to VS-mode</em>, so this field is read-only 0.</p>
+<p>See <code>medeleg.EVS</code> for details.</p></td></tr>
+<tr id='ES'><td class='mono'>9</td><td class='mono'>ES</td><td>RO</td><td>0</td><td><b></b><p><strong>Environment Call from HS-mode</strong></p>
+<p>Environment Call from HS-mode exceptions <em>cannot be delegated to VS-mode</em>, so this field is read-only 0.</p>
+<p>See <code>medeleg.ES</code> for details.</p></td></tr>
+<tr id='EU'><td class='mono'>8</td><td class='mono'>EU</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Environment Call from VU-mode</strong></p>
+<p>Controls delegation of Environment Call from VU-mode exceptions to VS-mode.</p>
+<p>See <code>medeleg.EU</code> for details.</p></td></tr>
+<tr id='SAF'><td class='mono'>7</td><td class='mono'>SAF</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Store/AMO Access Fault</strong></p>
+<p>Controls delegation of Store/AMO Access Fault exceptions to VS-mode.</p>
+<p>See <code>medeleg.SAF</code> for details.</p></td></tr>
+<tr id='SAM'><td class='mono'>6</td><td class='mono'>SAM</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Store/AMO Address Misaligned</strong></p>
+<p>Controls delegation of Store/AMO Address Misaligned exceptions to VS-mode.</p>
+<p>See <code>medeleg.SAM</code> for details.</p></td></tr>
+<tr id='LAF'><td class='mono'>5</td><td class='mono'>LAF</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Load Access Fault</strong></p>
+<p>Controls delegation of Load Access Fault exceptions to VS-mode.</p>
+<p>See <code>medeleg.LAF</code> for details.</p></td></tr>
+<tr id='LAM'><td class='mono'>4</td><td class='mono'>LAM</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Load Address Misaligned</strong></p>
+<p>Controls delegation of Load Address Misaligned exceptions to VS-mode.</p>
+<p>See <code>medeleg.LAM</code> for details.</p></td></tr>
+<tr id='B'><td class='mono'>3</td><td class='mono'>B</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Breakpoint</strong></p>
+<p>Controls delegation of Breakpoint exceptions to VS-mode.</p>
+<p>See <code>medeleg.B</code> for details.</p></td></tr>
+<tr id='II'><td class='mono'>2</td><td class='mono'>II</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Illegal Instruction</strong></p>
+<p>Controls delegation of Illegal Instruction exceptions to VS-mode.</p>
+<p>See <code>medeleg.II</code> for details.</p></td></tr>
+<tr id='IAF'><td class='mono'>1</td><td class='mono'>IAF</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Instruction Access Fault</strong></p>
+<p>Controls delegation of Instruction Access Fault exceptions to VS-mode.</p>
+<p>See <code>medeleg.IAF</code> for details.</p></td></tr>
+<tr id='IAM'><td class='mono'>0</td><td class='mono'>IAM</td><td><details><summary>computed</summary><pre class='idl'>if (implemented?(ExtensionName::Zca)) {
+  if (implemented?(ExtensionName::C) &amp;&amp; MUTABLE_MISA_C &amp;&amp; CSR[misa].C == 1&#x27;b0) {
+    return CsrFieldType::RW;
+  }
+  return HEDELEG_IAM_WRITABLE ? CsrFieldType::RW : CsrFieldType::RO;
+}
+return CsrFieldType::RW;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (implemented?(ExtensionName::Zca)) {
+  if (implemented?(ExtensionName::C) &amp;&amp; MUTABLE_MISA_C &amp;&amp; CSR[misa].C == 1&#x27;b0) {
+    return UNDEFINED_LEGAL;
+  }
+  return HEDELEG_IAM_WRITABLE ? UNDEFINED_LEGAL : 0;
+}
+return UNDEFINED_LEGAL;</pre></details></td><td><b></b><p><strong>Instruction Address Misaligned</strong></p>
+<p>Controls delegation of Instruction Address Misaligned exceptions to VS-mode.</p>
+<p>See <code>medeleg.IAM</code> for details.</p>
+<p>This field must be writable if IALIGN=32.</p></td></tr>
+</table>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/hedeleg.yaml">spec/std/isa/csr/hedeleg.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

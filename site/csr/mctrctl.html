@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mctrctl — Machine Control Transfer Records Control Register — RISC-V Reference</title>
+<meta name="description" content="Machine Control Transfer Records Control Register">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>mctrctl</h1>
+<p class="sub">Machine Control Transfer Records Control Register</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x34e</span></td></tr><tr><th>Privilege mode</th><td>M</td></tr><tr><th>Length</th><td>64</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td><a href="../ext/Smctr.html">Smctr</a></td></tr></table>
+<p>The <code>mctrctl</code> register enables and configures the Control Transfer Records capability in M mode.</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='CUSTOM'><td class='mono'>63-60</td><td class='mono'>CUSTOM</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>WARL bits designated for custom use. The value 0 must correspond to standard behavior.</p><p class='dim small'>Defined by: MCTRCTL_CUSTOM_IMPLEMENTED True</p></td></tr>
+<tr id='DIRLJMPINH'><td class='mono'>47</td><td class='mono'>DIRLJMPINH</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>When set, it inhibits recording of other direct jumps (with linkage).</p><p class='dim small'>Defined by: MCTRCTL_DIRLJMPINH_IMPLEMENTED True</p></td></tr>
+<tr id='INDLJMPINH'><td class='mono'>46</td><td class='mono'>INDLJMPINH</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>When set, it inhibits recording of other indirect jumps (with linkage).</p><p class='dim small'>Defined by: MCTRCTL_INDLJMPINH_IMPLEMENTED True</p></td></tr>
+<tr id='RETINH'><td class='mono'>45</td><td class='mono'>RETINH</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>When set, it inhibits recording of function returns.</p><p class='dim small'>Defined by: MCTRCTL_RETINH_IMPLEMENTED True</p></td></tr>
+<tr id='CORSWAPINH'><td class='mono'>44</td><td class='mono'>CORSWAPINH</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>When set, it inhibits recording of co-routine swaps.</p><p class='dim small'>Defined by: MCTRCTL_CORSWAPINH_IMPLEMENTED True</p></td></tr>
+<tr id='DIRJMPINH'><td class='mono'>43</td><td class='mono'>DIRJMPINH</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>When set, it inhibits recording of direct jumps (without linkage).</p><p class='dim small'>Defined by: MCTRCTL_DIRJMPINH_IMPLEMENTED True</p></td></tr>
+<tr id='INDJMPINH'><td class='mono'>42</td><td class='mono'>INDJMPINH</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>When set, it inhibits recording of indirect jumps (without linkage).</p><p class='dim small'>Defined by: MCTRCTL_INDJMPINH_IMPLEMENTED True</p></td></tr>
+<tr id='DIRCALLINH'><td class='mono'>41</td><td class='mono'>DIRCALLINH</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>When set, it inhibits recording of direct calls.</p><p class='dim small'>Defined by: MCTRCTL_DIRCALLINH_IMPLEMENTED True</p></td></tr>
+<tr id='INDCALLINH'><td class='mono'>40</td><td class='mono'>INDCALLINH</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>When set, it inhibits recording of indirect calls.</p><p class='dim small'>Defined by: MCTRCTL_INDCALLINH_IMPLEMENTED True</p></td></tr>
+<tr id='TKBRINH'><td class='mono'>37</td><td class='mono'>TKBRINH</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>When set, it inhibits recording of taken branches.</p><p class='dim small'>Defined by: MCTRCTL_TKBRINH_IMPLEMENTED True</p></td></tr>
+<tr id='NTBREN'><td class='mono'>36</td><td class='mono'>NTBREN</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>When set, it enables recording of not-taken branches.</p><p class='dim small'>Defined by: MCTRCTL_NTBREN_IMPLEMENTED True</p></td></tr>
+<tr id='TRETINH'><td class='mono'>35</td><td class='mono'>TRETINH</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>When set, it inhibits recording of trap returns.</p><p class='dim small'>Defined by: MCTRCTL_TRETINH_IMPLEMENTED True</p></td></tr>
+<tr id='INTRINH'><td class='mono'>34</td><td class='mono'>INTRINH</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>When set, it inhibits recording of interrupts.</p><p class='dim small'>Defined by: MCTRCTL_INTRINH_IMPLEMENTED True</p></td></tr>
+<tr id='EXCINH'><td class='mono'>33</td><td class='mono'>EXCINH</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>When set, it inhibits recording of exceptions.</p><p class='dim small'>Defined by: MCTRCTL_EXCINH_IMPLEMENTED True</p></td></tr>
+<tr id='LCOFIFRZ'><td class='mono'>12</td><td class='mono'>LCOFIFRZ</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>Set <code>sctrstatus.FROZEN</code> on local-counter-overflow interrupt (LCOFI) that traps to M or S mode.</p><p class='dim small'>Defined by: <a href="../ext/Sscofpmf.html">Sscofpmf</a></p></td></tr>
+<tr id='BPFRZ'><td class='mono'>11</td><td class='mono'>BPFRZ</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>Set <code>sctrstatus.FROZEN</code> on a breakpoint exception that traps to M or S mode.</p></td></tr>
+<tr id='MTE'><td class='mono'>9</td><td class='mono'>MTE</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>Enables recording of traps to M-mode when M=0.</p><p class='dim small'>Defined by: MCTRCTL_MTE_IMPLEMENTED True</p></td></tr>
+<tr id='STE'><td class='mono'>8</td><td class='mono'>STE</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>Enables recording of traps to S-mode when S=0.</p><p class='dim small'>Defined by: MCTRCTL_STE_IMPLEMENTED True</p></td></tr>
+<tr id='RASEMU'><td class='mono'>7</td><td class='mono'>RASEMU</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>When set, it enables RAS (Return Address Stack) Emulation Mode.</p><p class='dim small'>Defined by: MCTRCTL_RASEMU_IMPLEMENTED True</p></td></tr>
+<tr id='M'><td class='mono'>2</td><td class='mono'>M</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>Enable transfer recording in the Machine mode.</p></td></tr>
+<tr id='S'><td class='mono'>1</td><td class='mono'>S</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>Enable transfer recording in the Supervisor mode.</p></td></tr>
+<tr id='U'><td class='mono'>0</td><td class='mono'>U</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>Enable transfer recording in the User mode.</p></td></tr>
+</table>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/Smctr/mctrctl.yaml">spec/std/isa/csr/Smctr/mctrctl.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

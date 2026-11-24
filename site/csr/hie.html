@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hie — Hypervisor Interrupt Enable Register — RISC-V Reference</title>
+<meta name="description" content="Hypervisor Interrupt Enable Register">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>hie</h1>
+<p class="sub">Hypervisor Interrupt Enable Register</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x604</span></td></tr><tr><th>Privilege mode</th><td>S</td></tr><tr><th>Length</th><td>SXLEN</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td><a href="../ext/H.html">H</a></td></tr></table>
+<p>The <code>hie</code> register is a read/write register in HS-mode that enables interrupts. It corresponds to the enable bits for VS-level and hypervisor-specific interrupts, and supplements the HS-level <code>sie</code> register.</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='SGEIE'><td class='mono'>12</td><td class='mono'>SGEIE</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>Hypervisor guest external interrupt enable bit. When set, allows external interrupts to be delivered to VS-mode based on the <code>hgeie</code> setting.</p></td></tr>
+<tr id='VSEIE'><td class='mono'>10</td><td class='mono'>VSEIE</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>VS-level external interrupt enable bit. When set, allows external interrupts directed to VS-level to be processed based on the configuration in <code>hvip</code> and other platform-specific sources.</p></td></tr>
+<tr id='VSTIE'><td class='mono'>6</td><td class='mono'>VSTIE</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>VS-level timer interrupt enable bit. When set, allows VS-level timer interrupts to be processed based on the <code>hvip</code> configuration and any platform-specific timer interrupts.</p></td></tr>
+<tr id='VSSIE'><td class='mono'>2</td><td class='mono'>VSSIE</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>VS-level software interrupt enable bit. When set, allows software interrupts directed to VS-level to be processed, based on the configuration in <code>hvip</code>.</p></td></tr>
+</table>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/H/hie.yaml">spec/std/isa/csr/H/hie.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

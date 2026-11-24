@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Svinval extension — RISC-V Reference</title>
+<meta name="description" content="Fine-grained address-translation cache invalidation">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>Svinval</h1>
+<p class="sub">Fine-grained address-translation cache invalidation</p>
+<table class='ops'><tr><th>Version</th><th>State</th><th>Ratified</th></tr><tr><td>1.0.0</td><td>ratified</td><td>2021-11</td></tr></table>
+<p>The <code>Svinval</code> extension splits <code>sfence.vma</code>, <code>hfence.vma</code>, and <code>hfence.gvma</code> instructions into finer-grained invalidation and ordering operations that can be more efficiently batched or pipelined on certain classes of high-performance implementation.</p>
+<p>The <code>sinval.vma</code> instruction invalidates any address-translation cache entries that an <code>sfence.vma</code> instruction with the same values of rs1 and rs2 would invalidate. However, unlike <code>sfence.vma</code>, <code>sinval.vma</code> instructions are only ordered with respect to <code>sfence.vma</code>, <code>sfence.w.inval</code>, and <code>sfence.inval.ir</code> instructions as defined below.</p>
+<p>The <code>sfence.w.inval</code> instruction guarantees that any previous stores already visible to the current RISC-V hart are ordered before subsequent <code>sinval.vma</code> instructions executed by the same hart. The <code>sfence.inval.ir</code> instruction guarantees that any previous <code>sinval.vma</code> instructions executed by the current hart are ordered before subsequent implicit references by that hart to the memory-management data structures.</p>
+<p>When executed in order (but not necessarily consecutively) by a single hart, the sequence <code>sfence.w.inval</code>, <code>sinval.vma</code>, and <code>sfence.inval.ir</code> has the same effect as a hypothetical <code>sfence.vma</code> instruction in which:</p>
+<ul><li>the values of <em>rs1</em> and <em>rs2</em> for the <code>sfence.vma</code> are the same as those used in the <code>sinval.vma</code>,</li><li>reads and writes prior to the <code>sfence.w.inval</code> are considered to be those prior to the <code>sfence.vma</code>, and</li><li>reads and writes following the <code>sfence.inval.ir</code> are considered to be those subsequent to the <code>sfence.vma</code>.</li></ul>
+<p>If the hypervisor extension is implemented, the <code>Svinval</code> extension also provides two additional instructions: <code>hinval.vvma</code> and <code>hinval.gvma</code>. These have the same semantics as <code>sinval.vma</code>, except that they combine with <code>sfence.w.inval</code> and <code>sfence.inval.ir</code> to replace <code>hfence.vvma</code> and <code>hfence.gvma</code>, respectively, instead of <code>sfence.vma</code>. In addition, <code>hinval.gvma</code> uses VMIDs instead of ASIDs.</p>
+<p><code>sinval.vma</code>, <code>hinval.vvma</code>, and <code>hinval.gvma</code> require the same permissions and raise the same exceptions as <code>sfence.vma</code>, <code>hfence.vvma</code>, and <code>hfence.gvma</code>, respectively. In particular, an attempt to execute any of these instructions in U-mode always raises an IllegalInstruction exception, and an attempt to execute <code>sinval.vma</code> or <code>hinval.gvma</code> in S-mode or HS-mode when <code>mstatus.TVM</code>=1 also raises an IllegalInstruction exception. An attempt to execute <code>hinval.vvma</code> or <code>hinval.gvma</code> in VS-mode or VU-mode, or to execute <code>sinval.vma</code> in VU-mode, raises a <code>VirtualInstruction</code> exception. When <code>hstatus.VTVM</code>=1, an attempt to execute <code>sinval.vma</code> in VS-mode also raises a <code>VirtualInstruction</code> exception.</p>
+<p>Attempting to execute <code>sfence.w.inval</code> or <code>sfence.inval.ir</code> in U-mode raises an <code>IllegalInstruction</code> exception. Doing so in VU-mode raises a <code>VirtualInstruction</code> exception. <code>sfence.w.inval</code> and <code>sfence.inval.ir</code> are unaffected by the <code>mstatus.TVM</code> and <code>hstatus.VTVM</code> fields and hence are always permitted in S-mode and VS-mode.</p>
+<p class='admon'><b>Note</b></p>
+<p>-- <code>sfence.w.inval</code> and <code>sfence.inval.ir</code> instructions do not need to be trapped when <code>mstatus.TVM</code>=1 or when <code>hstatus.VTVM</code>=1, as they only have ordering effects but no visible side effects. Trapping of the <code>sinval.vma</code> instruction is sufficient to enable emulation of the intended overall TLB maintenance functionality.</p>
+<p>In typical usage, software will invalidate a range of virtual addresses in the address-translation caches by executing an <code>sfence.w.inval</code> instruction, executing a series of <code>sinval.vma</code>, <code>hinval.vvma</code>, or <code>hinval.gvma</code> instructions to the addresses (and optionally ASIDs or VMIDs) in question, and then executing an <code>sfence.inval.ir</code> instruction.</p>
+<p>High-performance implementations will be able to pipeline the address-translation cache invalidation operations, and will defer any pipeline stalls or other memory ordering enforcement until an <code>sfence.w.inval</code>, <code>sfence.inval.ir</code>, <code>sfence.vma</code>, <code>hfence.gvma</code>, or <code>hfence.vvma</code> instruction is executed.</p>
+<p>Simpler implementations may implement <code>sinval.vma</code>, <code>hinval.vvma</code>, and <code>hinval.gvma</code> identically to <code>sfence.vma</code>, <code>hfence.vvma</code>, and <code>hfence.gvma</code>, respectively, while implementing <code>sfence.w.inval</code> and <code>sfence.inval.ir</code> instructions as no-ops. --</p>
+<h2>Instructions (5)</h2><ul class='idx'><li><a href="../inst/hinval.gvma.html">hinval.gvma</a>: Invalidate cached address translations</li><li><a href="../inst/hinval.vvma.html">hinval.vvma</a>: Invalidate cached address translations</li><li><a href="../inst/sfence.inval.ir.html">sfence.inval.ir</a>: Order implicit page table reads after invalidation</li><li><a href="../inst/sfence.w.inval.html">sfence.w.inval</a>: Order writes before sfence</li><li><a href="../inst/sinval.vma.html">sinval.vma</a>: Invalidate cached address translations</li></ul>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

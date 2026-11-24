@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Svukte extension — RISC-V Reference</title>
+<meta name="description" content="Address-Independent Latency of User-Mode Faults to Supervisor Addresses">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>Svukte</h1>
+<p class="sub">Address-Independent Latency of User-Mode Faults to Supervisor Addresses</p>
+<table class='ops'><tr><th>Version</th><th>State</th><th>Ratified</th></tr><tr><td>0.4.0</td><td>development</td><td></td></tr></table>
+<p>== &quot;Svukte&quot; Extension for Address-Independent Latency of User-Mode Faults to Supervisor Addresses, Version 0.4</p>
+<p>The Svukte extension provides a means to make user-mode accesses to supervisor memory raise page faults with timing that is independent of the address-translation configuration and page-table contents, thereby mitigating attacks that attempt to discover the supervisor software&#x27;s address-space layout.</p>
+<p>If the Svukte extension is implemented, the <code>senvcfg</code>.UKTE field is writable. If the hypervisor extension is additionally implemented, the <code>hstatus</code>.HUKTE field is also writable. See sec:senvcfg and sec:hstatus for the definitions of those fields.</p>
+<p>The Svukte extension depends on the Sv39 extension.</p>
+<p class='admon'><b>Note</b></p>
+<p>Svukte is not defined for Sv32 because the small address space limits the available entropy, reducing the effectiveness of address-space layout randomization. If an Sv32 variant were to be defined, it would need to account for the fact that it is more common to reserve only the upper 1 GiB of the virtual-address space for the operating system, leaving the lower 3 GiB for user processes.</p>
+<p>When <code>senvcfg</code>.UKTE=1 and the active <code>satp</code> register&#x27;s MODE field is not Bare, an instruction fetch or explicit memory access whose effective privilege mode is U or VU is considered to be <em>Svukte-qualified</em>. For any Svukte-qualified memory access, virtual addresses &gt;= 2^SXLEN-1^ are considered to be invalid; hence, an Svukte-qualified access to such an address raises a page-fault exception corresponding to the original access type. The timing of an instruction that raises an exception for this reason must be independent of the faulting virtual address.</p>
+<p class='admon'><b>Note</b></p>
+<p>An Svukte-qualified access to such an address raises an exception even if the underlying PTE would have otherwise allowed the access. Practical implementations of Svukte will raise these exceptions based upon the effective address, without accessing the page tables or address-translation caches.</p>
+<p class='admon'><b>Note</b></p>
+<p>Since whether an instruction is Svukte-qualified depends on the <em>effective</em> privilege mode of the access, even some instructions executed in HS-mode or M-mode (e.g. HLV with <code>hstatus</code>.SPVP=0, or LW with <code>mstatus</code>.MPRV=1 and <code>mstatus</code>.MPP=U) are Svukte-qualified.</p>
+<p>As described in sec:hstatus, the <code>hstatus</code>.HUKTE field, rather than the <code>senvcfg</code>.UKTE field, determines whether HLV, HLVX, and HSV instructions executed within U-mode are Svukte-qualified.</p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

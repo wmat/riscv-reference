@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zdinx extension — RISC-V Reference</title>
+<meta name="description" content="Double-precision floating-point instructions using integer registers">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>Zdinx</h1>
+<p class="sub">Double-precision floating-point instructions using integer registers</p>
+<table class='ops'><tr><th>Version</th><th>State</th><th>Ratified</th></tr><tr><td>1.0.0</td><td>ratified</td><td>2021-11</td></tr></table>
+<p>The Zdinx extension provides analogous double-precision floating-point instructions.</p>
+<p>The Zdinx extension adds all of the instructions that the D extension adds, except for the transfer instructions FLD, FSD, FMV.D.X, FMV.X.D, C.FLD[SP], and C.FSD[SP].</p>
+<p>The Zdinx variants of these D-extension instructions have the same semantics, except that whenever such an instruction would have accessed an f register, it instead accesses the x register with the same number.</p>
+<p>= Processing of Wider Values Double-precision operands in RV32Zdinx are held in aligned x-register pairs, i.e., register numbers must be even. Use of misaligned (odd-numbered) registers for double-width floating-point operands is reserved.</p>
+<p>Regardless of endianness, the lower-numbered register holds the low-order bits, and the higher-numbered register holds the high-order bits: e.g., bits 31:0 of a double-precision operand in RV32Zdinx might be held in register x14, with bits 63:32 of that operand held in x15.</p>
+<p>When a double-width floating-point result is written to x0, the entire write takes no effect: e.g., for RV32Zdinx, writing a double-precision result to x0 does not cause x1 to be written.</p>
+<p>When x0 is used as a double-width floating-point operand, the entire operand is zero—i.e., x1 is not accessed.</p>
+<p>Load-pair and store-pair instructions are contained in a separate extension (see Section Extensions for Load/Store pair for RV32). In case this is not available, transferring double-precision operands in RV32Zdinx from or to memory requires two loads or stores. Register moves need only a single FSGNJ.D instruction, however.</p>
+<h2>Instructions (30)</h2><ul class='idx'><li><a href="../inst/fadd.d.html">fadd.d</a>: Floating-Point Add Double-Precision</li><li><a href="../inst/fclass.d.html">fclass.d</a>: Floating-Point Classify Double-Precision</li><li><a href="../inst/fcvt.d.h.html">fcvt.d.h</a>: Floating-Point Convert Half-Precision to Double-Precision</li><li><a href="../inst/fcvt.d.l.html">fcvt.d.l</a>: Floating-Point Convert Long to Double-Precision</li><li><a href="../inst/fcvt.d.lu.html">fcvt.d.lu</a>: Floating-Point Convert Unsigned Long to Double-Precision</li><li><a href="../inst/fcvt.d.s.html">fcvt.d.s</a>: Floating-Point Convert Single-Precision to Double-Precision</li><li><a href="../inst/fcvt.d.w.html">fcvt.d.w</a>: Floating-Point Convert Word to Double-Precision</li><li><a href="../inst/fcvt.d.wu.html">fcvt.d.wu</a>: Floating-Point Convert Unsigned Word to Double-Precision</li><li><a href="../inst/fcvt.h.d.html">fcvt.h.d</a>: Floating-point Convert Double-precision to Half-precision</li><li><a href="../inst/fcvt.l.d.html">fcvt.l.d</a>: Floating-Point Convert Double-Precision to Long</li><li><a href="../inst/fcvt.lu.d.html">fcvt.lu.d</a>: Floating-Point Convert Double-Precision to Unsigned Long</li><li><a href="../inst/fcvt.s.d.html">fcvt.s.d</a>: Floating-Point Convert Double-Precision to Single-Precision</li><li><a href="../inst/fcvt.w.d.html">fcvt.w.d</a>: Floating-Point Convert Double-Precision to Word</li><li><a href="../inst/fcvt.wu.d.html">fcvt.wu.d</a>: Floating-Point Convert Double-Precision to Unsigned Word</li><li><a href="../inst/fdiv.d.html">fdiv.d</a>: Floating-Point Divide Double-Precision</li><li><a href="../inst/feq.d.html">feq.d</a>: Floating-Point Equal Double-Precision</li><li><a href="../inst/fle.d.html">fle.d</a>: Floating-Point Less Than or Equal Double-Precision</li><li><a href="../inst/flt.d.html">flt.d</a>: Floating-Point Less Than Double-Precision</li><li><a href="../inst/fmadd.d.html">fmadd.d</a>: Floating-Point Multiply-Add Double-Precision</li><li><a href="../inst/fmax.d.html">fmax.d</a>: Floating-Point Maximum-Number Double-Precision</li><li><a href="../inst/fmin.d.html">fmin.d</a>: Floating-Point Minimum-Number Double-Precision</li><li><a href="../inst/fmsub.d.html">fmsub.d</a>: Floating-Point Multiply-Subtract Double-Precision</li><li><a href="../inst/fmul.d.html">fmul.d</a>: Floating-Point Multiply Double-Precision</li><li><a href="../inst/fnmadd.d.html">fnmadd.d</a>: Floating-Point Negate-Multiply-Add Double-Precision</li><li><a href="../inst/fnmsub.d.html">fnmsub.d</a>: Floating-Point Negate-Multiply-Subtract Double-Precision</li><li><a href="../inst/fsgnj.d.html">fsgnj.d</a>: Floating-Point Sign-Inject Double-Precision</li><li><a href="../inst/fsgnjn.d.html">fsgnjn.d</a>: Floating-Point Sign-Inject Negate Double-Precision</li><li><a href="../inst/fsgnjx.d.html">fsgnjx.d</a>: Floating-Point Sign-Inject XOR Double-Precision</li><li><a href="../inst/fsqrt.d.html">fsqrt.d</a>: Floating-Point Square Root Double-Precision</li><li><a href="../inst/fsub.d.html">fsub.d</a>: Floating-Point Subtract Double-Precision</li></ul>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

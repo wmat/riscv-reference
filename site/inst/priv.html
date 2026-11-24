@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privileged &amp; Debug Instructions — RISC-V Reference</title>
+
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<p class='catnav'><a href="../inst/base.html">Base &amp; Integer</a> · <a href="../inst/bitmanip.html">Bit-Manipulation &amp; Scalar Crypto</a> · <a href="../inst/fp.html">Floating-Point</a> · <a href="../inst/compressed.html">Compressed</a> · <a href="../inst/vector.html">Vector</a> · <b>Privileged &amp; Debug</b> · <a href="../inst/index.html">All</a></p><h1>Privileged &amp; Debug Instructions</h1><p class='sub'>Supervisor, Hypervisor, Svinval, Smrnmi, Smctr, Sdext. 27 instructions.</p><ul class='idx'><li><a href="../inst/dret.html">dret</a>: Return from Debug Mode <span class="dim small">[Sdext]</span></li><li><a href="../inst/hfence.gvma.html">hfence.gvma</a>: Hypervisor fence guest-physical address <span class="dim small">[H]</span></li><li><a href="../inst/hfence.vvma.html">hfence.vvma</a>: Hypervisor fence guest virtual address <span class="dim small">[H]</span></li><li><a href="../inst/hinval.gvma.html">hinval.gvma</a>: Invalidate cached address translations <span class="dim small">[(Svinval and H)]</span></li><li><a href="../inst/hinval.vvma.html">hinval.vvma</a>: Invalidate cached address translations <span class="dim small">[(Svinval and H)]</span></li><li><a href="../inst/hlv.b.html">hlv.b</a>: Hypervisor load byte <span class="dim small">[H]</span></li><li><a href="../inst/hlv.bu.html">hlv.bu</a>: Hypervisor load byte unsigned <span class="dim small">[H]</span></li><li><a href="../inst/hlv.d.html">hlv.d</a>: Hypervisor load doubleword <span class="dim small">[(RV64 and H)]</span></li><li><a href="../inst/hlv.h.html">hlv.h</a>: Hypervisor load halfword <span class="dim small">[H]</span></li><li><a href="../inst/hlv.hu.html">hlv.hu</a>: Hypervisor load halfword unsigned <span class="dim small">[H]</span></li><li><a href="../inst/hlv.w.html">hlv.w</a>: Hypervisor load word <span class="dim small">[H]</span></li><li><a href="../inst/hlv.wu.html">hlv.wu</a>: Hypervisor load word unsigned <span class="dim small">[(RV64 and H)]</span></li><li><a href="../inst/hlvx.hu.html">hlvx.hu</a>: Hypervisor load halfword unsigned, executable <span class="dim small">[H]</span></li><li><a href="../inst/hlvx.wu.html">hlvx.wu</a>: Hypervisor load word unsigned, executable <span class="dim small">[H]</span></li><li><a href="../inst/hsv.b.html">hsv.b</a>: Hypervisor store byte <span class="dim small">[H]</span></li><li><a href="../inst/hsv.d.html">hsv.d</a>: Hypervisor store doubleword <span class="dim small">[(RV64 and H)]</span></li><li><a href="../inst/hsv.h.html">hsv.h</a>: Hypervisor store halfword <span class="dim small">[H]</span></li><li><a href="../inst/hsv.w.html">hsv.w</a>: Hypervisor store word <span class="dim small">[H]</span></li><li><a href="../inst/mnret.html">mnret</a>: Machine mode resume from the RNMI or Double Trap handler <span class="dim small">[Smrnmi]</span></li><li><a href="../inst/mret.html">mret</a>: Machine-mode Return from Trap <span class="dim small">[Sm]</span></li><li><a href="../inst/sctrclr.html">sctrclr</a>: Supervisor Control Transfer Record (CTR) clear <span class="dim small">[(Smctr or Ssctr)]</span></li><li><a href="../inst/sfence.inval.ir.html">sfence.inval.ir</a>: Order implicit page table reads after invalidation <span class="dim small">[Svinval]</span></li><li><a href="../inst/sfence.vma.html">sfence.vma</a>: Supervisor memory-management fence <span class="dim small">[S]</span></li><li><a href="../inst/sfence.w.inval.html">sfence.w.inval</a>: Order writes before sfence <span class="dim small">[Svinval]</span></li><li><a href="../inst/sinval.vma.html">sinval.vma</a>: Invalidate cached address translations <span class="dim small">[Svinval]</span></li><li><a href="../inst/sret.html">sret</a>: Supervisor Mode Return from Trap <span class="dim small">[S]</span></li><li><a href="../inst/wfi.html">wfi</a>: Wait for interrupt <span class="dim small">[Sm]</span></li></ul>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zba extension — RISC-V Reference</title>
+<meta name="description" content="Address generation">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>Zba</h1>
+<p class="sub">Address generation</p>
+<table class='ops'><tr><th>Version</th><th>State</th><th>Ratified</th></tr><tr><td>1.0.0</td><td>ratified</td><td>2021-06</td></tr></table>
+<p>The Zba instructions can be used to accelerate the generation of addresses that index into arrays of basic types (halfword, word, doubleword) using both unsigned word-sized and XLEN-sized indices: a shifted index is added to a base address.</p>
+<p>The shift and add instructions do a left shift of 1, 2, or 3 because these are commonly found in real-world code and because they can be implemented with a minimal amount of additional hardware beyond that of the simple adder. This avoids lengthening the critical path in implementations.</p>
+<p>While the shift and add instructions are limited to a maximum left shift of 3, the <code>slli</code> instruction (from the base ISA) can be used to perform similar shifts for indexing into arrays of wider elements. The <code>slli.uw</code> -- added in this extension -- can be used when the index is to be interpreted as an unsigned word.</p>
+<h2>Instructions (9)</h2><ul class='idx'><li><a href="../inst/add.uw.html">add.uw</a>: Add unsigned word</li><li><a href="../inst/c.zext.w.html">c.zext.w</a>: Zero-extend word, 16-bit encoding</li><li><a href="../inst/sh1add.html">sh1add</a>: Shift left by 1 and add</li><li><a href="../inst/sh1add.uw.html">sh1add.uw</a>: Shift unsigned word left by 1 and add</li><li><a href="../inst/sh2add.html">sh2add</a>: Shift left by 2 and add</li><li><a href="../inst/sh2add.uw.html">sh2add.uw</a>: Shift unsigned word left by 2 and add</li><li><a href="../inst/sh3add.html">sh3add</a>: Shift left by 3 and add</li><li><a href="../inst/sh3add.uw.html">sh3add.uw</a>: Shift unsigned word left by 3 and add</li><li><a href="../inst/slli.uw.html">slli.uw</a>: Shift left unsigned word (Immediate)</li></ul>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zca extension — RISC-V Reference</title>
+<meta name="description" content="C instructions excluding floating-point loads/stores">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>Zca</h1>
+<p class="sub">C instructions excluding floating-point loads/stores</p>
+<table class='ops'><tr><th>Version</th><th>State</th><th>Ratified</th></tr><tr><td>1.0.0</td><td>ratified</td><td>2023-04</td></tr></table>
+<p>The Zca extension is added as way to refer to instructions in the <code>C</code> extension that do not include the floating-point loads and stores.</p>
+<p>Therefore it excludes all 16-bit floating point loads and stores: <code>c.flw</code>, <code>c.flwsp</code>, <code>c.fsw</code>, <code>c.fswsp</code>, <code>c.fld</code>, <code>c.fldsp</code>, <code>c.fsd</code>, <code>c.fsdsp</code>.</p>
+<p class='admon'><b>Note</b></p>
+<p>The &#x27;C&#x27; extension only includes <code>F</code>/<code>D</code> instructions when <code>D</code> and <code>F</code> are also specified.</p>
+<h2>Instructions (38)</h2><ul class='idx'><li><a href="../inst/c.add.html">c.add</a>: Add</li><li><a href="../inst/c.addi.html">c.addi</a>: Add a sign-extended non-zero immediate</li><li><a href="../inst/c.addi16sp.html">c.addi16sp</a>: Add a sign-extended non-zero immediate</li><li><a href="../inst/c.addi4spn.html">c.addi4spn</a>: Add a zero-extended non-zero immediate, scaled by 4, to the stack pointer</li><li><a href="../inst/c.addiw.html">c.addiw</a>: Add a sign-extended non-zero immediate</li><li><a href="../inst/c.addw.html">c.addw</a>: Add word</li><li><a href="../inst/c.and.html">c.and</a>: And</li><li><a href="../inst/c.andi.html">c.andi</a>: And immediate</li><li><a href="../inst/c.beqz.html">c.beqz</a>: Branch if Equal Zero</li><li><a href="../inst/c.bnez.html">c.bnez</a>: Branch if NOT Equal Zero</li><li><a href="../inst/c.ebreak.html">c.ebreak</a>: Breakpoint exception</li><li><a href="../inst/c.j.html">c.j</a>: Jump</li><li><a href="../inst/c.jal.html">c.jal</a>: Jump and Link</li><li><a href="../inst/c.jalr.html">c.jalr</a>: Jump and Link Register</li><li><a href="../inst/c.jr.html">c.jr</a>: Jump Register</li><li><a href="../inst/c.ld.html">c.ld</a>: Load double</li><li><a href="../inst/c.ldsp.html">c.ldsp</a>: Load doubleword from stack pointer</li><li><a href="../inst/c.li.html">c.li</a>: Load the sign-extended 6-bit immediate</li><li><a href="../inst/c.lui.html">c.lui</a>: Load Upper Immediate</li><li><a href="../inst/c.lw.html">c.lw</a>: Load word</li><li><a href="../inst/c.lwsp.html">c.lwsp</a>: Load word from stack pointer</li><li><a href="../inst/c.mv.html">c.mv</a>: Move Register</li><li><a href="../inst/c.nop.html">c.nop</a>: Non-operation</li><li><a href="../inst/c.ntl.all.html">c.ntl.all</a>: Compressed non-temporal locality hint, all</li><li><a href="../inst/c.ntl.p1.html">c.ntl.p1</a>: Compressed non-temporal locality hint, innermost private</li><li><a href="../inst/c.ntl.pall.html">c.ntl.pall</a>: Compressed non-temporal locality hint, all private</li><li><a href="../inst/c.ntl.s1.html">c.ntl.s1</a>: Compressed non-temporal locality hint, innermost shared</li><li><a href="../inst/c.or.html">c.or</a>: Or</li><li><a href="../inst/c.sd.html">c.sd</a>: Store double</li><li><a href="../inst/c.sdsp.html">c.sdsp</a>: Store doubleword to stack</li><li><a href="../inst/c.slli.html">c.slli</a>: Shift left logical immediate</li><li><a href="../inst/c.srai.html">c.srai</a>: Shift right arithmetical immediate</li><li><a href="../inst/c.srli.html">c.srli</a>: Shift right logical immediate</li><li><a href="../inst/c.sub.html">c.sub</a>: Subtract</li><li><a href="../inst/c.subw.html">c.subw</a>: Subtract word</li><li><a href="../inst/c.sw.html">c.sw</a>: Store word</li><li><a href="../inst/c.swsp.html">c.swsp</a>: Store word to stack</li><li><a href="../inst/c.xor.html">c.xor</a>: Exclusive Or</li></ul>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

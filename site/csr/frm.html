@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>frm — Floating-Point Dynamic Rounding Mode — RISC-V Reference</title>
+<meta name="description" content="Floating-Point Dynamic Rounding Mode">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>frm</h1>
+<p class="sub">Floating-Point Dynamic Rounding Mode</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x002</span></td></tr><tr><th>Privilege mode</th><td>U</td></tr><tr><th>Length</th><td>32</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td><a href="../ext/F.html">F</a></td></tr></table>
+<p>Rounding modes are encoded as follows:</p>
+<p>.Rounding mode encoding.</p>
+<p>!=== !Rounding Mode |Mnemonic |Meaning !000 !RNE !Round to Nearest, ties to Even !001 !RTZ !Round towards Zero !010 !RDN !Round Down (towards latexmath:[$-\infty$]) !011 !RUP !Round Up (towards latexmath:[$+\infty$]) !100 !RMM !Round to Nearest, ties to Max Magnitude !101 ! !<em>Reserved for future use.</em> !110 ! !<em>Reserved for future use.</em> !111 !DYN !In instruction&#x27;s <em>rm</em> field, selects dynamic rounding mode; In Rounding Mode register, <em>reserved</em>. !===</p>
+<p>The behavior of floating-point instructions that depend on rounding mode when executed with a reserved rounding mode is <em>reserved</em>, including both static reserved rounding modes (101-110) and dynamic reserved rounding modes (101-111).</p>
+<p>Some instructions, including widening conversions, have the <em>rm</em> field but are nevertheless mathematically unaffected by the rounding mode; software should set their <em>rm</em> field to RNE (000) but implementations must treat the <em>rm</em> field as usual (in particular, with regard to decoding legal vs. reserved encodings).</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='ROUNDINGMODE'><td class='mono'>2-0</td><td class='mono'>ROUNDINGMODE</td><td>RW-H</td><td>UNDEFINED_LEGAL</td><td><b></b><p>Rounding mode data.</p></td></tr>
+</table>
+<h2>Software Read</h2><pre class='idl'>return
+ CSR[fcsr].FRM;</pre>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/F/frm.yaml">spec/std/isa/csr/F/frm.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

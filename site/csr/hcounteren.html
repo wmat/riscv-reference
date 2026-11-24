@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hcounteren — Hypervisor Counter Enable — RISC-V Reference</title>
+<meta name="description" content="Hypervisor Counter Enable">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>hcounteren</h1>
+<p class="sub">Hypervisor Counter Enable</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x606</span></td></tr><tr><th>Privilege mode</th><td>S</td></tr><tr><th>Length</th><td>32</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td><a href="../ext/H.html">H</a></td></tr></table>
+<p>Together with <code>scounteren</code>, delegates control of the hardware performance-monitoring counters to VS/VU-mode</p>
+<p>See <code>cycle</code> for a table describing how exceptions occur.</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='HPM31'><td class='mono'>31</td><td class='mono'>HPM31</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[31]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[31]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM31</code>, <code>mcounteren.HPM31</code>, and <code>hcounteren.HPM31</code> are set, the <code>hpmcounter31</code> CSR (an alias of <code>mhpmcounter31</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM31</code> and <code>hcounteren.HPM31</code> are set, the <code>hpmcounter31</code> CSR (an alias of <code>mhpmcounter31</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM31</code> is clear and <code>mcounteren.HPM31</code> is set, then any access to <code>hpmcounter31</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM31</code># .2+h! [.rotate]#<code>mcounteren.HPM31</code># .2+h! [.rotate]#<code>scounteren.HPM31</code># 2+^.&gt;! <code>hpmcounter31</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='HPM30'><td class='mono'>30</td><td class='mono'>HPM30</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[30]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[30]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM30</code>, <code>mcounteren.HPM30</code>, and <code>hcounteren.HPM30</code> are set, the <code>hpmcounter30</code> CSR (an alias of <code>mhpmcounter30</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM30</code> and <code>hcounteren.HPM30</code> are set, the <code>hpmcounter30</code> CSR (an alias of <code>mhpmcounter30</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM30</code> is clear and <code>mcounteren.HPM30</code> is set, then any access to <code>hpmcounter30</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM30</code># .2+h! [.rotate]#<code>mcounteren.HPM30</code># .2+h! [.rotate]#<code>scounteren.HPM30</code># 2+^.&gt;! <code>hpmcounter30</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='HPM29'><td class='mono'>29</td><td class='mono'>HPM29</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[29]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[29]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM29</code>, <code>mcounteren.HPM29</code>, and <code>hcounteren.HPM29</code> are set, the <code>hpmcounter29</code> CSR (an alias of <code>mhpmcounter29</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM29</code> and <code>hcounteren.HPM29</code> are set, the <code>hpmcounter29</code> CSR (an alias of <code>mhpmcounter29</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM29</code> is clear and <code>mcounteren.HPM29</code> is set, then any access to <code>hpmcounter29</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM29</code># .2+h! [.rotate]#<code>mcounteren.HPM29</code># .2+h! [.rotate]#<code>scounteren.HPM29</code># 2+^.&gt;! <code>hpmcounter29</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='HPM28'><td class='mono'>28</td><td class='mono'>HPM28</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[28]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[28]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM28</code>, <code>mcounteren.HPM28</code>, and <code>hcounteren.HPM28</code> are set, the <code>hpmcounter28</code> CSR (an alias of <code>mhpmcounter28</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM28</code> and <code>hcounteren.HPM28</code> are set, the <code>hpmcounter28</code> CSR (an alias of <code>mhpmcounter28</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM28</code> is clear and <code>mcounteren.HPM28</code> is set, then any access to <code>hpmcounter28</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM28</code># .2+h! [.rotate]#<code>mcounteren.HPM28</code># .2+h! [.rotate]#<code>scounteren.HPM28</code># 2+^.&gt;! <code>hpmcounter28</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='HPM27'><td class='mono'>27</td><td class='mono'>HPM27</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[27]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[27]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM27</code>, <code>mcounteren.HPM27</code>, and <code>hcounteren.HPM27</code> are set, the <code>hpmcounter27</code> CSR (an alias of <code>mhpmcounter27</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM27</code> and <code>hcounteren.HPM27</code> are set, the <code>hpmcounter27</code> CSR (an alias of <code>mhpmcounter27</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM27</code> is clear and <code>mcounteren.HPM27</code> is set, then any access to <code>hpmcounter27</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM27</code># .2+h! [.rotate]#<code>mcounteren.HPM27</code># .2+h! [.rotate]#<code>scounteren.HPM27</code># 2+^.&gt;! <code>hpmcounter27</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='HPM26'><td class='mono'>26</td><td class='mono'>HPM26</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[26]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[26]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM26</code>, <code>mcounteren.HPM26</code>, and <code>hcounteren.HPM26</code> are set, the <code>hpmcounter26</code> CSR (an alias of <code>mhpmcounter26</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM26</code> and <code>hcounteren.HPM26</code> are set, the <code>hpmcounter26</code> CSR (an alias of <code>mhpmcounter26</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM26</code> is clear and <code>mcounteren.HPM26</code> is set, then any access to <code>hpmcounter26</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM26</code># .2+h! [.rotate]#<code>mcounteren.HPM26</code># .2+h! [.rotate]#<code>scounteren.HPM26</code># 2+^.&gt;! <code>hpmcounter26</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='HPM25'><td class='mono'>25</td><td class='mono'>HPM25</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[25]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[25]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM25</code>, <code>mcounteren.HPM25</code>, and <code>hcounteren.HPM25</code> are set, the <code>hpmcounter25</code> CSR (an alias of <code>mhpmcounter25</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM25</code> and <code>hcounteren.HPM25</code> are set, the <code>hpmcounter25</code> CSR (an alias of <code>mhpmcounter25</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM25</code> is clear and <code>mcounteren.HPM25</code> is set, then any access to <code>hpmcounter25</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM25</code># .2+h! [.rotate]#<code>mcounteren.HPM25</code># .2+h! [.rotate]#<code>scounteren.HPM25</code># 2+^.&gt;! <code>hpmcounter25</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='HPM24'><td class='mono'>24</td><td class='mono'>HPM24</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[24]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[24]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM24</code>, <code>mcounteren.HPM24</code>, and <code>hcounteren.HPM24</code> are set, the <code>hpmcounter24</code> CSR (an alias of <code>mhpmcounter24</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM24</code> and <code>hcounteren.HPM24</code> are set, the <code>hpmcounter24</code> CSR (an alias of <code>mhpmcounter24</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM24</code> is clear and <code>mcounteren.HPM24</code> is set, then any access to <code>hpmcounter24</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM24</code># .2+h! [.rotate]#<code>mcounteren.HPM24</code># .2+h! [.rotate]#<code>scounteren.HPM24</code># 2+^.&gt;! <code>hpmcounter24</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='HPM23'><td class='mono'>23</td><td class='mono'>HPM23</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[23]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[23]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM23</code>, <code>mcounteren.HPM23</code>, and <code>hcounteren.HPM23</code> are set, the <code>hpmcounter23</code> CSR (an alias of <code>mhpmcounter23</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM23</code> and <code>hcounteren.HPM23</code> are set, the <code>hpmcounter23</code> CSR (an alias of <code>mhpmcounter23</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM23</code> is clear and <code>mcounteren.HPM23</code> is set, then any access to <code>hpmcounter23</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM23</code># .2+h! [.rotate]#<code>mcounteren.HPM23</code># .2+h! [.rotate]#<code>scounteren.HPM23</code># 2+^.&gt;! <code>hpmcounter23</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='HPM22'><td class='mono'>22</td><td class='mono'>HPM22</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[22]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[22]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM22</code>, <code>mcounteren.HPM22</code>, and <code>hcounteren.HPM22</code> are set, the <code>hpmcounter22</code> CSR (an alias of <code>mhpmcounter22</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM22</code> and <code>hcounteren.HPM22</code> are set, the <code>hpmcounter22</code> CSR (an alias of <code>mhpmcounter22</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM22</code> is clear and <code>mcounteren.HPM22</code> is set, then any access to <code>hpmcounter22</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM22</code># .2+h! [.rotate]#<code>mcounteren.HPM22</code># .2+h! [.rotate]#<code>scounteren.HPM22</code># 2+^.&gt;! <code>hpmcounter22</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='HPM21'><td class='mono'>21</td><td class='mono'>HPM21</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[21]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[21]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM21</code>, <code>mcounteren.HPM21</code>, and <code>hcounteren.HPM21</code> are set, the <code>hpmcounter21</code> CSR (an alias of <code>mhpmcounter21</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM21</code> and <code>hcounteren.HPM21</code> are set, the <code>hpmcounter21</code> CSR (an alias of <code>mhpmcounter21</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM21</code> is clear and <code>mcounteren.HPM21</code> is set, then any access to <code>hpmcounter21</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM21</code># .2+h! [.rotate]#<code>mcounteren.HPM21</code># .2+h! [.rotate]#<code>scounteren.HPM21</code># 2+^.&gt;! <code>hpmcounter21</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='HPM20'><td class='mono'>20</td><td class='mono'>HPM20</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[20]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[20]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM20</code>, <code>mcounteren.HPM20</code>, and <code>hcounteren.HPM20</code> are set, the <code>hpmcounter20</code> CSR (an alias of <code>mhpmcounter20</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM20</code> and <code>hcounteren.HPM20</code> are set, the <code>hpmcounter20</code> CSR (an alias of <code>mhpmcounter20</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM20</code> is clear and <code>mcounteren.HPM20</code> is set, then any access to <code>hpmcounter20</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM20</code># .2+h! [.rotate]#<code>mcounteren.HPM20</code># .2+h! [.rotate]#<code>scounteren.HPM20</code># 2+^.&gt;! <code>hpmcounter20</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='HPM19'><td class='mono'>19</td><td class='mono'>HPM19</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[19]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[19]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM19</code>, <code>mcounteren.HPM19</code>, and <code>hcounteren.HPM19</code> are set, the <code>hpmcounter19</code> CSR (an alias of <code>mhpmcounter19</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM19</code> and <code>hcounteren.HPM19</code> are set, the <code>hpmcounter19</code> CSR (an alias of <code>mhpmcounter19</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM19</code> is clear and <code>mcounteren.HPM19</code> is set, then any access to <code>hpmcounter19</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM19</code># .2+h! [.rotate]#<code>mcounteren.HPM19</code># .2+h! [.rotate]#<code>scounteren.HPM19</code># 2+^.&gt;! <code>hpmcounter19</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='HPM18'><td class='mono'>18</td><td class='mono'>HPM18</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[18]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[18]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM18</code>, <code>mcounteren.HPM18</code>, and <code>hcounteren.HPM18</code> are set, the <code>hpmcounter18</code> CSR (an alias of <code>mhpmcounter18</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM18</code> and <code>hcounteren.HPM18</code> are set, the <code>hpmcounter18</code> CSR (an alias of <code>mhpmcounter18</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM18</code> is clear and <code>mcounteren.HPM18</code> is set, then any access to <code>hpmcounter18</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM18</code># .2+h! [.rotate]#<code>mcounteren.HPM18</code># .2+h! [.rotate]#<code>scounteren.HPM18</code># 2+^.&gt;! <code>hpmcounter18</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='HPM17'><td class='mono'>17</td><td class='mono'>HPM17</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[17]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[17]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM17</code>, <code>mcounteren.HPM17</code>, and <code>hcounteren.HPM17</code> are set, the <code>hpmcounter17</code> CSR (an alias of <code>mhpmcounter17</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM17</code> and <code>hcounteren.HPM17</code> are set, the <code>hpmcounter17</code> CSR (an alias of <code>mhpmcounter17</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM17</code> is clear and <code>mcounteren.HPM17</code> is set, then any access to <code>hpmcounter17</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM17</code># .2+h! [.rotate]#<code>mcounteren.HPM17</code># .2+h! [.rotate]#<code>scounteren.HPM17</code># 2+^.&gt;! <code>hpmcounter17</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='HPM16'><td class='mono'>16</td><td class='mono'>HPM16</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[16]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[16]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM16</code>, <code>mcounteren.HPM16</code>, and <code>hcounteren.HPM16</code> are set, the <code>hpmcounter16</code> CSR (an alias of <code>mhpmcounter16</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM16</code> and <code>hcounteren.HPM16</code> are set, the <code>hpmcounter16</code> CSR (an alias of <code>mhpmcounter16</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM16</code> is clear and <code>mcounteren.HPM16</code> is set, then any access to <code>hpmcounter16</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM16</code># .2+h! [.rotate]#<code>mcounteren.HPM16</code># .2+h! [.rotate]#<code>scounteren.HPM16</code># 2+^.&gt;! <code>hpmcounter16</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='HPM15'><td class='mono'>15</td><td class='mono'>HPM15</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[15]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[15]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM15</code>, <code>mcounteren.HPM15</code>, and <code>hcounteren.HPM15</code> are set, the <code>hpmcounter15</code> CSR (an alias of <code>mhpmcounter15</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM15</code> and <code>hcounteren.HPM15</code> are set, the <code>hpmcounter15</code> CSR (an alias of <code>mhpmcounter15</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM15</code> is clear and <code>mcounteren.HPM15</code> is set, then any access to <code>hpmcounter15</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM15</code># .2+h! [.rotate]#<code>mcounteren.HPM15</code># .2+h! [.rotate]#<code>scounteren.HPM15</code># 2+^.&gt;! <code>hpmcounter15</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='HPM14'><td class='mono'>14</td><td class='mono'>HPM14</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[14]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[14]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM14</code>, <code>mcounteren.HPM14</code>, and <code>hcounteren.HPM14</code> are set, the <code>hpmcounter14</code> CSR (an alias of <code>mhpmcounter14</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM14</code> and <code>hcounteren.HPM14</code> are set, the <code>hpmcounter14</code> CSR (an alias of <code>mhpmcounter14</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM14</code> is clear and <code>mcounteren.HPM14</code> is set, then any access to <code>hpmcounter14</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM14</code># .2+h! [.rotate]#<code>mcounteren.HPM14</code># .2+h! [.rotate]#<code>scounteren.HPM14</code># 2+^.&gt;! <code>hpmcounter14</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='HPM13'><td class='mono'>13</td><td class='mono'>HPM13</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[13]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[13]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM13</code>, <code>mcounteren.HPM13</code>, and <code>hcounteren.HPM13</code> are set, the <code>hpmcounter13</code> CSR (an alias of <code>mhpmcounter13</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM13</code> and <code>hcounteren.HPM13</code> are set, the <code>hpmcounter13</code> CSR (an alias of <code>mhpmcounter13</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM13</code> is clear and <code>mcounteren.HPM13</code> is set, then any access to <code>hpmcounter13</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM13</code># .2+h! [.rotate]#<code>mcounteren.HPM13</code># .2+h! [.rotate]#<code>scounteren.HPM13</code># 2+^.&gt;! <code>hpmcounter13</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='HPM12'><td class='mono'>12</td><td class='mono'>HPM12</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[12]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[12]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM12</code>, <code>mcounteren.HPM12</code>, and <code>hcounteren.HPM12</code> are set, the <code>hpmcounter12</code> CSR (an alias of <code>mhpmcounter12</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM12</code> and <code>hcounteren.HPM12</code> are set, the <code>hpmcounter12</code> CSR (an alias of <code>mhpmcounter12</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM12</code> is clear and <code>mcounteren.HPM12</code> is set, then any access to <code>hpmcounter12</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM12</code># .2+h! [.rotate]#<code>mcounteren.HPM12</code># .2+h! [.rotate]#<code>scounteren.HPM12</code># 2+^.&gt;! <code>hpmcounter12</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='HPM11'><td class='mono'>11</td><td class='mono'>HPM11</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[11]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[11]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM11</code>, <code>mcounteren.HPM11</code>, and <code>hcounteren.HPM11</code> are set, the <code>hpmcounter11</code> CSR (an alias of <code>mhpmcounter11</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM11</code> and <code>hcounteren.HPM11</code> are set, the <code>hpmcounter11</code> CSR (an alias of <code>mhpmcounter11</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM11</code> is clear and <code>mcounteren.HPM11</code> is set, then any access to <code>hpmcounter11</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM11</code># .2+h! [.rotate]#<code>mcounteren.HPM11</code># .2+h! [.rotate]#<code>scounteren.HPM11</code># 2+^.&gt;! <code>hpmcounter11</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='HPM10'><td class='mono'>10</td><td class='mono'>HPM10</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[10]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[10]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM10</code>, <code>mcounteren.HPM10</code>, and <code>hcounteren.HPM10</code> are set, the <code>hpmcounter10</code> CSR (an alias of <code>mhpmcounter10</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM10</code> and <code>hcounteren.HPM10</code> are set, the <code>hpmcounter10</code> CSR (an alias of <code>mhpmcounter10</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM10</code> is clear and <code>mcounteren.HPM10</code> is set, then any access to <code>hpmcounter10</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM10</code># .2+h! [.rotate]#<code>mcounteren.HPM10</code># .2+h! [.rotate]#<code>scounteren.HPM10</code># 2+^.&gt;! <code>hpmcounter10</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='HPM9'><td class='mono'>9</td><td class='mono'>HPM9</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[9]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[9]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM9</code>, <code>mcounteren.HPM9</code>, and <code>hcounteren.HPM9</code> are set, the <code>hpmcounter9</code> CSR (an alias of <code>mhpmcounter9</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM9</code> and <code>hcounteren.HPM9</code> are set, the <code>hpmcounter9</code> CSR (an alias of <code>mhpmcounter9</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM9</code> is clear and <code>mcounteren.HPM9</code> is set, then any access to <code>hpmcounter9</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM9</code># .2+h! [.rotate]#<code>mcounteren.HPM9</code># .2+h! [.rotate]#<code>scounteren.HPM9</code># 2+^.&gt;! <code>hpmcounter9</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='HPM8'><td class='mono'>8</td><td class='mono'>HPM8</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[8]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[8]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM8</code>, <code>mcounteren.HPM8</code>, and <code>hcounteren.HPM8</code> are set, the <code>hpmcounter8</code> CSR (an alias of <code>mhpmcounter8</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM8</code> and <code>hcounteren.HPM8</code> are set, the <code>hpmcounter8</code> CSR (an alias of <code>mhpmcounter8</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM8</code> is clear and <code>mcounteren.HPM8</code> is set, then any access to <code>hpmcounter8</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM8</code># .2+h! [.rotate]#<code>mcounteren.HPM8</code># .2+h! [.rotate]#<code>scounteren.HPM8</code># 2+^.&gt;! <code>hpmcounter8</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='HPM7'><td class='mono'>7</td><td class='mono'>HPM7</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[7]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[7]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM7</code>, <code>mcounteren.HPM7</code>, and <code>hcounteren.HPM7</code> are set, the <code>hpmcounter7</code> CSR (an alias of <code>mhpmcounter7</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM7</code> and <code>hcounteren.HPM7</code> are set, the <code>hpmcounter7</code> CSR (an alias of <code>mhpmcounter7</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM7</code> is clear and <code>mcounteren.HPM7</code> is set, then any access to <code>hpmcounter7</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM7</code># .2+h! [.rotate]#<code>mcounteren.HPM7</code># .2+h! [.rotate]#<code>scounteren.HPM7</code># 2+^.&gt;! <code>hpmcounter7</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='HPM6'><td class='mono'>6</td><td class='mono'>HPM6</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[6]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[6]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM6</code>, <code>mcounteren.HPM6</code>, and <code>hcounteren.HPM6</code> are set, the <code>hpmcounter6</code> CSR (an alias of <code>mhpmcounter6</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM6</code> and <code>hcounteren.HPM6</code> are set, the <code>hpmcounter6</code> CSR (an alias of <code>mhpmcounter6</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM6</code> is clear and <code>mcounteren.HPM6</code> is set, then any access to <code>hpmcounter6</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM6</code># .2+h! [.rotate]#<code>mcounteren.HPM6</code># .2+h! [.rotate]#<code>scounteren.HPM6</code># 2+^.&gt;! <code>hpmcounter6</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='HPM5'><td class='mono'>5</td><td class='mono'>HPM5</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[5]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[5]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM5</code>, <code>mcounteren.HPM5</code>, and <code>hcounteren.HPM5</code> are set, the <code>hpmcounter5</code> CSR (an alias of <code>mhpmcounter5</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM5</code> and <code>hcounteren.HPM5</code> are set, the <code>hpmcounter5</code> CSR (an alias of <code>mhpmcounter5</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM5</code> is clear and <code>mcounteren.HPM5</code> is set, then any access to <code>hpmcounter5</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM5</code># .2+h! [.rotate]#<code>mcounteren.HPM5</code># .2+h! [.rotate]#<code>scounteren.HPM5</code># 2+^.&gt;! <code>hpmcounter5</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='HPM4'><td class='mono'>4</td><td class='mono'>HPM4</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[4]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[4]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM4</code>, <code>mcounteren.HPM4</code>, and <code>hcounteren.HPM4</code> are set, the <code>hpmcounter4</code> CSR (an alias of <code>mhpmcounter4</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM4</code> and <code>hcounteren.HPM4</code> are set, the <code>hpmcounter4</code> CSR (an alias of <code>mhpmcounter4</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM4</code> is clear and <code>mcounteren.HPM4</code> is set, then any access to <code>hpmcounter4</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM4</code># .2+h! [.rotate]#<code>mcounteren.HPM4</code># .2+h! [.rotate]#<code>scounteren.HPM4</code># 2+^.&gt;! <code>hpmcounter4</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='HPM3'><td class='mono'>3</td><td class='mono'>HPM3</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[3]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[3]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.HPM3</code>, <code>mcounteren.HPM3</code>, and <code>hcounteren.HPM3</code> are set, the <code>hpmcounter3</code> CSR (an alias of <code>mhpmcounter3</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.HPM3</code> and <code>hcounteren.HPM3</code> are set, the <code>hpmcounter3</code> CSR (an alias of <code>mhpmcounter3</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.HPM3</code> is clear and <code>mcounteren.HPM3</code> is set, then any access to <code>hpmcounter3</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.HPM3</code># .2+h! [.rotate]#<code>mcounteren.HPM3</code># .2+h! [.rotate]#<code>scounteren.HPM3</code># 2+^.&gt;! <code>hpmcounter3</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='IR'><td class='mono'>2</td><td class='mono'>IR</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[2]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[2]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.IR</code>, <code>mcounteren.IR</code>, and <code>hcounteren.IR</code> are set, the <code>instret</code> CSR (an alias of <code>minstret</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.IR</code> and <code>hcounteren.IR</code> are set, the <code>instret</code> CSR (an alias of <code>minstret</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.IR</code> is clear and <code>mcounteren.IR</code> is set, then any access to <code>instret</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.IR</code># .2+h! [.rotate]#<code>mcounteren.IR</code># .2+h! [.rotate]#<code>scounteren.IR</code># 2+^.&gt;! <code>instret</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p></td></tr>
+<tr id='TM'><td class='mono'>1</td><td class='mono'>TM</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[1]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[1]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.TM</code>, <code>mcounteren.TM</code>, and <code>hcounteren.TM</code> are set, the <code>time</code> CSR (an alias of <code>mtime</code> memory-mapped CSR) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.TM</code> and <code>hcounteren.TM</code> are set, the <code>time</code> CSR (an alias of <code>mtime</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.TM</code> is clear and <code>mcounteren.TM</code> is set, then any access to <code>time</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.TM</code># .2+h! [.rotate]#<code>mcounteren.TM</code># .2+h! [.rotate]#<code>scounteren.TM</code># 2+^.&gt;! <code>time</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p><p class='dim small'>Defined by: <a href="../ext/Zicntr.html">Zicntr</a></p></td></tr>
+<tr id='CY'><td class='mono'>0</td><td class='mono'>CY</td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[0]) {
+  return CsrFieldType::RW;
+} else {
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (HCOUNTENABLE_EN[0]) {
+  return UNDEFINED_LEGAL;
+} else {
+  return 0;
+}</pre></details></td><td><b></b><p>When all of <code>scounteren.CY</code>, <code>mcounteren.CY</code>, and <code>hcounteren.CY</code> are set, the <code>cycle</code> CSR (an alias of <code>mcycle</code>) is accessible to VU-mode.</p>
+<p>When <code>mcounteren.CY</code> and <code>hcounteren.CY</code> are set, the <code>cycle</code> CSR (an alias of <code>mcycle</code>) is accessible to VS-mode.</p>
+<p>When <code>hcounteren.CY</code> is clear and <code>mcounteren.CY</code> is set, then any access to <code>cycle</code> in VU-mode or VS-mode causes a VirtualInstruction exception.</p>
+<p>Summary:</p>
+<p>!=== .2+h! [.rotate]#<code>hcounteren.CY</code># .2+h! [.rotate]#<code>mcounteren.CY</code># .2+h! [.rotate]#<code>scounteren.CY</code># 2+^.&gt;! <code>cycle</code> access behavior .&gt;h! VS-mode .&gt;h! VU-mode</p>
+<p>! 0 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 0 ! 1 ! - ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 1 ! 0 ! allowed              ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! allowed              ! allowed !===</p><p class='dim small'>Defined by: <a href="../ext/Zicntr.html">Zicntr</a></p></td></tr>
+</table>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/H/hcounteren.yaml">spec/std/isa/csr/H/hcounteren.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

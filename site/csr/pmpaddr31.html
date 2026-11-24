@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pmpaddr31 — PMP Address 31 — RISC-V Reference</title>
+<meta name="description" content="PMP Address 31">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>pmpaddr31</h1>
+<p class="sub">PMP Address 31</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x3cf</span></td></tr><tr><th>Privilege mode</th><td>M</td></tr><tr><th>Length</th><td>MXLEN</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td>(<a href="../ext/Sm.html">Sm</a> and NUM_PMP_ENTRIES )</td></tr></table>
+<p>PMP entry address</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='ADDR'><td class='mono'><span class='dim'>RV32</span> 31-0<br><span class='dim'>RV64</span> 63-0</td><td class='mono'>ADDR</td><td><details><summary>computed</summary><pre class='idl'>if (NUM_USABLE_PMP_ENTRIES &gt; 31) {
+  return CsrFieldType::RW;
+} else {
+  # entry is either not implemented or implemented as read-only zero
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return 0;</pre></details></td><td><b></b><p>Bits PHYS_ADDR_WIDTH-1:2 of the address specifier for PMP entry 31 (or, if <code>pmp32cfg.A</code> == TOR, for PMP entry 32).</p></td></tr>
+</table>
+<h2>Software Read</h2><pre class='idl'># when the mode is NAPOT and PMP_GRANULARITY &gt;= 4,
+# bits (PMP_GRANULARITY-4):0 must read as ones
+if (MXLEN == 32) {
+  if ((PMP_GRANULARITY &gt;= 4) &amp;&amp;
+      (CSR[pmpcfg7].pmp31cfg[4] == 1)) {
+    return CSR[pmpaddr31].ADDR | {PMP_GRANULARITY-3{1&#x27;b1}};
+
+  # when the mode is OFF or TOR and PMP_GRANULARITY &gt;= 3,
+  # bits (PMP_GRANULARITY-3):0 must read as zeros
+  } else if ((PMP_GRANULARITY &gt;= 3) &amp;&amp;
+              (CSR[pmpcfg7].pmp31cfg[4] == 0)) {
+    Bits&lt;PHYS_ADDR_WIDTH-2&gt; mask = {PMP_GRANULARITY-2{1&#x27;b1}};
+    return CSR[pmpaddr31].ADDR &amp; ~mask;
+
+  # no modifications needed
+  } else {
+    return CSR[pmpaddr31].ADDR;
+  }
+} else {
+  if ((PMP_GRANULARITY &gt;= 4) &amp;&amp;
+      (CSR[pmpcfg6].pmp31cfg[4] == 1)) {
+    return CSR[pmpaddr31].ADDR | {PMP_GRANULARITY-3{1&#x27;b1}};
+
+  # when the mode is OFF or TOR and PMP_GRANULARITY &gt;= 3,
+  # bits (PMP_GRANULARITY-3):0 must read as zeros
+  } else if ((PMP_GRANULARITY &gt;= 3) &amp;&amp;
+              (CSR[pmpcfg6].pmp31cfg[4] == 0)) {
+    Bits&lt;PHYS_ADDR_WIDTH-2&gt; mask = {PMP_GRANULARITY-2{1&#x27;b1}};
+    return CSR[pmpaddr31].ADDR &amp; ~mask;
+
+  # no modifications needed
+  } else {
+    return CSR[pmpaddr31].ADDR;
+  }
+}</pre>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/I/pmpaddr31.yaml">spec/std/isa/csr/I/pmpaddr31.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

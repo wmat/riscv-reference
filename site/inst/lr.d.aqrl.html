@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lr.d.aqrl — Load Reserved Doubleword — RISC-V Reference</title>
+<meta name="description" content="Load Reserved Doubleword">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>lr.d.aqrl</h1>
+<p class="sub">Load Reserved Doubleword</p>
+<p>Loads a doubleword from the address in xs1, places the value in xd, and registers a <em>reservation set</em>  -- a set of bytes that subsumes the bytes in the addressed doubleword.</p>
+<p>The address in xs1 must be 8-byte aligned.</p>
+<p>If the address is not naturally aligned, a <code>LoadAddressMisaligned</code> exception or an <code>LoadAccessFault</code> exception will be generated. The access-fault exception can be generated for a memory access that would otherwise be able to complete except for the misalignment, if the misaligned access should not be emulated.</p>
+<p>An implementation can register an arbitrarily large reservation set on each LR, provided the reservation set includes all bytes of the addressed data word or doubleword. An SC can only pair with the most recent LR in program order. An SC may succeed only if no store from another hart to the reservation set can be observed to have occurred between the LR and the SC, and if there is no other SC between the LR and itself in program order. An SC may succeed only if no write from a device other than a hart to the bytes accessed by the LR instruction can be observed to have occurred between the LR and SC. Note this LR might have had a different effective address and data size, but reserved the SC&#x27;s address as part of the reservation set.</p>
+<p class='admon'><b>Note</b></p>
+<pre>Following this model, in systems with memory translation, an SC is allowed to succeed if the
+earlier LR reserved the same location using an alias with a different virtual address, but is
+also allowed to fail if the virtual address is different.
+
+To accommodate legacy devices and buses, writes from devices other than RISC-V harts are only
+required to invalidate reservations when they overlap the bytes accessed by the LR.
+These writes are not required to invalidate the reservation when they access other bytes in
+the reservation set.</pre>
+<p>Software should not set the <em>rl</em> bit on an LR instruction unless the <em>aq</em> bit is also set. LR.rl and SC.aq instructions are not guaranteed to provide any stronger ordering than those with both bits clear, but may result in lower performance.</p>
+<p class="meta"><b>Defined by:</b> (RV64 and <a href="../ext/Zalrsc.html">Zalrsc</a>) &nbsp;·&nbsp; <b>Category:</b> <a href="../inst/base.html">Base &amp; Integer</a></p>
+<h2>Encoding</h2>
+<table class="enc w32"><tr><td colspan="5" class="bn"><span class="l">31</span><span class="r">27</span></td><td colspan="1" class="bn"><span class="l">26</span></td><td colspan="1" class="bn"><span class="l">25</span></td><td colspan="5" class="bn"><span class="l">24</span><span class="r">20</span></td><td colspan="5" class="bn"><span class="l">19</span><span class="r">15</span></td><td colspan="3" class="bn"><span class="l">14</span><span class="r">12</span></td><td colspan="5" class="bn"><span class="l">11</span><span class="r">7</span></td><td colspan="7" class="bn"><span class="l">6</span><span class="r">0</span></td></tr><tr><td colspan="5" class="fixed">00010</td><td colspan="1" class="var">aq</td><td colspan="1" class="var">rl</td><td colspan="5" class="fixed">00000</td><td colspan="5" class="var">xs1</td><td colspan="3" class="fixed">011</td><td colspan="5" class="var">xd</td><td colspan="7" class="fixed">0101111</td></tr></table>
+<p class="meta mono">32-bit &nbsp; match 0x1000302f &nbsp; mask 0xf9f0707f</p>
+<h2>Assembly</h2>
+<pre class="asm">lr.d.aqrl xd, (xs1)</pre>
+<h2>Operands</h2><table class='ops'><tr><th>Field</th><th>Bits</th><th>Notes</th></tr>
+<tr><td class='mono'>aq</td><td class='mono'>26</td><td>must not be 0</td></tr>
+<tr><td class='mono'>rl</td><td class='mono'>25</td><td>must not be 0</td></tr>
+<tr><td class='mono'>xs1</td><td class='mono'>19-15</td><td></td></tr>
+<tr><td class='mono'>xd</td><td class='mono'>11-7</td><td></td></tr>
+</table>
+<h2>Execution Modes</h2><table class='ops'><tr><th>S</th><th>U</th><th>VS</th><th>VU</th></tr><tr><td>always</td><td>always</td><td>always</td><td>always</td></tr></table>
+<h2>Operation</h2>
+<pre class="idl">XReg virtual_address = X[xs1];
+
+if (!is_naturally_aligned(64, virtual_address)) {
+  # can raise either LoadAddressMisaligned *or* LoadAccessFault
+  #
+  # from the spec:
+  #   If the address is not naturally aligned, an address-misaligned exception or
+  #   an access-fault exception will be generated. The access-fault exception can
+  #   be generated for a memory access that would otherwise be able to complete except
+  #   for the misalignment, if the misaligned access should not be emulated.
+
+  if (LRSC_MISALIGNED_BEHAVIOR == &quot;always raise misaligned exception&quot;) {
+    raise(ExceptionCode::LoadAddressMisaligned, effective_ldst_mode(), virtual_address);
+  } else if (LRSC_MISALIGNED_BEHAVIOR == &quot;always raise access fault&quot;) {
+    raise(ExceptionCode::LoadAccessFault, effective_ldst_mode(), virtual_address);
+  } else {
+    unpredictable(&quot;Implementations may raise either a LoadAddressMisaligned or a LoadAccessFault when an LR/SC address is misaligned&quot;);
+  }
+}
+
+XReg load_value = load_reserved(64, virtual_address, aq, rl, $encoding);
+X[xd] = load_value;</pre>
+<p class='dim small'>Written in the UDB's Instruction Definition Language (IDL).</p>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/inst/Zalrsc/lr.d.aqrl.yaml">spec/std/isa/inst/Zalrsc/lr.d.aqrl.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

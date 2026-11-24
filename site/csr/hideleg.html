@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hideleg — Hypervisor Interrupt Delegation Register — RISC-V Reference</title>
+<meta name="description" content="Hypervisor Interrupt Delegation Register">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>hideleg</h1>
+<p class="sub">Hypervisor Interrupt Delegation Register</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x603</span></td></tr><tr><th>Privilege mode</th><td>S</td></tr><tr><th>Length</th><td>SXLEN</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td><a href="../ext/H.html">H</a></td></tr></table>
+<p>Register hideleg is an HSXLEN-bit read/write register. By default, all traps at any privilege level are handled in M-mode, though M-mode usually uses the medeleg and mideleg CSRs to delegate some traps to HS-mode. The hedeleg and hideleg CSRs allow these traps to be further delegated to a VS-mode guest; their layout is the same as medeleg and mideleg. An interrupt that has been delegated to HS-mode (using mideleg) is further delegated to VS-mode if the corresponding hideleg bit is set. Among bits 15:0 of hideleg, bits 10, 6, and 2 (corresponding to the standard VS-level interrupts) are writable, and bits 12, 9, 5, and 1 (corresponding to the standard S-level interrupts) are read-only zeros.</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='LCOFI'><td class='mono'>13</td><td class='mono'>LCOFI</td><td><details><summary>computed</summary><pre class='idl'>return implemented?(ExtensionName::Shlcofideleg) ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return implemented?(ExtensionName::Shlcofideleg) ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b>Local-Counter-Overfloat Interrupt</b><p>Local-Counter-Overfloat Interrupt</p><p class='dim small'>Defined by: <a href="../ext/Sscofpmf.html">Sscofpmf</a></p></td></tr>
+<tr id='SGEI'><td class='mono'>12</td><td class='mono'>SGEI</td><td>RO</td><td>0</td><td><b>Supervisor Guest External Interrupt</b><p>Supervisor Guest External Interrupt</p></td></tr>
+<tr id='VSEI'><td class='mono'>10</td><td class='mono'>VSEI</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b>Virtual Supervisor External Interrupt</b><p>Virtual Supervisor External Interrupt</p></td></tr>
+<tr id='SEI'><td class='mono'>9</td><td class='mono'>SEI</td><td>RO</td><td>0</td><td><b>Supervisor External Interrupt</b><p>Supervisor External Interrupt</p></td></tr>
+<tr id='VSTI'><td class='mono'>6</td><td class='mono'>VSTI</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b>Virtual Supervisor Timer Interrupt</b><p>Virtual Supervisor Timer Interrupt</p></td></tr>
+<tr id='STI'><td class='mono'>5</td><td class='mono'>STI</td><td>RO</td><td>0</td><td><b>Supervisor Timer Interrupt</b><p>Supervisor Timer Interrupt</p></td></tr>
+<tr id='VSSI'><td class='mono'>2</td><td class='mono'>VSSI</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b>Virtual Supervisor Software Interrupt</b><p>Virtual Supervisor Software Interrupt</p></td></tr>
+<tr id='SSI'><td class='mono'>1</td><td class='mono'>SSI</td><td>RO</td><td>0</td><td><b>Supervisor Software Interrupt</b><p>Supervisor Software Interrupt</p></td></tr>
+</table>
+<h2>Software Read</h2><pre class='idl'>XReg mask = CSR[mideleg].VSSI | CSR[mideleg].VSTI | CSR[mideleg].VSEI | CSR[mideleg].LCOFI;
+return $bits(CSR[hideleg]) &amp; mask;</pre>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/H/hideleg.yaml">spec/std/isa/csr/H/hideleg.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

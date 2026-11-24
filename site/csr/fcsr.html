@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fcsr — Floating-point control and status register (`frm` + `fflags`) — RISC-V Reference</title>
+<meta name="description" content="Floating-point control and status register (`frm` + `fflags`)">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>fcsr</h1>
+<p class="sub">Floating-point control and status register (`frm` + `fflags`)</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x003</span></td></tr><tr><th>Privilege mode</th><td>U</td></tr><tr><th>Length</th><td>32</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td><a href="../ext/F.html">F</a></td></tr></table>
+<p>The floating-point control and status register, <code>fcsr</code>, is a RISC-V control and status register (CSR). It is a 32-bit read/write register that selects the dynamic rounding mode for floating-point arithmetic operations and holds the accrued exception flags, as shown in fcsr.</p>
+<p>.Floating-point control and status register include::images/wavedrom/float-csr.adoc[]</p>
+<p>The <code>fcsr</code> register can be read and written with the FRCSR and FSCSR instructions, which are assembler pseudoinstructions built on the underlying CSR access instructions. FRCSR reads <code>fcsr</code> by copying it into integer register <em>rd</em>. FSCSR swaps the value in <code>fcsr</code> by copying the original value into integer register <em>rd</em>, and then writing a new value obtained from integer register <em>rs1</em> into <code>fcsr</code>.</p>
+<p>The fields within the <code>fcsr</code> can also be accessed individually through different CSR addresses, and separate assembler pseudoinstructions are defined for these accesses. The FRRM instruction reads the Rounding Mode field <code>frm</code> (<code>fcsr</code> bits 7--5) and copies it into the least-significant three bits of integer register <em>rd</em>, with zero in all other bits. FSRM swaps the value in <code>frm</code> by copying the original value into integer register <em>rd</em>, and then writing a new value obtained from the three least-significant bits of integer register <em>rs1</em> into <code>frm</code>. FRFLAGS and FSFLAGS are defined analogously for the Accrued Exception Flags field <code>fflags</code> (<code>fcsr</code> bits 4--0).</p>
+<p>Bits 31--8 of the <code>fcsr</code> are reserved for other standard extensions. If these extensions are not present, implementations shall ignore writes to these bits and supply a zero value when read. Standard software should preserve the contents of these bits.</p>
+<p>Floating-point operations use either a static rounding mode encoded in the instruction, or a dynamic rounding mode held in <code>frm</code>. Rounding modes are encoded as shown in rm. A value of 111 in the instruction&#x27;s <em>rm</em> field selects the dynamic rounding mode held in <code>frm</code>. The behavior of floating-point instructions that depend on rounding mode when executed with a reserved rounding mode is <em>reserved</em>, including both static reserved rounding modes (101-110) and dynamic reserved rounding modes (101-111). Some instructions, including widening conversions, have the <em>rm</em> field but are nevertheless mathematically unaffected by the rounding mode; software should set their <em>rm</em> field to RNE (000) but implementations must treat the <em>rm</em> field as usual (in particular, with regard to decoding legal vs. reserved encodings).</p>
+<p class='admon'><b>Note</b></p>
+<p>The C99 language standard effectively mandates the provision of a dynamic rounding mode register. In typical implementations, writes to the dynamic rounding mode CSR state will serialize the pipeline. Static rounding modes are used to implement specialized arithmetic operations that often have to switch frequently between different rounding modes.</p>
+<p>The ratified version of the F spec mandated that an illegal-instruction exception was raised when an instruction was executed with a reserved dynamic rounding mode. This has been weakened to reserved, which matches the behavior of static rounding-mode instructions. Raising an illegal-instruction exception is still valid behavior when encountering a reserved encoding, so implementations compatible with the ratified spec are compatible with the weakened spec.</p>
+<p>The accrued exception flags indicate the exception conditions that have arisen on any floating-point arithmetic instruction since the field was last reset by software, as shown in bitdef. The base RISC-V ISA does not support generating a trap on the setting of a floating-point exception flag. (((floating-point, exception flag)))</p>
+<p>.Accrued exception flag encoding.</p>
+<table class='prose'><tr><td>Flag Mnemonic</td><td>Flag Meaning</td></tr><tr><td>NV</td><td>Invalid Operation</td></tr><tr><td>DZ</td><td>Divide by Zero</td></tr><tr><td>OF</td><td>Overflow</td></tr><tr><td>UF</td><td>Underflow</td></tr><tr><td>NX</td><td>Inexact</td></tr></table>
+<p class='admon'><b>Note</b></p>
+<p>As allowed by the standard, we do not support traps on floating-point exceptions in the F extension, but instead require explicit checks of the flags in software. We considered adding branches controlled directly by the contents of the floating-point accrued exception flags, but ultimately chose to omit these instructions to keep the ISA simple.</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='FRM'><td class='mono'>7-5</td><td class='mono'>FRM</td><td>RW-H</td><td>UNDEFINED_LEGAL</td><td><b></b><p>Rounding modes are encoded as follows:</p>
+<p>.Rounding mode encoding.</p>
+<p>!=== !Rounding Mode |Mnemonic |Meaning !000 !RNE !Round to Nearest, ties to Even !001 !RTZ !Round towards Zero !010 !RDN !Round Down (towards latexmath:[$-\infty$]) !011 !RUP !Round Up (towards latexmath:[$+\infty$]) !100 !RMM !Round to Nearest, ties to Max Magnitude !101 ! !<em>Reserved for future use.</em> !110 ! !<em>Reserved for future use.</em> !111 !DYN !In instruction&#x27;s <em>rm</em> field, selects dynamic rounding mode; In Rounding Mode register, <em>reserved</em>. !===</p>
+<p>A value of 111 in the instruction&#x27;s <em>rm</em> field selects the dynamic rounding mode held in <code>frm</code>. The behavior of floating-point instructions that depend on rounding mode when executed with a reserved rounding mode is <em>reserved</em>, including both static reserved rounding modes (101-110) and dynamic reserved rounding modes (101-111). Some instructions, including widening conversions, have the <em>rm</em> field but are nevertheless mathematically unaffected by the rounding mode; software should set their <em>rm</em> field to RNE (000) but implementations must treat the <em>rm</em> field as usual (in particular, with regard to decoding legal vs. reserved encodings).</p></td></tr>
+<tr id='NV'><td class='mono'>4</td><td class='mono'>NV</td><td>RW-H</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Invalid Operation</strong></p>
+<p>Cumulative error flag for floating point operations.</p>
+<p>Set by hardware when a floating point operation is invalid and stays set until explicitly cleared by software.</p></td></tr>
+<tr id='DZ'><td class='mono'>3</td><td class='mono'>DZ</td><td>RW-H</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Divide by zero</strong></p>
+<p>Cumulative error flag for floating point operations.</p>
+<p>Set by hardware when a floating point divide attempts to divide by zero and stays set until explicitly cleared by software.</p></td></tr>
+<tr id='OF'><td class='mono'>2</td><td class='mono'>OF</td><td>RW-H</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Overflow</strong></p>
+<p>Cumulative error flag for floating point operations.</p>
+<p>Set by hardware when a floating point operation overflows and stays set until explicitly cleared by software.</p></td></tr>
+<tr id='UF'><td class='mono'>1</td><td class='mono'>UF</td><td>RW-H</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Underflow</strong></p>
+<p>Cumulative error flag for floating point operations.</p>
+<p>Set by hardware when a floating point operation underflows and stays set until explicitly cleared by software.</p></td></tr>
+<tr id='NX'><td class='mono'>0</td><td class='mono'>NX</td><td>RW-H</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Inexact</strong></p>
+<p>Cumulative error flag for floating point operations.</p>
+<p>Set by hardware when a floating point operation is inexact and stays set until explicitly cleared by software.</p></td></tr>
+</table>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/F/fcsr.yaml">spec/std/isa/csr/F/fcsr.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

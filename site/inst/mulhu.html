@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mulhu — Unsigned multiply high — RISC-V Reference</title>
+<meta name="description" content="Unsigned multiply high">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>mulhu</h1>
+<p class="sub">Unsigned multiply high</p>
+<p>Multiply the unsigned values in xs1 to xs2, and store the upper half of the result in xd. The lower half is thrown away.</p>
+<p>If both the upper and lower halves are needed, it suggested to use the sequence:</p>
+<p>--- mulhu xdh, xs1, xs2 mul   xdl, xs1, xs2 ---</p>
+<p>Microarchitectures may look for that sequence and fuse the operations.</p>
+<p class="meta"><b>Defined by:</b> <a href="../ext/Zmmul.html">Zmmul</a> &nbsp;·&nbsp; <b>Category:</b> <a href="../inst/base.html">Base &amp; Integer</a></p>
+<h2>Encoding</h2>
+<table class="enc w32"><tr><td colspan="7" class="bn"><span class="l">31</span><span class="r">25</span></td><td colspan="5" class="bn"><span class="l">24</span><span class="r">20</span></td><td colspan="5" class="bn"><span class="l">19</span><span class="r">15</span></td><td colspan="3" class="bn"><span class="l">14</span><span class="r">12</span></td><td colspan="5" class="bn"><span class="l">11</span><span class="r">7</span></td><td colspan="7" class="bn"><span class="l">6</span><span class="r">0</span></td></tr><tr><td colspan="7" class="fixed">0000001</td><td colspan="5" class="var">xs2</td><td colspan="5" class="var">xs1</td><td colspan="3" class="fixed">011</td><td colspan="5" class="var">xd</td><td colspan="7" class="fixed">0110011</td></tr></table>
+<p class="meta mono">32-bit &nbsp; match 0x02003033 &nbsp; mask 0xfe00707f</p>
+<h2>Assembly</h2>
+<pre class="asm">mulhu xd, xs1, xs2</pre>
+<h2>Operands</h2><table class='ops'><tr><th>Field</th><th>Bits</th><th>Notes</th></tr>
+<tr><td class='mono'>xs2</td><td class='mono'>24-20</td><td></td></tr>
+<tr><td class='mono'>xs1</td><td class='mono'>19-15</td><td></td></tr>
+<tr><td class='mono'>xd</td><td class='mono'>11-7</td><td></td></tr>
+</table>
+<h2>Execution Modes</h2><table class='ops'><tr><th>S</th><th>U</th><th>VS</th><th>VU</th></tr><tr><td>always</td><td>always</td><td>always</td><td>always</td></tr></table>
+<h2>Operation</h2>
+<pre class="idl"># enlarge and zero-extend the sources
+Bits&lt;MXLEN*8&#x27;d2&gt; src1 = {{MXLEN{1&#x27;b0}}, X[xs1]};
+Bits&lt;MXLEN*8&#x27;d2&gt; src2 = {{MXLEN{1&#x27;b0}}, X[xs2]};
+
+X[xd] = (src1 * src2)[(MXLEN*8&#x27;d2)-1:MXLEN];</pre>
+<p class='dim small'>Written in the UDB's Instruction Definition Language (IDL).</p>
+<h2>Operational Information</h2>
+<p>This instruction is required to have data-independent timing (Zkt).</p>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/inst/M/mulhu.yaml">spec/std/isa/inst/M/mulhu.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scountovf — Supervisor Count Overflow — RISC-V Reference</title>
+<meta name="description" content="Supervisor Count Overflow">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>scountovf</h1>
+<p class="sub">Supervisor Count Overflow</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0xda0</span></td></tr><tr><th>Privilege mode</th><td>S</td></tr><tr><th>Length</th><td>32</td></tr><tr><th>Writable</th><td>no</td></tr><tr><th>Defined by</th><td><a href="../ext/Sscofpmf.html">Sscofpmf</a></td></tr></table>
+<p>A 32-bit read-only register that contains shadow copies of the OF bits in the 29 <code>mhpmevent</code> CSRs (<code>mhpmevent3</code> - <code>mhpmevent31</code>) — where <code>scountovf</code> bit X corresponds to <code>mhpmeventX</code>.</p>
+<p>This register enables supervisor-level overflow interrupt handler software to quickly and easily determine which counter(s) have overflowed without needing to make an execution environment call up to M-mode.</p>
+<p>Read access to bit X is subject to the same <code>mcounteren</code> (or <code>mcounteren</code> and <code>hcounteren</code>) CSRs that mediate access to the <code>hpmcounter</code> CSRs by S-mode (or VS-mode).</p>
+<p>In M-mode, <code>scountovf</code> bit X is always readable. In S/HS-mode, <code>scountovf</code> bit X is readable when <code>mcounteren</code> bit X is set, and otherwise reads as zero. Similarly, in VS-mode, it is readable when both <code>mcounteren</code> and <code>hcounteren</code> bit X are set.</p>
+<p>If the Smcdeleg extension is implemented and <code>menvcfg.CDE</code> is set, attempts to read <code>scountovf</code> from VS-mode or VU-mode raise a <code>Virtual Instruction</code> exception.</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='OF31'><td class='mono'>31</td><td class='mono'>OF31</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[31] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[31] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent31 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+<tr id='OF30'><td class='mono'>30</td><td class='mono'>OF30</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[30] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[30] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent30 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+<tr id='OF29'><td class='mono'>29</td><td class='mono'>OF29</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[29] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[29] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent29 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+<tr id='OF28'><td class='mono'>28</td><td class='mono'>OF28</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[28] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[28] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent28 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+<tr id='OF27'><td class='mono'>27</td><td class='mono'>OF27</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[27] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[27] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent27 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+<tr id='OF26'><td class='mono'>26</td><td class='mono'>OF26</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[26] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[26] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent26 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+<tr id='OF25'><td class='mono'>25</td><td class='mono'>OF25</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[25] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[25] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent25 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+<tr id='OF24'><td class='mono'>24</td><td class='mono'>OF24</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[24] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[24] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent24 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+<tr id='OF23'><td class='mono'>23</td><td class='mono'>OF23</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[23] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[23] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent23 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+<tr id='OF22'><td class='mono'>22</td><td class='mono'>OF22</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[22] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[22] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent22 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+<tr id='OF21'><td class='mono'>21</td><td class='mono'>OF21</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[21] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[21] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent21 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+<tr id='OF20'><td class='mono'>20</td><td class='mono'>OF20</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[20] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[20] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent20 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+<tr id='OF19'><td class='mono'>19</td><td class='mono'>OF19</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[19] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[19] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent19 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+<tr id='OF18'><td class='mono'>18</td><td class='mono'>OF18</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[18] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[18] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent18 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+<tr id='OF17'><td class='mono'>17</td><td class='mono'>OF17</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[17] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[17] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent17 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+<tr id='OF16'><td class='mono'>16</td><td class='mono'>OF16</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[16] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[16] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent16 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+<tr id='OF15'><td class='mono'>15</td><td class='mono'>OF15</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[15] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[15] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent15 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+<tr id='OF14'><td class='mono'>14</td><td class='mono'>OF14</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[14] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[14] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent14 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+<tr id='OF13'><td class='mono'>13</td><td class='mono'>OF13</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[13] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[13] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent13 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+<tr id='OF12'><td class='mono'>12</td><td class='mono'>OF12</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[12] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[12] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent12 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+<tr id='OF11'><td class='mono'>11</td><td class='mono'>OF11</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[11] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[11] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent11 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+<tr id='OF10'><td class='mono'>10</td><td class='mono'>OF10</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[10] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[10] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent10 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+<tr id='OF9'><td class='mono'>9</td><td class='mono'>OF9</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[9] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[9] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent9 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+<tr id='OF8'><td class='mono'>8</td><td class='mono'>OF8</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[8] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[8] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent8 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+<tr id='OF7'><td class='mono'>7</td><td class='mono'>OF7</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[7] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[7] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent7 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+<tr id='OF6'><td class='mono'>6</td><td class='mono'>OF6</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[6] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[6] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent6 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+<tr id='OF5'><td class='mono'>5</td><td class='mono'>OF5</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[5] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[5] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent5 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+<tr id='OF4'><td class='mono'>4</td><td class='mono'>OF4</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[4] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[4] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent4 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+<tr id='OF3'><td class='mono'>3</td><td class='mono'>OF3</td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[3] ? CsrFieldType::ROH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return HPM_COUNTER_EN[3] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Shadow copy of mhpmevent3 overflow (OF) bit.</p>
+<p>This field is read-only zero because the counter is not enabled.</p></td></tr>
+</table>
+<h2>Software Read</h2><pre class='idl'>if (virtual_mode?() &amp;&amp; implemented?(ExtensionName::Smcdeleg) &amp;&amp; CSR[menvcfg].CDE == 1) {
+  # Smcdeleg/Ssccfg: when menvcfg.CDE=1, reads from VS-mode or VU-mode raise a virtual-instruction exception
+  raise(ExceptionCode::VirtualInstruction, mode(), $encoding);
+}
+Bits&lt;32&gt; mask;
+if (mode() == PrivilegeMode::VS) {
+  # In VS-mode, scountovf.OFX access is determined by mcounteren/hcounteren
+  mask = $bits(CSR[mcounteren]) &amp; $bits(CSR[hcounteren]);
+} else {
+  # In M-mode and S-mode, scountovf.OFX access is determined by mcounteren/scounteren
+  mask = $bits(CSR[mcounteren]) &amp; $bits(CSR[scounteren]);
+}
+
+Bits&lt;32&gt; value = 0;
+  value = value | (CSR[mhpmevent3].OF &lt;&lt; 3);
+  value = value | (CSR[mhpmevent4].OF &lt;&lt; 4);
+  value = value | (CSR[mhpmevent5].OF &lt;&lt; 5);
+  value = value | (CSR[mhpmevent6].OF &lt;&lt; 6);
+  value = value | (CSR[mhpmevent7].OF &lt;&lt; 7);
+  value = value | (CSR[mhpmevent8].OF &lt;&lt; 8);
+  value = value | (CSR[mhpmevent9].OF &lt;&lt; 9);
+  value = value | (CSR[mhpmevent10].OF &lt;&lt; 10);
+  value = value | (CSR[mhpmevent11].OF &lt;&lt; 11);
+  value = value | (CSR[mhpmevent12].OF &lt;&lt; 12);
+  value = value | (CSR[mhpmevent13].OF &lt;&lt; 13);
+  value = value | (CSR[mhpmevent14].OF &lt;&lt; 14);
+  value = value | (CSR[mhpmevent15].OF &lt;&lt; 15);
+  value = value | (CSR[mhpmevent16].OF &lt;&lt; 16);
+  value = value | (CSR[mhpmevent17].OF &lt;&lt; 17);
+  value = value | (CSR[mhpmevent18].OF &lt;&lt; 18);
+  value = value | (CSR[mhpmevent19].OF &lt;&lt; 19);
+  value = value | (CSR[mhpmevent20].OF &lt;&lt; 20);
+  value = value | (CSR[mhpmevent21].OF &lt;&lt; 21);
+  value = value | (CSR[mhpmevent22].OF &lt;&lt; 22);
+  value = value | (CSR[mhpmevent23].OF &lt;&lt; 23);
+  value = value | (CSR[mhpmevent24].OF &lt;&lt; 24);
+  value = value | (CSR[mhpmevent25].OF &lt;&lt; 25);
+  value = value | (CSR[mhpmevent26].OF &lt;&lt; 26);
+  value = value | (CSR[mhpmevent27].OF &lt;&lt; 27);
+  value = value | (CSR[mhpmevent28].OF &lt;&lt; 28);
+  value = value | (CSR[mhpmevent29].OF &lt;&lt; 29);
+  value = value | (CSR[mhpmevent30].OF &lt;&lt; 30);
+  value = value | (CSR[mhpmevent31].OF &lt;&lt; 31);
+
+return value &amp; mask;</pre>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/Sscofpmf/scountovf.yaml">spec/std/isa/csr/Sscofpmf/scountovf.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

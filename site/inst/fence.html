@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fence — Memory ordering fence — RISC-V Reference</title>
+<meta name="description" content="Memory ordering fence">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>fence</h1>
+<p class="sub">Memory ordering fence</p>
+<p>Orders memory operations.</p>
+<p>The <code>fence</code> instruction is used to order device I/O and memory accesses as viewed by other RISC-V harts and external devices or coprocessors. Any combination of device input (I), device output (O), memory reads \(R), and memory writes (W) may be ordered with respect to any combination of the same. Informally, no other RISC-V hart or external device can observe any operation in the <em>successor</em> set following a <code>fence</code> before any operation in the <em>predecessor</em> set preceding the <code>fence</code>.</p>
+<p>The predecessor and successor fields have the same format to specify operation types:</p>
+<table class='prose'><tr><td><code>pred</code> 4+</td><td><code>succ</code></td></tr><tr><td>27</td><td>26</td><td>25</td><td>24</td><td>23</td><td>22</td><td>21</td><td>20</td></tr><tr><td>PI</td><td>PO</td><td>PR</td><td>PW</td><td>SI</td><td>SO</td><td>SR</td><td>SW</td></tr></table>
+<p>.Fence mode encoding</p>
+<table class='prose'><tr><td><em>fm</em> field</td><td>Mnemonic</td><td>Meaning</td></tr><tr><td>0000</td><td><em>none</em></td><td>Normal Fence</td></tr><tr><td>1000</td><td>TSO</td><td>With <code>FENCE RW,RW</code>: exclude write-to-read ordering; otherwise: <em>Reserved for future use.</em></td></tr><tr><td><em>other</em></td><td><em>Reserved for future use.</em></td></tr></table>
+<p>When the mode field <em>fm</em> is <code>0001</code> and both the predecessor and successor sets are &#x27;RW&#x27;, then the instruction acts as a special-case <code>fence.tso</code>. <code>fence.tso</code> orders all load operations in its predecessor set before all memory operations in its successor set, and all store operations in its predecessor set before all store operations in its successor set. This leaves non-AMO store operations in the &#x27;fence.tso&#x27;s predecessor set unordered with non-AMO loads in its successor set.</p>
+<p>When mode field <em>fm</em> is not <code>0001</code>, or when mode field <em>fm</em> is <code>0001</code> but the <em>pred</em> and <em>succ</em> fields are not both &#x27;RW&#x27; (0x3), then the fence acts as a baseline fence (<em>e.g.</em>, <em>fm</em> is effectively <code>0000</code>). This is unaffected by the FIOM bits, described below (implicit promotion does not change how <code>fence.tso</code> is decoded).</p>
+<p>The <code>xs1</code> and <code>xd</code> fields are unused and ignored.</p>
+<p>In modes other than M-mode, <code>fence</code> is further affected by <code>menvcfg.FIOM</code>, <code>senvcfg.FIOM</code>&lt;% if ext?(:H) %&gt;, and/or <code>henvcfg.FIOM</code>&lt;% end %&gt; as follows:</p>
+<p>.Effective PR/PW/SR/SW in (H)S-mode</p>
+<p>!=== ! [.rotate]#<code>menvcfg.FIOM</code># ! <code>pred.PI</code> + <code>pred.PO</code> + <code>succ.SI</code> + <code>succ.SO</code> ! -&gt; + -&gt; + -&gt; + -&gt; ! effective <code>PR</code> + effective <code>PW</code> + effective <code>SR</code> + effective <code>SW</code></p>
+<p>! 0 ! - ! ! from encoding ! 1 ! 0 ! ! from encoding ! 1 ! 1 ! ! 1 !===</p>
+<p>.Effective PR/PW/SR/SW in U-mode</p>
+<p>!=== ! [.rotate]#<code>menvcfg.FIOM</code># ! [.rotate]#<code>senvcfg.FIOM</code># !  <code>pred.PI</code> + <code>pred.PO</code> + <code>succ.SI</code> + <code>succ.SO</code> ! -&gt; + -&gt; + -&gt; + -&gt; ! effective <code>PR</code> + effective <code>PW</code> + effective <code>SR</code> + effective <code>SW</code></p>
+<p>! 0 ! 0 ! - ! ! from encoding ! 0 ! 1 ! 0 ! ! from encoding ! 0 ! 1 ! 1 ! ! 1 ! 1 ! - ! 0 ! ! from encoding ! 1 ! - ! 1 ! ! 1 !===</p>
+<p>&lt;%- if ext?(:H) -%&gt; .Effective PR/PW/SR/SW in VS-mode and VU-mode</p>
+<p>!=== ! [.rotate]#<code>menvcfg.FIOM</code># ! [.rotate]#<code>henvcfg.FIOM</code># !  <code>pred.PI</code> + <code>pred.PO</code> + <code>succ.SI</code> + <code>succ.SO</code> ! -&gt; + -&gt; + -&gt; + -&gt; ! effective <code>PR</code> + effective <code>PW</code> + effective <code>SR</code> + effective <code>SW</code></p>
+<p>! 0 ! 0 ! - ! ! from encoding ! 0 ! 1 ! 0 ! ! from encoding ! 0 ! 1 ! 1 ! ! 1 ! 1 ! - ! 0 ! ! from encoding ! 1 ! - ! 1 ! ! 1 !=== &lt;%- end -%&gt;</p>
+<p class="meta"><b>Defined by:</b> <a href="../ext/I.html">I</a> &nbsp;·&nbsp; <b>Category:</b> <a href="../inst/base.html">Base &amp; Integer</a></p>
+<h2>Encoding</h2>
+<table class="enc w32"><tr><td colspan="4" class="bn"><span class="l">31</span><span class="r">28</span></td><td colspan="4" class="bn"><span class="l">27</span><span class="r">24</span></td><td colspan="4" class="bn"><span class="l">23</span><span class="r">20</span></td><td colspan="5" class="bn"><span class="l">19</span><span class="r">15</span></td><td colspan="3" class="bn"><span class="l">14</span><span class="r">12</span></td><td colspan="5" class="bn"><span class="l">11</span><span class="r">7</span></td><td colspan="7" class="bn"><span class="l">6</span><span class="r">0</span></td></tr><tr><td colspan="4" class="var">fm</td><td colspan="4" class="var">pred</td><td colspan="4" class="var">succ</td><td colspan="5" class="var">xs1</td><td colspan="3" class="fixed">000</td><td colspan="5" class="var">xd</td><td colspan="7" class="fixed">0001111</td></tr></table>
+<p class="meta mono">32-bit &nbsp; match 0x0000000f &nbsp; mask 0x0000707f</p>
+<h2>Assembly</h2>
+<pre class="asm">fence pred, succ</pre>
+<h2>Operands</h2><table class='ops'><tr><th>Field</th><th>Bits</th><th>Notes</th></tr>
+<tr><td class='mono'>fm</td><td class='mono'>31-28</td><td></td></tr>
+<tr><td class='mono'>pred</td><td class='mono'>27-24</td><td></td></tr>
+<tr><td class='mono'>succ</td><td class='mono'>23-20</td><td></td></tr>
+<tr><td class='mono'>xs1</td><td class='mono'>19-15</td><td></td></tr>
+<tr><td class='mono'>xd</td><td class='mono'>11-7</td><td></td></tr>
+</table>
+<h2>Pseudoinstructions</h2><table class='ops'><tr><th>When</th><th>Assembly</th></tr>
+<tr><td class='mono'>(pred == 4&#x27;b1111) &amp;&amp; (succ == 4&#x27;b1111)</td><td class='mono'>fence</td></tr>
+</table>
+<h2>Execution Modes</h2><table class='ops'><tr><th>S</th><th>U</th><th>VS</th><th>VU</th></tr><tr><td>always</td><td>always</td><td>always</td><td>always</td></tr></table>
+<h2>Operation</h2>
+<pre class="idl">Boolean pred_i = pred[3] == 1;
+Boolean pred_o = pred[2] == 1;
+Boolean pred_r = pred[1] == 1;
+Boolean pred_w = pred[0] == 1;
+
+Boolean succ_i = succ[3] == 1;
+Boolean succ_o = succ[2] == 1;
+Boolean succ_r = succ[1] == 1;
+Boolean succ_w = succ[0] == 1;
+
+# apply FIOM overrides
+if (mode() == PrivilegeMode::S) {
+  if (CSR[menvcfg].FIOM == 1) {
+    if (pred_i) { pred_r = true; }
+    if (pred_o) { pred_w = true; }
+    if (succ_i) { succ_r = true; }
+    if (succ_o) { succ_w = true; }
+  }
+} else if (mode() == PrivilegeMode::U) {
+  if ((CSR[menvcfg].FIOM | CSR[senvcfg].FIOM) == 1) {
+    if (pred_i) { pred_r = true; }
+    if (pred_o) { pred_w = true; }
+    if (succ_i) { succ_r = true; }
+    if (succ_o) { succ_w = true; }
+  }
+} else if (mode() == PrivilegeMode::VS || mode() == PrivilegeMode::VU) {
+  if ((CSR[menvcfg].FIOM | CSR[henvcfg].FIOM) == 1) {
+    if (pred_i) { pred_r = true; }
+    if (pred_o) { pred_w = true; }
+    if (succ_i) { succ_r = true; }
+    if (succ_o) { succ_w = true; }
+  }
+}
+
+fence(
+  pred_i, pred_o, pred_r, pred_w,
+  succ_i, succ_o, succ_r, succ_w
+);</pre>
+<p class='dim small'>Written in the UDB's Instruction Definition Language (IDL).</p>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/inst/I/fence.yaml">spec/std/isa/inst/I/fence.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

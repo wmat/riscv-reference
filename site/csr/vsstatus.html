@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vsstatus — Virtual Supervisor Status — RISC-V Reference</title>
+<meta name="description" content="Virtual Supervisor Status">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>vsstatus</h1>
+<p class="sub">Virtual Supervisor Status</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x200</span></td></tr><tr><th>Virtual address</th><td><span class='mono'>0x100</span></td></tr><tr><th>Privilege mode</th><td>VS</td></tr><tr><th>Length</th><td>VSXLEN</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td><a href="../ext/H.html">H</a></td></tr></table>
+<p>The vsstatus register tracks and controls the hart&#x27;s current operating state.</p>
+<p>It is VS-mode&#x27;s version of <code>sstatus</code>, and substitutes for it when in VS-mode (<em>i.e.</em>, in VS-mode CSR address 0x100 is <code>vsstatus</code>, not <code>sstatus</code>).</p>
+<p>Unlike the relationship between <code>sstatus</code> and <code>mstatus</code>, none of the bits in <code>vsstatus</code> are aliases of another field.</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='SD'><td class='mono'><span class='dim'>RV32</span> 31<br><span class='dim'>RV64</span> 63</td><td class='mono'>SD</td><td>RO-H</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>State Dirty</strong></p>
+<p>Read-only bit that summarizes whether any of the <code>vsstatus.FS</code>, &lt;% if ext?(:V) %&gt; <code>vsstatus.VS</code>, &lt;% end %&gt; or <code>vsstatus.XS</code> fields signal the presence of some dirty state (<em>i.e.</em>, any of them hold the value <code>11</code>).</p>
+<p>This bit is <em>not</em> an alias of <code>mstatus.SD</code> since it only reflects the state visible to VS-mode (<em>e.g.</em>, <code>status.FS</code> does not affect <code>vsstatus.SD</code>).</p></td></tr>
+<tr id='UXL'><td class='mono'>33-32</td><td class='mono'>UXL</td><td><details><summary>computed</summary><pre class='idl'>return ($array_size(VUXLEN) &gt; 1) ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return ($array_size(VUXLEN) &gt; 1) ? UNDEFINED_LEGAL : VUXLEN[0];</pre></details></td><td><b></b><p><strong>VU-mode XLEN</strong></p>
+<p>Sets the effective XLEN for VU-mode (0 = 32-bit, 1 = 64-bit, 2 = 128-bit).</p>
+<p>Since the hart only supports VUXLEN==32, this is hardwired to 0.</p>
+<p>Since the hart only supports VUXLEN==64, this is hardwired to 1.</p><p class='dim small'>Defined by: RV64</p></td></tr>
+<tr id='SPELP'><td class='mono'>23</td><td class='mono'>SPELP</td><td>RW-H</td><td>UNDEFINED_LEGAL</td><td><b>VS-mode Previous Expected Landing Pad state</b><p>Holds the previous Expected Landing Pad (<code>ELP</code>) state when entering VS-mode from a trap, and is restored to <code>ELP</code> on <code>SRET</code> from VS-mode.</p>
+<p>Defined by the Zicfilp extension.</p>
+<p>Per the privileged architecture, accesses to <code>sstatus.SPELP</code> resolve to <code>mstatus.SPELP</code> when V=0, and to <code>vsstatus.SPELP</code> when V=1; the V=1 routing is handled by the H-extension CSR address remap (<code>virtual_address</code> on this CSR), so this field is independent state — not an alias of <code>mstatus.SPELP</code>.</p>
+<p>Encoded as:</p>
+<ul><li>0 - <code>NO_LP_EXPECTED</code> - no landing pad instruction expected.</li><li>1 - <code>LP_EXPECTED</code> - a landing pad instruction is expected.</li></ul><p class='dim small'>Defined by: <a href="../ext/Zicfilp.html">Zicfilp</a></p></td></tr>
+<tr id='MXR'><td class='mono'>19</td><td class='mono'>MXR</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Make eXecutable Readable</strong></p>
+<p>Makes it possible to read executable pages when loading from effective VU-mode or VS-mode (normally, executable pages are not readable).</p>
+<ul><li>When 1, load in effective VU-mode or VS-mode from pages marked readable <strong>or executable</strong> are allowed as long as the page is marked readable (or executable and <code>status.MXR</code> is set) in the G-stage translation.</li><li>When 0, load in effective VU-mode or VS-mode from pages marked executable raise a Page Fault exception (unless <code>sstatus.MXR</code> is also set, in which case the above applies).</li></ul>
+<p>&#x27;vsstatus.MXR&#x27; affects all loads that operate under effective VU-mode or VS-mode:</p>
+<ul><li>All loads in VU-mode</li><li>All loads in VS-mode</li><li>Loads in M-mode when <code>mstatus.MPRV</code> == 1, <code>mstatus.MPV</code> == 1, and <code>mstatus.MPP</code>[1] == 0</li><li>Loads generated by one of the <code>hlv.*</code> instructions.</li></ul><p class='dim small'>Defined by: <a href="../ext/S.html">S</a></p></td></tr>
+<tr id='SUM'><td class='mono'>18</td><td class='mono'>SUM</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>permit Supervisor Memory Access</strong></p>
+<p>Allows VS-mode to read user pages.</p>
+<p>Applies to the following loads and stores:</p>
+<ul><li>All loads and stores in VS-mode.</li><li>All loads and stores in M-mode when <code>mstatus.MPRV</code> == 1, <code>mstatus.MPP</code> == 1, and <code>mstatus.MPV</code> == 1</li><li>Loads and stores generated by one of the <code>hlv.<strong></code>, <code>hlvx.</strong></code>, or <code>hsv.*</code> instructions.</li></ul>
+<p>When <code>vsstatus.SUM</code> is 0, the loads and stores from the above categories cause an <code>Illegal Instruction</code> exception if they access a user page during VS-level translation. Otherwise, a load or store from the above categories is permitted to access a user page during VS-level translation.</p><p class='dim small'>Defined by: <a href="../ext/S.html">S</a></p></td></tr>
+<tr id='XS'><td class='mono'>16-15</td><td class='mono'>XS</td><td>RO</td><td>0</td><td><b></b><p><strong>Custom (X) extension context Status</strong></p>
+<p>Summarizes the current state of any custom extension state. Either 0 - Off, 1 - Initial, 2 - Clean, 3 - Dirty. Since there are no custom extensions, this field is read-only 0.</p></td></tr>
+<tr id='FS'><td class='mono'>14-13</td><td class='mono'>FS</td><td>RW-H</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Floating point context status</strong></p>
+<p>When 0, floating point instructions (from F and D extensions) in VS-mode or VU-mode are disabled, and cause ILLEGAL INSTRUCTION exceptions. Floating point instructions in all modes, including VS-mode and VU-mode, are similarly disabled when <code>mstatus.FS</code> is clear.</p>
+<p>When a floating point register, or the <code>fcsr</code> register is written in VS-mode or VU-mode, <code>vsstatus.FS</code> is written with the value 3.</p>
+<p>Values 1 and 2 are valid write values for software, but are not interpreted by hardware other than to possibly enable a previously-disabled floating point unit.</p><p class='dim small'>Defined by: <a href="../ext/F.html">F</a></p></td></tr>
+<tr id='VS'><td class='mono'>10-9</td><td class='mono'>VS</td><td>RW-H</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Vector context status</strong></p>
+<p>When 0, vector instructions (from the V extension) are disabled, and cause ILLEGAL INSTRUCTION exceptions. When a vector register or vector CSR is written, VS obtains the value 3. Values 1 and 2 are valid write values for software, but are not interpreted by hardware other than to possibly enable a previously-disabled vector unit.</p><p class='dim small'>Defined by: <a href="../ext/Zvl32b.html">Zvl32b</a></p></td></tr>
+<tr id='SPP'><td class='mono'>8</td><td class='mono'>SPP</td><td>RW-H</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>VS-mode Previous Privilege</strong></p>
+<p>Written with the prior nominal privilege level (<em>i.e.</em>, 0 for VU-mode and 1 for VS-mode) when entering VS-mode from an exception/interrupt. Can also be written by software without immediate side-effect.</p>
+<p>On a return from an exception from VS-mode, the machine will enter the nominal privilege level stored in <code>vsstatus.SPP</code>.</p></td></tr>
+<tr id='UBE'><td class='mono'>6</td><td class='mono'>UBE</td><td><details><summary>computed</summary><pre class='idl'>return (VU_MODE_ENDIANNESS == &quot;dynamic&quot;) ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (VU_MODE_ENDIANNESS == &quot;little&quot;) {
+  # little endian
+  return 0;
+} else if (VU_MODE_ENDIANNESS == &quot;big&quot;) {
+  # big endian
+  return 1;
+} else {
+  # mutable
+  return UNDEFINED_LEGAL;
+}</pre></details></td><td><b></b><p><strong>VU-mode Big Endian</strong></p>
+<p>Controls the endianness of VU-mode (0 = little, 1 = big).</p>
+<p>Since the CPU does not support big endian, this is hardwired to 0.</p>
+<p>Since the CPU does not support big endian, this is hardwired to 1.</p><p class='dim small'>Defined by: <a href="../ext/S.html">S</a></p></td></tr>
+<tr id='SPIE'><td class='mono'>5</td><td class='mono'>SPIE</td><td>RW-H</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>VS-mode Previous Interrupt Enable</strong></p>
+<p>Written by hardware in two cases:</p>
+<ul><li>Written with prior value of <code>vsstatus.SIE</code> when entering VS-mode from an exception/interrupt.</li><li>Written with the value 1 when returning from an exception in VS-mode (via the <code>sret</code> instruction).</li></ul>
+<p>Can also be written by software without immediate side effect.</p>
+<p>Other than serving as a record of nested traps as described above, <code>vsstatus.SPIE</code> does not affect execution.</p><p class='dim small'>Defined by: <a href="../ext/S.html">S</a></p></td></tr>
+<tr id='SIE'><td class='mono'>1</td><td class='mono'>SIE</td><td>RW-H</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>VS-mode Interrupt Enable</strong></p>
+<p>Written by hardware in two cases:</p>
+<ul><li>Written with the value 0 when entering VS-mode from an exception/interrupt.</li><li>Written with the prior value of <code>vsstatus.SPIE</code> when returning from an exception in VS-mode (via <code>sret</code>).</li></ul>
+<p>Affects execution by:</p>
+<ul><li>When 0, all VS-mode interrupts are disabled when the current privilege level is VS ((H)S-mode and M-mode interrupts are still enabled).</li><li>When 1, VS-mode interrupts that are not otherwise disabled with a field in <code>vsie</code> are enabled.</li></ul></td></tr>
+</table>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/vsstatus.yaml">spec/std/isa/csr/vsstatus.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

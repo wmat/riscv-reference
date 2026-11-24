@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zhinxmin extension — RISC-V Reference</title>
+<meta name="description" content="Minimal support for half-precision floating-point instructions using integer registers">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>Zhinxmin</h1>
+<p class="sub">Minimal support for half-precision floating-point instructions using integer registers</p>
+<table class='ops'><tr><th>Version</th><th>State</th><th>Ratified</th></tr><tr><td>1.0.0</td><td>ratified</td><td>2021-11</td></tr></table>
+<p>The Zhinxmin extension provides minimal support for 16-bit half-precision floating-point instructions that operate on the x registers. The Zhinxmin extension depends upon the Zfinx extension.</p>
+<p>The Zhinxmin extension includes the following instructions from the Zhinx extension: FCVT.S.H and FCVT.H.S. If the Zdinx extension is present, the FCVT.D.H and FCVT.H.D instructions are also included.</p>
+<h2>Instructions (4)</h2><ul class='idx'><li><a href="../inst/fcvt.d.h.html">fcvt.d.h</a>: Floating-Point Convert Half-Precision to Double-Precision</li><li><a href="../inst/fcvt.h.d.html">fcvt.h.d</a>: Floating-point Convert Double-precision to Half-precision</li><li><a href="../inst/fcvt.h.s.html">fcvt.h.s</a>: Convert single-precision float to a half-precision float</li><li><a href="../inst/fcvt.s.h.html">fcvt.s.h</a>: Convert half-precision float to a single-precision float</li></ul>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

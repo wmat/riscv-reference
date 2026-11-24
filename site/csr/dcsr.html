@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dcsr — Debug Control and Status Register — RISC-V Reference</title>
+<meta name="description" content="Debug Control and Status Register">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>dcsr</h1>
+<p class="sub">Debug Control and Status Register</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x7b0</span></td></tr><tr><th>Privilege mode</th><td>D</td></tr><tr><th>Length</th><td>32</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td><a href="../ext/Sdext.html">Sdext</a></td></tr></table>
+<p>Upon entry into Debug Mode, v and prv are updated with the privilege level the hart was previously in, and cause is updated with the reason for Debug Mode entry. Other than these fields and nmip, the other fields of dcsr are only writable by the external debugger.</p>
+<p>Priority of reasons for entering Debug Mode from highest to lowest is shown below. 5:: resethaltreq 6:: halt group 3:: haltreq 2:: trigger 1:: ebreak 4:: step</p>
+<p>For compatibility with old versions of this spec, resethaltreq and haltreq are allowed to be at different positions than shown as long as:</p>
+<ol><li>resethaltreq is higher priority than haltreq</li><li>the relative order of the other four causes is maintained</li></ol>
+<p>This CSR is read/write.</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='DEBUGVER'><td class='mono'>31-28</td><td class='mono'>DEBUGVER</td><td>RO</td><td>UNDEFINED_LEGAL</td><td><b></b><p>0 (none):: There is no debug support. 4 (1.0):: Debug support exists as it is described in this document. 15 (custom):: There is debug support, but it does not conform to any available version of this spec.</p></td></tr>
+<tr id='EXTCAUSE'><td class='mono'>26-24</td><td class='mono'>EXTCAUSE</td><td>RO</td><td>0</td><td><b></b><p>When cause is 7, this optional field contains the value of a more specific halt reason than &quot;other.&quot; Otherwise it contains 0.</p>
+<p>0 (critical error):: The hart entered a critical error state, as defined in the Smdbltrp extension.</p>
+<p>All other values are reserved for future versions of this spec, or for use by other RISC-V extensions.</p></td></tr>
+<tr id='CETRIG'><td class='mono'>19</td><td class='mono'>CETRIG</td><td>RW</td><td>0</td><td><b></b><p>This bit is part of Smdbltrp and only exists when that extension is implemented. 0 (disabled):: A hart in a critical error state does not enter Debug Mode but instead asserts the critical-error signal to the platform. 1 (enabled):: A hart in a critical error state enters Debug Mode instead of asserting the critical-error signal to the platform. Upon such entry into Debug Mode, the cause field is set to 7, and the extcause field is set to 0, indicating a critical error triggered the Debug Mode entry. This cause has the highest priority among all reasons for entering Debug Mode. Resuming from Debug Mode following an entry from the critical error state returns the hart to the critical error state.</p>
+<p>When cetrig is 1, resuming from Debug Mode following an entry due to a critical error will result in an immediate re-entry into Debug Mode due to the critical error. The debugger may resume with cetrig set to 0 to allow the platform defined actions on critical-error signal to occur. Other possible actions include initiating a hart or platform reset using the Debug Module reset control.</p><p class='dim small'>Defined by: <a href="../ext/Smdbltrp.html">Smdbltrp</a></p></td></tr>
+<tr id='PELP'><td class='mono'>18</td><td class='mono'>PELP</td><td>RW</td><td>0</td><td><b></b><p>This bit is part of Zicfilp and only exists when that extension is implemented. 0 (NO_LP_EXPECTED):: No landing pad instruction expected. 1 (LP_EXPECTED):: A landing pad instruction is expected.</p><p class='dim small'>Defined by: <a href="../ext/Zicfilp.html">Zicfilp</a></p></td></tr>
+<tr id='EBREAKVS'><td class='mono'>17</td><td class='mono'>EBREAKVS</td><td>RW</td><td>0</td><td><b></b><p>0 (exception):: ebreak instructions in VS-mode behave as described in the Privileged Spec. 1 (debug mode):: ebreak instructions in VS-mode enter Debug Mode. This bit is hardwired to 0 if the hart does not support virtualization mode.</p><p class='dim small'>Defined by: <a href="../ext/H.html">H</a></p></td></tr>
+<tr id='EBREAKVU'><td class='mono'>16</td><td class='mono'>EBREAKVU</td><td>RW</td><td>0</td><td><b></b><p>0 (exception):: ebreak instructions in VU-mode behave as described in the Privileged Spec. 1 (debug mode):: ebreak instructions in VU-mode enter Debug Mode. This bit is hardwired to 0 if the hart does not support virtualization mode.</p><p class='dim small'>Defined by: <a href="../ext/H.html">H</a></p></td></tr>
+<tr id='EBREAKM'><td class='mono'>15</td><td class='mono'>EBREAKM</td><td>RW</td><td>0</td><td><b></b><p>0 (exception):: ebreak instructions in M-mode behave as described in the Privileged Spec. 1 (debug mode):: ebreak instructions in M-mode enter Debug Mode.</p></td></tr>
+<tr id='EBREAKS'><td class='mono'>13</td><td class='mono'>EBREAKS</td><td>RW</td><td>0</td><td><b></b><p>0 (exception):: ebreak instructions in S-mode behave as described in the Privileged Spec. 1 (debug mode):: ebreak instructions in S-mode enter Debug Mode. This bit is hardwired to 0 if the hart does not support S-mode.</p><p class='dim small'>Defined by: <a href="../ext/S.html">S</a></p></td></tr>
+<tr id='EBREAKU'><td class='mono'>12</td><td class='mono'>EBREAKU</td><td>RW</td><td>0</td><td><b></b><p>0 (exception):: ebreak instructions in U-mode behave as described in the Privileged Spec. 1 (debug mode):: ebreak instructions in U-mode enter Debug Mode. This bit is hardwired to 0 if the hart does not support U-mode.</p><p class='dim small'>Defined by: <a href="../ext/U.html">U</a></p></td></tr>
+<tr id='STEPIE'><td class='mono'>11</td><td class='mono'>STEPIE</td><td><details><summary>computed</summary><pre class='idl'>return (DCSR_STEPIE_TYPE == &quot;rw&quot;) ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td>0</td><td><b></b><p>0 (interrupts disabled):: Interrupts (including NMI) are disabled during single stepping with step set. This value should be supported. 1 (interrupts enabled):: Interrupts (including NMI) are enabled during single stepping with step set. Implementations may hard wire this bit to 0. In that case interrupt behavior can be emulated by the debugger. The debugger must not change the value of this bit while the hart is running.</p></td></tr>
+<tr id='STOPCOUNT'><td class='mono'>10</td><td class='mono'>STOPCOUNT</td><td><details><summary>computed</summary><pre class='idl'>return (DCSR_STOPCOUNT_TYPE == &quot;rw&quot;) ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (DCSR_STOPCOUNT_TYPE == &quot;read-only-0&quot;) {
+  return 0;
+} else if (DCSR_STOPCOUNT_TYPE == &quot;read-only-1&quot;) {
+  return 1;
+}
+return UNDEFINED_LEGAL;</pre></details></td><td><b></b><p>0 (normal):: Increment counters as usual. 1 (freeze):: Don’t increment any hart-local counters while in Debug Mode or on ebreak instructions that cause entry into Debug Mode. These counters include the instret CSR. On single-hart cores cycle should be stopped, but on multi-hart cores it must keep incrementing. An implementation may hardwire this bit to 0 or 1.</p></td></tr>
+<tr id='STOPTIME'><td class='mono'>9</td><td class='mono'>STOPTIME</td><td><details><summary>computed</summary><pre class='idl'>return (DCSR_STOPTIME_TYPE == &quot;rw&quot;) ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (DCSR_STOPTIME_TYPE == &quot;read-only-0&quot;) {
+  return 0;
+} else if (DCSR_STOPTIME_TYPE == &quot;read-only-1&quot;) {
+  return 1;
+}
+return UNDEFINED_LEGAL;</pre></details></td><td><b></b><p>0 (normal):: time continues to reflect mtime. 1 (freeze):: time is frozen at the time that Debug Mode was entered. When leaving Debug Mode, time will reflect the latest value of mtime again. While all harts have stoptime=1 and are in Debug Mode, mtime is allowed to stop incrementing. An implementation may hardwire this bit to 0 or 1.</p></td></tr>
+<tr id='CAUSE'><td class='mono'>8-6</td><td class='mono'>CAUSE</td><td>RO</td><td>0</td><td><b></b><p>Explains why Debug Mode was entered. When there are multiple reasons to enter Debug Mode in a single cycle, hardware should set cause to the cause with the highest priority. 1 (ebreak):: An ebreak instruction was executed. 2 (trigger):: A Trigger Module trigger fired with action=1. 3 (haltreq):: The debugger requested entry to Debug Mode using haltreq. 4 (step):: The hart single stepped because step was set. 5 (resethaltreq):: The hart halted directly out of reset due to resethaltreq It is also acceptable to report 3 when this happens. 6 (group):: The hart halted because it’s part of a halt group. Harts may report 3 for this cause instead. 7 (other):: The hart halted for a reason other than the ones mentioned above. extcause may contain a more specific reason.</p></td></tr>
+<tr id='V'><td class='mono'>5</td><td class='mono'>V</td><td>RW</td><td>0</td><td><b></b><p>Extends the prv field with the virtualization mode the hart was operating in when Debug Mode was entered. A debugger can change this value to change the hart’s virtualization mode when exiting Debug Mode. This bit is hardwired to 0 on harts that do not support virtualization mode.</p><p class='dim small'>Defined by: <a href="../ext/H.html">H</a></p></td></tr>
+<tr id='MPRVEN'><td class='mono'>4</td><td class='mono'>MPRVEN</td><td><details><summary>computed</summary><pre class='idl'>return (DCSR_MPRVEN_TYPE == &quot;rw&quot;) ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>if (DCSR_MPRVEN_TYPE == &quot;read-only-0&quot;) {
+  return 0;
+} else if (DCSR_MPRVEN_TYPE == &quot;read-only-1&quot;) {
+  return 1;
+}
+return UNDEFINED_LEGAL;</pre></details></td><td><b></b><p>0 (disabled):: mprv in mstatus is ignored in Debug Mode. 1 (enabled):: mprv in mstatus takes effect in Debug Mode. Implementing this bit is optional. It may be tied to either 0 or 1.</p></td></tr>
+<tr id='NMIP'><td class='mono'>3</td><td class='mono'>NMIP</td><td>RO</td><td>0</td><td><b></b><p>When set, there is a Non-Maskable-Interrupt (NMI) pending for the hart. Since an NMI can indicate a hardware error condition, reliable debugging may no longer be possible once this bit becomes set. This is implementation-dependent.</p></td></tr>
+<tr id='STEP'><td class='mono'>2</td><td class='mono'>STEP</td><td>RW</td><td>0</td><td><b></b><p>When set and not in Debug Mode, the hart will only execute a single instruction and then enter Debug Mode. The debugger must not change the value of this bit while the hart is running.</p></td></tr>
+<tr id='PRV'><td class='mono'>1-0</td><td class='mono'>PRV</td><td>RW</td><td>3</td><td><b></b><p>Contains the privilege mode the hart was operating in when Debug Mode was entered. A debugger can change this value to change the hart’s privilege mode when exiting Debug Mode.</p>
+<p>Not all privilege modes are supported on all harts. If the encoding written is not supported or the debugger is not allowed to change to it, the hart may change to any supported privilege mode.</p></td></tr>
+</table>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/dcsr.yaml">spec/std/isa/csr/dcsr.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

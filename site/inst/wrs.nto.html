@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wrs.nto — Wait-on-Reservation-Set-with-No-Timeout — RISC-V Reference</title>
+<meta name="description" content="Wait-on-Reservation-Set-with-No-Timeout">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>wrs.nto</h1>
+<p class="sub">Wait-on-Reservation-Set-with-No-Timeout</p>
+<p>To mitigate the wasteful looping in such usages, a <code>wrs.nto</code> (WRS-with-no-timeout) instruction is provided. Instead of polling for a store to a specific memory location, software registers a reservation set that includes all the bytes of the memory location using the LR instruction. Then a subsequent <code>wrs.nto</code> instruction would cause the hart to temporarily stall execution in a low-power state until a store occurs to the reservation set or an interrupt is observed.</p>
+<p>This instruction is not supported in a constrained LR/SC loop. While stalled, an implementation is permitted to occasionally terminate the stall and complete execution for any reason.</p>
+<p><code>wrs.nto</code> follows the rules of the WFI instruction for resuming execution on a pending interrupt.</p>
+<p>When the TW (Timeout Wait) bit in <code>mstatus</code> is set and <code>wrs.nto</code> is executed in any privilege mode otherthan M mode, and it does not complete within an implementation-specific bounded time limit, the <code>wrs.nto</code> instruction will cause an illegal instruction exception.</p>
+<p>When executing in VS or VU mode, if the VTW bit is set in <code>hstatus</code>, the TW bit in <code>mstatus</code> is clear, and the <code>wrs.nto</code> does not complete within an implementation-specific bounded time limit, the <code>wrs.nto</code> instruction will cause a virtual instruction exception.</p>
+<p>Since <code>wrs.nto</code> can complete execution for reasons other than stores to the reservation set, software will likely need a means of looping until the required stores have occurred.</p>
+<p><code>wrs.nto</code>, unlike WFI, is not specified to cause an illegal instruction exception if executed in U-mode when the governing TW bit is 0. WFI is typically not expected to be used in U-mode and on many systems may promptly cause an illegal instruction exception if used at U-mode. Unlike WFI, <code>wrs.nto</code> is expected to be used by software in U-mode when waiting on memory but without a deadline for that wait.</p>
+<p class="meta"><b>Defined by:</b> <a href="../ext/Zawrs.html">Zawrs</a> &nbsp;·&nbsp; <b>Category:</b> <a href="../inst/base.html">Base &amp; Integer</a></p>
+<h2>Encoding</h2>
+<table class="enc w32"><tr><td colspan="32" class="bn"><span class="l">31</span><span class="r">0</span></td></tr><tr><td colspan="32" class="fixed">00000000110100000000000001110011</td></tr></table>
+<p class="meta mono">32-bit &nbsp; match 0x00d00073 &nbsp; mask 0xffffffff</p>
+<h2>Assembly</h2>
+<pre class="asm">wrs.nto</pre>
+<h2>Execution Modes</h2><table class='ops'><tr><th>S</th><th>U</th><th>VS</th><th>VU</th></tr><tr><td>always</td><td>always</td><td>always</td><td>always</td></tr></table>
+<h2>Operation</h2>
+<pre class="idl"># wrs.nto follows TW/VTW trap rules similar to WFI, but unlike WFI it
+# does NOT cause an illegal instruction exception in U-mode when TW=0.
+
+# When TW=1, any mode other than M traps with IllegalInstruction
+if ((CSR[misa].S == 1) &amp;&amp; (CSR[mstatus].TW == 1&#x27;b1)) {
+  if (mode() != PrivilegeMode::M) {
+    raise(ExceptionCode::IllegalInstruction, mode(), $encoding);
+  }
+}
+
+# When H extension is present, TW=0, and VTW=1, VS/VU mode traps
+# with VirtualInstruction. Unlike WFI, VU does NOT trap when VTW=0.
+if (CSR[misa].H == 1) {
+  if ((CSR[mstatus].TW == 1&#x27;b0) &amp;&amp; (CSR[hstatus].VTW == 1&#x27;b1)) {
+    if ((mode() == PrivilegeMode::VS) || (mode() == PrivilegeMode::VU)) {
+      raise(ExceptionCode::VirtualInstruction, mode(), $encoding);
+    }
+  }
+}
+
+if (!ZAWRS_NTO_IS_NOP) {
+  # stall while the reservation set is valid and no interrupt is pending
+  wrs_nto();
+}</pre>
+<p class='dim small'>Written in the UDB's Instruction Definition Language (IDL).</p>
+<h2>Operational Information</h2>
+<p>This instruction is not required to have data-independent timing.</p>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/inst/Zawrs/wrs.nto.yaml">spec/std/isa/inst/Zawrs/wrs.nto.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

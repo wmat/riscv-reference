@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zfhmin extension — RISC-V Reference</title>
+<meta name="description" content="Minimal half-precision floating-point">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>Zfhmin</h1>
+<p class="sub">Minimal half-precision floating-point</p>
+<table class='ops'><tr><th>Version</th><th>State</th><th>Ratified</th></tr><tr><td>1.0.0</td><td>ratified</td><td>2021-11</td></tr></table>
+<p><code>Zfhmin</code> provides minimal support for 16-bit half-precision binary floating-point instructions. The Zfhmin extension is a subset of the <code>Zfh</code> extension, consisting only of data transfer and conversion instructions. Like <code>Zfh</code>, the <code>Zfhmin</code> extension depends on the single-precision floating-point extension, <code>F</code>. The expectation is that <code>Zfhmin</code> software primarily uses the half-precision format for storage, performing most computation in higher precision.</p>
+<p>The <code>Zfhmin</code> extension includes the following instructions from the <code>Zfh</code> extension: <code>flh</code>, <code>fsh</code>, <code>fmv.x.h</code>, <code>fmv.h.x</code>, <code>fcvt.s.h</code>, and <code>fcvt.h.s</code>. If the <code>D</code> extension is present, the <code>fcvt.d.h</code> and <code>fcvt.h.d</code> instructions are also included. If the <code>Q</code> extension is present, the <code>fcvt.q.h</code> and <code>fcvt.h.q</code> instructions are additionally included.</p>
+<p class='admon'><b>Note</b></p>
+<p><code>Zfhmin</code> does not include the <code>fsgnj.h</code> instruction, because it suffices to instead use the <code>fsgnj.s</code> instruction to move half-precision values between floating-point registers.</p>
+<p>Half-precision addition, subtraction, multiplication, division, and square-root operations can be faithfully emulated by converting the half-precision operands to single-precision, performing the operation using single-precision arithmetic, then converting back to half-precision. cite:[roux:hal-01091186] Performing half-precision fused multiply-addition using this method incurs a 1-ulp error on some inputs for the RNE and RMM rounding modes.</p>
+<p>Conversion from 8- or 16-bit integers to half-precision can be emulated by first converting to single-precision, then converting to half-precision. Conversion from 32-bit integer can be emulated by first converting to double-precision. If the <code>D</code> extension is not present and a 1-ulp error under RNE or RMM is tolerable, 32-bit integers can be first converted to single-precision instead. The same remark applies to conversions from 64-bit integers without the <code>Q</code> extension.</p>
+<h2>Instructions (10)</h2><ul class='idx'><li><a href="../inst/fcvt.d.h.html">fcvt.d.h</a>: Floating-Point Convert Half-Precision to Double-Precision</li><li><a href="../inst/fcvt.h.d.html">fcvt.h.d</a>: Floating-point Convert Double-precision to Half-precision</li><li><a href="../inst/fcvt.h.q.html">fcvt.h.q</a>: Floating-point Convert Quad-precision to Half-precision</li><li><a href="../inst/fcvt.h.s.html">fcvt.h.s</a>: Convert single-precision float to a half-precision float</li><li><a href="../inst/fcvt.q.h.html">fcvt.q.h</a>: Floating-point Convert Half-precision to Quad-precision</li><li><a href="../inst/fcvt.s.h.html">fcvt.s.h</a>: Convert half-precision float to a single-precision float</li><li><a href="../inst/flh.html">flh</a>: Half-precision floating-point load</li><li><a href="../inst/fmv.h.x.html">fmv.h.x</a>: Half-precision floating-point move from integer</li><li><a href="../inst/fmv.x.h.html">fmv.x.h</a>: Move half-precision value from floating-point to integer register</li><li><a href="../inst/fsh.html">fsh</a>: Half-precision floating-point store</li></ul>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mideleg — Machine Interrupt Delegation — RISC-V Reference</title>
+<meta name="description" content="Machine Interrupt Delegation">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>mideleg</h1>
+<p class="sub">Machine Interrupt Delegation</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x303</span></td></tr><tr><th>Privilege mode</th><td>M</td></tr><tr><th>Length</th><td>MXLEN</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td>(<a href="../ext/Sm.html">Sm</a> <span class='dim'>&lt;= 1.9.1</span> or (<a href="../ext/S.html">S</a> <span class='dim'>&gt; 1.9.1</span> and <a href="../ext/Sm.html">Sm</a> <span class='dim'>&gt; 1.9.1</span>))</td></tr></table>
+<p>Controls exception delegation from M-mode to HS/S-mode</p>
+<p>By default, all traps at any privilege level are handled in machine mode, though a machine-mode handler can redirect traps back to the appropriate level with the <code>MRET</code> instruction. To increase performance, implementations can provide individual read/write bits within <code>mideleg</code> to indicate that certain exceptions and interrupts should be processed directly by a lower privilege level.</p>
+<p>In harts with S-mode, the <code>mideleg</code> register must exist, and setting a bit <code>mideleg</code> will delegate the corresponding trap, when occurring in S-mode or U-mode, to the S-mode trap handler &lt;%- if ext?(:H) -%&gt; (which could further be delegated to VS-mode through hideleg) &lt;%- end -%&gt; . &lt;%- if ext?(:S, &quot;&gt; 1.9.1&quot;) -%&gt; In harts without S-mode, the <code>mideleg</code> register should not exist.</p>
+<p class='admon'><b>Note</b></p>
+<p>In versions 1.9.1 and earlier , this register existed but was hardwired to zero in M-mode only, or M/U without N harts. There is no reason to require they return zero in those cases, as the <code>misa</code> register indicates whether they exist.</p>
+<p>&lt;%- else -%&gt; In harts without S-mode, the <code>mideleg</code> register is read-only zero. &lt;%- end -%&gt;</p>
+<p>An implementation can choose to subset the delegatable traps, with the supported delegatable bits found by writing one to every bit location, then reading back the value in <code>mideleg</code> to see which bit positions hold a one.</p>
+<p class='admon'><b>Note</b></p>
+<p>Version 1.11 and earlier prohibited having any bits of <code>mideleg</code> be read-only one. Platform standards may always add such restrictions.</p>
+<p>Traps never transition from a more-privileged mode to a less-privileged mode. For example, if M-mode has delegated illegal-instruction exceptions to S-mode, and M-mode software later executes an illegal instruction, the trap is taken in M-mode, rather than being delegated to S-mode. By contrast, traps may be taken horizontally. Using the same example, if M-mode has delegated illegal-instruction exceptions to S-mode, and S-mode software later executes an illegal instruction, the trap is taken in S-mode.</p>
+<p>Delegated interrupts result in the interrupt being masked at the delegator privilege level. For example, if the supervisor timer interrupt (STI) is delegated to S-mode by setting <code>mideleg</code>[5], STIs will not be taken when executing in M-mode. By contrast, if <code>mideleg</code>[5] is clear, STIs can be taken in any mode and regardless of current mode will transfer control to M-mode.</p>
+<p><code>mideleg</code> holds trap delegation bits for individual interrupts, with the layout of bits matching those in the <code>mip</code> register (i.e., STIP interrupt delegation control is located in bit 5).</p>
+<p>For exceptions that cannot occur in less privileged modes, the corresponding <code>medeleg</code> bits should be read-only zero. In particular, <code>medeleg</code>[11] is read-only zero.</p>
+<p>The <code>medeleg</code>[16] is read-only zero as double trap is not delegatable.</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='LCOFI'><td class='mono'>13</td><td class='mono'>LCOFI</td><td><details><summary>computed</summary><pre class='idl'>return MIDELEG_DELEGATABLE[13] ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td>0</td><td><b></b><p><strong>Local Counter Overflow Interrupt delegation</strong></p>
+<p>When 1, local counter overflow interrupts are delegated to (H)S-mode.</p><p class='dim small'>Defined by: <a href="../ext/Sscofpmf.html">Sscofpmf</a></p></td></tr>
+<tr id='SGEI'><td class='mono'>12</td><td class='mono'>SGEI</td><td>RO</td><td><details><summary>computed</summary><pre class='idl'>return MIDELEG_DELEGATABLE[12] ? 1 : 0;</pre></details></td><td><b></b><p><strong>Supervisor Guest External Interrupt delegation</strong></p>
+<p>Supervisor Guest External interrupts are always delegated to HS-mode when any guest external interrupts are implemented (<code>NUM_EXTERNAL_GUEST_INTERRUPTS</code> is nonzero), so this field is read-only one; otherwise it is read-only zero.</p><p class='dim small'>Defined by: <a href="../ext/H.html">H</a></p></td></tr>
+<tr id='MEI'><td class='mono'>11</td><td class='mono'>MEI</td><td><details><summary>computed</summary><pre class='idl'>return MIDELEG_DELEGATABLE[11] ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td>0</td><td><b></b><p><strong>Machine External interrupt delegation</strong></p>
+<p>When 1, Machine External interrupts are delegated to HS/S-mode. This is unusual but permitted. See https://github.com/riscv/riscv-isa-manual/issues/3162.</p></td></tr>
+<tr id='VSEI'><td class='mono'>10</td><td class='mono'>VSEI</td><td>RO</td><td>1</td><td><b></b><p><strong>Virtual Supervisor External interrupt delegation</strong></p>
+<p>Virtual Supervisor External Interrupts are always delegated to HS-mode, so this field is read-only one.</p><p class='dim small'>Defined by: <a href="../ext/H.html">H</a></p></td></tr>
+<tr id='SEI'><td class='mono'>9</td><td class='mono'>SEI</td><td><details><summary>computed</summary><pre class='idl'>return MIDELEG_DELEGATABLE[9] ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td>0</td><td><b></b><p><strong>Supervisor External interrupt delegation</strong></p>
+<p>When 1, Supervisor External interrupts are delegated to HS/S-mode.</p></td></tr>
+<tr id='MTI'><td class='mono'>7</td><td class='mono'>MTI</td><td><details><summary>computed</summary><pre class='idl'>return MIDELEG_DELEGATABLE[7] ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td>0</td><td><b></b><p><strong>Machine Timer interrupt delegation</strong></p>
+<p>When 1, Machine Timer interrupts are delegated to HS/S-mode. This is unusual but permitted. See https://github.com/riscv/riscv-isa-manual/issues/3162.</p></td></tr>
+<tr id='VSTI'><td class='mono'>6</td><td class='mono'>VSTI</td><td>RO</td><td>1</td><td><b></b><p><strong>Virtual Supervisor Timer interrupt delegation</strong></p>
+<p>When 1, Virtual Supervisor Timer interrupts are delegated to HS-mode.</p>
+<p>Virtual Supervisor Time Interrupts are always delegated to HS-mode, so this field is read-only one.</p><p class='dim small'>Defined by: <a href="../ext/H.html">H</a></p></td></tr>
+<tr id='STI'><td class='mono'>5</td><td class='mono'>STI</td><td><details><summary>computed</summary><pre class='idl'>return MIDELEG_DELEGATABLE[5] ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td>0</td><td><b></b><p><strong>Supervisor Timer interrupt delegation</strong></p>
+<p>When 1, Supervisor Timer interrupts are delegated to HS/S-mode.</p></td></tr>
+<tr id='MSI'><td class='mono'>3</td><td class='mono'>MSI</td><td><details><summary>computed</summary><pre class='idl'>return MIDELEG_DELEGATABLE[3] ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td>0</td><td><b></b><p><strong>Machine Software interrupt delegation</strong></p>
+<p>When 1, Machine Software interrupts are delegated to HS/S-mode. This is unusual but permitted. See https://github.com/riscv/riscv-isa-manual/issues/3162.</p></td></tr>
+<tr id='VSSI'><td class='mono'>2</td><td class='mono'>VSSI</td><td>RO</td><td>1</td><td><b></b><p><strong>Virtual Supervisor Software Interrupt delegation</strong></p>
+<p>When 1, Virtual Supervisor Software interrupts are delegated to HS-mode.</p>
+<p>Virtual Supervisor Software Interrupts are always delegated to HS-mode, so this field is read-only one.</p><p class='dim small'>Defined by: <a href="../ext/H.html">H</a></p></td></tr>
+<tr id='SSI'><td class='mono'>1</td><td class='mono'>SSI</td><td><details><summary>computed</summary><pre class='idl'>return MIDELEG_DELEGATABLE[1] ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td>0</td><td><b></b><p><strong>Supervisor Software Interrupt delegation</strong></p>
+<p>When 1, Supervisor Software interrupts are delegated to HS/S-mode.</p></td></tr>
+</table>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/mideleg.yaml">spec/std/isa/csr/mideleg.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

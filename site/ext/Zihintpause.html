@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zihintpause extension — RISC-V Reference</title>
+<meta name="description" content="Pause Hint">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>Zihintpause</h1>
+<p class="sub">Pause Hint</p>
+<table class='ops'><tr><th>Version</th><th>State</th><th>Ratified</th></tr><tr><td>2.0.0</td><td>ratified</td><td>2021-02</td></tr></table>
+<p>The PAUSE instruction is a HINT that indicates the current hart&#x27;s rate of instruction retirement should be temporarily reduced or paused. The duration of its effect must be bounded and may be zero. (((PAUSE, HINT))) (((HINT, PAUSE)))</p>
+<p class='admon'><b>Note</b></p>
+<p>Software can use the PAUSE instruction to reduce energy consumption while executing spin-wait code sequences. Multithreaded cores might temporarily relinquish execution resources to other harts when PAUSE is executed. It is recommended that a PAUSE instruction generally be included in the code sequence for a spin-wait loop. (((PAUSE, energy consumption)))</p>
+<p>A future extension might add primitives similar to the x86 MONITOR/MWAIT instructions, which provide a more efficient mechanism to wait on writes to a specific memory location. However, these instructions would not supplant PAUSE. PAUSE is more appropriate when polling for non-memory events, when polling for multiple events, or when software does not know precisely what events it is polling for.</p>
+<p>The duration of a PAUSE instruction&#x27;s effect may vary significantly within and among implementations. In typical implementations this duration should be much less than the time to perform a context switch, probably more on the rough order of an on-chip cache miss latency or a cacheless access to main memory. (((PAUSE, duration)))</p>
+<p>A series of PAUSE instructions can be used to create a cumulative delay loosely proportional to the number of PAUSE instructions. In spin-wait loops in portable code, however, only one PAUSE instruction should be used before re-evaluating loop conditions, else the hart might stall longer than optimal on some implementations, degrading system performance.</p>
+<p>PAUSE is encoded as a FENCE instruction with <em>pred</em>=<code>W</code>, <em>succ</em>=<code>0</code>, <em>fm</em>=<code>0</code>, <em>rd</em>=<code>x0</code>, and <em>rs1</em>=<code>x0</code>.</p>
+<p class='admon'><b>Note</b></p>
+<p>PAUSE is encoded as a hint within the FENCE opcode because some implementations are expected to deliberately stall the PAUSE instruction until outstanding memory transactions have completed. Because the successor set is null, however, PAUSE does not <em>mandate</em> any particular memory ordering--hence, it truly is a HINT. (((PAUSE, encoding)))</p>
+<p>Like other FENCE instructions, PAUSE cannot be used within LR/SC sequences without voiding the forward-progress guarantee. (((PAUSE, LR/RC sequences)))</p>
+<p>The choice of a predecessor set of W is arbitrary, since the successor set is null. Other HINTs similar to PAUSE might be encoded with other predecessor sets.</p>
+<h2>Instructions (1)</h2><ul class='idx'><li><a href="../inst/pause.html">pause</a>: Pause hint</li></ul>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

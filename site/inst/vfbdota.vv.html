@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vfbdota.vv — Vector FP32 Batched Dot Product Accumulate — RISC-V Reference</title>
+<meta name="description" content="Vector FP32 Batched Dot Product Accumulate">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>vfbdota.vv</h1>
+<p class="sub">Vector FP32 Batched Dot Product Accumulate</p>
+<p>Performs a batched dot-product operation on FP32 vectors, accumulating into FP32. The instruction is reserved unless <code>SEW=32</code> and <code>LMUL=1</code>. The <code>vs1</code>, <code>vs2</code>, and <code>vd</code> operands all have <code>EEW=SEW</code>.</p>
+<p>The batched dot-product family treats <code>vs1</code> as an EMUL=1 vector register group and <code>vs2</code> as an EMUL=8 vector register group, computing eight independent dot products and accumulating the results into <code>vd</code>. <code>vl</code> sets the length of each dot product. Tail elements are substituted with the bit pattern of all zeros, then the computation is performed as though <code>vl=VLMAX</code>.</p>
+<p>For long-vector implementations with <code>VLEN &gt; 8*EEW</code>, <code>ci</code> is a 3-bit scaled-by-8 immediate indicating which eight elements of <code>vd</code> are read and written. The <code>ci</code> field is encoded in <code>vs2[2:0]</code>; those bits are not needed for the register address because <code>vs2</code> addresses an EMUL=8 register group. The instruction is reserved if <code>ci &gt;= VLEN/(8*EEW)</code>. Destination elements at or beyond <code>ci+8</code> are tail elements, elements below <code>ci</code> are prestart elements, and the remaining elements are body elements. The destination vector register group cannot overlap either source vector register group. Masked-off body elements follow the current mask agnostic or undisturbed policy, and the instruction is reserved when <code>vstart</code> is nonzero; exceptions are always reported with <code>vstart=0</code>.</p>
+<p>The FP32 products are first computed to full precision, setting the invalid operation exception flag as appropriate. The products are then optionally rounded to FP32 according to the dynamic rounding mode, setting the inexact, overflow, and underflow exception flags as appropriate. The sum of these products and the accumulator is then computed as though by <code>vfredusum.vs</code> with <code>SEW=32</code>, including the setting of exception flags.</p>
+<p>This formulation allows significant implementation flexibility while being sufficiently precise to implement SGEMM. The algorithm used by <code>vfredusum.vs</code> offers several implementation choices; implementations are not required to use the same algorithm configuration for <code>vfbdota.vv</code> as for <code>vfredusum.vs</code>.</p>
+<p class="meta"><b>Defined by:</b> <a href="../ext/Zvfbdota32f.html">Zvfbdota32f</a> &nbsp;·&nbsp; <b>Category:</b> <a href="../inst/vector.html">Vector</a></p>
+<h2>Encoding</h2>
+<table class="enc w32"><tr><td colspan="6" class="bn"><span class="l">31</span><span class="r">26</span></td><td colspan="1" class="bn"><span class="l">25</span></td><td colspan="2" class="bn"><span class="l">24</span><span class="r">23</span></td><td colspan="3" class="bn"><span class="l">22</span><span class="r">20</span></td><td colspan="5" class="bn"><span class="l">19</span><span class="r">15</span></td><td colspan="3" class="bn"><span class="l">14</span><span class="r">12</span></td><td colspan="5" class="bn"><span class="l">11</span><span class="r">7</span></td><td colspan="7" class="bn"><span class="l">6</span><span class="r">0</span></td></tr><tr><td colspan="6" class="fixed">101011</td><td colspan="1" class="var">vm</td><td colspan="2" class="var">vs2</td><td colspan="3" class="var">ci</td><td colspan="5" class="var">vs1</td><td colspan="3" class="fixed">001</td><td colspan="5" class="var">vd</td><td colspan="7" class="fixed">1110111</td></tr></table>
+<p class="meta mono">32-bit &nbsp; match 0xac001077 &nbsp; mask 0xfc00707f</p>
+<h2>Assembly</h2>
+<pre class="asm">vfbdota.vv vd, vs2, vs1, ci, vm</pre>
+<h2>Operands</h2><table class='ops'><tr><th>Field</th><th>Bits</th><th>Notes</th></tr>
+<tr><td class='mono'>vm</td><td class='mono'>25-25</td><td></td></tr>
+<tr><td class='mono'>vs2</td><td class='mono'>24-23</td><td></td></tr>
+<tr><td class='mono'>ci</td><td class='mono'>22-20</td><td></td></tr>
+<tr><td class='mono'>vs1</td><td class='mono'>19-15</td><td></td></tr>
+<tr><td class='mono'>vd</td><td class='mono'>11-7</td><td></td></tr>
+</table>
+<h2>Execution Modes</h2><table class='ops'><tr><th>S</th><th>U</th><th>VS</th><th>VU</th></tr><tr><td>always</td><td>always</td><td>always</td><td>always</td></tr></table>
+<h2>Operational Information</h2>
+<p>This instruction is not required to have data-independent timing.</p>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/inst/Zvfbdota32f/vfbdota.vv.yaml">spec/std/isa/inst/Zvfbdota32f/vfbdota.vv.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

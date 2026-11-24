@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hvip — Hypervisor Virtual Interrupt Pending Register — RISC-V Reference</title>
+<meta name="description" content="Hypervisor Virtual Interrupt Pending Register">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>hvip</h1>
+<p class="sub">Hypervisor Virtual Interrupt Pending Register</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x645</span></td></tr><tr><th>Privilege mode</th><td>S</td></tr><tr><th>Length</th><td>SXLEN</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td><a href="../ext/H.html">H</a></td></tr></table>
+<p>The <code>hvip</code> register is an HSXLEN-bit read/write register that a hypervisor can write to indicate virtual interrupts intended for VS-mode. It contains interrupt-pending bits for virtual interrupts such as VS-level external interrupts, timer interrupts, and software interrupts.</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='VSEIP'><td class='mono'>10</td><td class='mono'>VSEIP</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>Pending interrupt bit for VS-level external interrupts. This bit is writable and is set to 1 to assert a VS-level external interrupt. TODO: assert the interrupt</p></td></tr>
+<tr id='VSTIP'><td class='mono'>6</td><td class='mono'>VSTIP</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>Pending interrupt bit for VS-level timer interrupts. This bit is writable and is set to 1 to assert a VS-level timer interrupt. TODO: assert the interrupt</p></td></tr>
+<tr id='VSSIP'><td class='mono'>2</td><td class='mono'>VSSIP</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>Pending interrupt bit for VS-level software interrupts. This bit is writable and is set to 1 to assert a VS-level software interrupt. TODO: assert the interrupt</p></td></tr>
+</table>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/H/hvip.yaml">spec/std/isa/csr/H/hvip.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

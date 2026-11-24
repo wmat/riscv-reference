@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fleq.q — Floating-Point Less Than or Equal Quiet Quad-Precision — RISC-V Reference</title>
+<meta name="description" content="Floating-Point Less Than or Equal Quiet Quad-Precision">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>fleq.q</h1>
+<p class="sub">Floating-Point Less Than or Equal Quiet Quad-Precision</p>
+<p>The <code>fleq.q</code> performs the specified comparison between floating-point registers <code>fs1</code> and <code>fs2</code>, and writes 1 to integer register <code>xd</code> if the condition holds, and 0 otherwise.</p>
+<p><code>fleq.q</code> is defined like <code>fle.q</code>, except that quiet <em>NaN</em> inputs do not cause the invalid operation exception flag to be set.</p>
+<p class="meta"><b>Defined by:</b> (<a href="../ext/Q.html">Q</a> and <a href="../ext/Zfa.html">Zfa</a>) &nbsp;·&nbsp; <b>Category:</b> <a href="../inst/fp.html">Floating-Point</a></p>
+<h2>Encoding</h2>
+<table class="enc w32"><tr><td colspan="7" class="bn"><span class="l">31</span><span class="r">25</span></td><td colspan="5" class="bn"><span class="l">24</span><span class="r">20</span></td><td colspan="5" class="bn"><span class="l">19</span><span class="r">15</span></td><td colspan="3" class="bn"><span class="l">14</span><span class="r">12</span></td><td colspan="5" class="bn"><span class="l">11</span><span class="r">7</span></td><td colspan="7" class="bn"><span class="l">6</span><span class="r">0</span></td></tr><tr><td colspan="7" class="fixed">1010011</td><td colspan="5" class="var">fs2</td><td colspan="5" class="var">fs1</td><td colspan="3" class="fixed">100</td><td colspan="5" class="var">xd</td><td colspan="7" class="fixed">1010011</td></tr></table>
+<p class="meta mono">32-bit &nbsp; match 0xa6004053 &nbsp; mask 0xfe00707f</p>
+<h2>Assembly</h2>
+<pre class="asm">fleq.q xd, fs1, fs2</pre>
+<h2>Operands</h2><table class='ops'><tr><th>Field</th><th>Bits</th><th>Notes</th></tr>
+<tr><td class='mono'>fs2</td><td class='mono'>24-20</td><td></td></tr>
+<tr><td class='mono'>fs1</td><td class='mono'>19-15</td><td></td></tr>
+<tr><td class='mono'>xd</td><td class='mono'>11-7</td><td></td></tr>
+</table>
+<h2>Execution Modes</h2><table class='ops'><tr><th>S</th><th>U</th><th>VS</th><th>VU</th></tr><tr><td>always</td><td>always</td><td>always</td><td>always</td></tr></table>
+<h2>Operational Information</h2>
+<p>This instruction is not required to have data-independent timing.</p>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/inst/Zfa/fleq.q.yaml">spec/std/isa/inst/Zfa/fleq.q.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

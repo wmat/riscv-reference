@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dret — Return from Debug Mode — RISC-V Reference</title>
+<meta name="description" content="Return from Debug Mode">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>dret</h1>
+<p class="sub">Return from Debug Mode</p>
+<p>Resumes execution after Debug Mode. <code>dret</code> is only legal in Debug Mode; executing it in any other mode raises an Illegal Instruction exception.</p>
+<p>When executed in Debug Mode, <code>dret</code>:</p>
+<ol><li>Sets the PC to the value in <code>dpc</code>.</li><li>Changes the privilege and virtualization mode to those held in <code>dcsr.PRV</code> and <code>dcsr.V</code>.</li><li>If the new privilege mode is less privileged than M-mode, clears <code>mstatus.MPRV</code>.</li><li>If Smdbltrp is implemented and the new privilege mode is less privileged than M-mode, clears <code>mstatus.MDT</code>.</li><li>If Ssdbltrp is implemented and the new privilege mode is U, VS, or VU, clears <code>sstatus.SDT</code>; if the new mode is VU, also clears <code>vsstatus.SDT</code>.</li><li>If Zicfilp is implemented, sets <code>ELP</code> to <code>dcsr.PELP</code> if Zicfilp is enabled (<code>xLPE</code>=1) in the new privilege mode, otherwise to <code>NO_LP_EXPECTED</code>, and then clears <code>dcsr.PELP</code>.</li><li>Leaves Debug Mode.</li></ol>
+<p class="meta"><b>Defined by:</b> <a href="../ext/Sdext.html">Sdext</a> &nbsp;·&nbsp; <b>Category:</b> <a href="../inst/priv.html">Privileged &amp; Debug</a></p>
+<h2>Encoding</h2>
+<table class="enc w32"><tr><td colspan="32" class="bn"><span class="l">31</span><span class="r">0</span></td></tr><tr><td colspan="32" class="fixed">01111011001000000000000001110011</td></tr></table>
+<p class="meta mono">32-bit &nbsp; match 0x7b200073 &nbsp; mask 0xffffffff</p>
+<h2>Assembly</h2>
+<pre class="asm">dret</pre>
+<h2>Execution Modes</h2><table class='ops'><tr><th>S</th><th>U</th><th>VS</th><th>VU</th></tr><tr><td>never</td><td>never</td><td>never</td><td>never</td></tr></table>
+<h2>Operation</h2>
+<pre class="idl"># UDB does not yet model Debug Mode state, so the hart can never be in Debug
+# Mode and dret is always illegal, regardless of privilege mode.
+# TODO: once Debug Mode is modeled, raise this only when the hart is not in
+# Debug Mode.
+raise (ExceptionCode::IllegalInstruction, mode(), $encoding);
+
+# determine the resume mode from dcsr.PRV/dcsr.V
+PrivilegeMode new_mode = PrivilegeMode::M;
+if (CSR[dcsr].PRV == 2&#x27;b11) {
+  new_mode = PrivilegeMode::M;
+} else if (CSR[dcsr].PRV == 2&#x27;b01) {
+  new_mode = PrivilegeMode::S;
+  if (implemented?(ExtensionName::H)) {
+    if (CSR[dcsr].V == 1&#x27;b1) {
+      new_mode = PrivilegeMode::VS;
+    }
+  }
+} else if (CSR[dcsr].PRV == 2&#x27;b00) {
+  new_mode = PrivilegeMode::U;
+  if (implemented?(ExtensionName::H)) {
+    if (CSR[dcsr].V == 1&#x27;b1) {
+      new_mode = PrivilegeMode::VU;
+    }
+  }
+} else {
+  unpredictable(&quot;dcsr.PRV holds a reserved encoding; the hart may resume in any supported privilege mode&quot;);
+}
+
+if (new_mode != PrivilegeMode::M) {
+  if (implemented?(ExtensionName::U)) {
+    CSR[mstatus].MPRV = 0;
+  }
+  if (implemented?(ExtensionName::Smdbltrp)) {
+    CSR[mstatus].MDT = 1&#x27;b0;
+  }
+}
+
+# TODO: Ssdbltrp: if new_mode is U, VS, or VU, clear sstatus.SDT; if new_mode
+# is VU, also clear vsstatus.SDT. UDB does not yet define the SDT fields.
+
+if (implemented?(ExtensionName::Zicfilp)) {
+  # TODO: set ELP to dcsr.PELP if xLPE is enabled for new_mode, otherwise to
+  # NO_LP_EXPECTED. UDB does not yet model the ELP state, so this restore
+  # must happen before dcsr.PELP is cleared below once it is added.
+  CSR[dcsr].PELP = 1&#x27;b0;
+}
+
+set_mode(new_mode);
+$pc = $bits(CSR[dpc]);</pre>
+<p class='dim small'>Written in the UDB's Instruction Definition Language (IDL).</p>
+<h2>Operational Information</h2>
+<p>This instruction is not required to have data-independent timing.</p>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/inst/Sdext/dret.yaml">spec/std/isa/inst/Sdext/dret.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

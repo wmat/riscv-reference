@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>csrrs — Atomic Read and Set Bits in CSR — RISC-V Reference</title>
+<meta name="description" content="Atomic Read and Set Bits in CSR">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>csrrs</h1>
+<p class="sub">Atomic Read and Set Bits in CSR</p>
+<p>Atomically read and set bits in a CSR.</p>
+<p>Reads the value of the CSR, zero-extends the value to <code>XLEN</code> bits, and writes it to integer register <code>xd</code>. The initial value in integer register <code>xs1</code> is treated as a bit mask that specifies bit positions to be set in the CSR. Any bit that is high in <code>xs1</code> will cause the corresponding bit to be set in the CSR, if that CSR bit is writable. Other bits in the CSR are not explicitly written.</p>
+<p class="meta"><b>Defined by:</b> <a href="../ext/Zicsr.html">Zicsr</a> &nbsp;·&nbsp; <b>Category:</b> <a href="../inst/base.html">Base &amp; Integer</a></p>
+<h2>Encoding</h2>
+<table class="enc w32"><tr><td colspan="12" class="bn"><span class="l">31</span><span class="r">20</span></td><td colspan="5" class="bn"><span class="l">19</span><span class="r">15</span></td><td colspan="3" class="bn"><span class="l">14</span><span class="r">12</span></td><td colspan="5" class="bn"><span class="l">11</span><span class="r">7</span></td><td colspan="7" class="bn"><span class="l">6</span><span class="r">0</span></td></tr><tr><td colspan="12" class="var">csr</td><td colspan="5" class="var">xs1</td><td colspan="3" class="fixed">010</td><td colspan="5" class="var">xd</td><td colspan="7" class="fixed">1110011</td></tr></table>
+<p class="meta mono">32-bit &nbsp; match 0x00002073 &nbsp; mask 0x0000707f</p>
+<h2>Assembly</h2>
+<pre class="asm">csrrs xd, csr, xs1</pre>
+<h2>Operands</h2><table class='ops'><tr><th>Field</th><th>Bits</th><th>Notes</th></tr>
+<tr><td class='mono'>csr</td><td class='mono'>31-20</td><td></td></tr>
+<tr><td class='mono'>xs1</td><td class='mono'>19-15</td><td></td></tr>
+<tr><td class='mono'>xd</td><td class='mono'>11-7</td><td></td></tr>
+</table>
+<h2>Pseudoinstructions</h2><table class='ops'><tr><th>When</th><th>Assembly</th></tr>
+<tr><td class='mono'>xs1 == 0 &amp;&amp; csr == 0x001</td><td class='mono'>frflags xd</td></tr>
+<tr><td class='mono'>xs1 == 0 &amp;&amp; csr == 0x002</td><td class='mono'>frrm xd</td></tr>
+<tr><td class='mono'>xs1 == 0 &amp;&amp; csr == 0x003</td><td class='mono'>frcsr xd</td></tr>
+<tr><td class='mono'>xs1 == 0 &amp;&amp; csr == 0xC00</td><td class='mono'>rdcycle xd</td></tr>
+<tr><td class='mono'>xs1 == 0 &amp;&amp; csr == 0xC01</td><td class='mono'>rdtime xd</td></tr>
+<tr><td class='mono'>xs1 == 0 &amp;&amp; csr == 0xC02</td><td class='mono'>rdinstret xd</td></tr>
+<tr><td class='mono'>xs1 == 0 &amp;&amp; csr == 0xC80</td><td class='mono'>rdcycleh xd</td></tr>
+<tr><td class='mono'>xs1 == 0 &amp;&amp; csr == 0xC81</td><td class='mono'>rdtimeh xd</td></tr>
+<tr><td class='mono'>xs1 == 0 &amp;&amp; csr == 0xC82</td><td class='mono'>rdinstreth xd</td></tr>
+<tr><td class='mono'>xs1 == 0</td><td class='mono'>csrr xd, csr</td></tr>
+<tr><td class='mono'>xd == 0</td><td class='mono'>csrs csr, xs1</td></tr>
+</table>
+<h2>Execution Modes</h2><table class='ops'><tr><th>S</th><th>U</th><th>VS</th><th>VU</th></tr><tr><td>always</td><td>always</td><td>always</td><td>always</td></tr></table>
+<h2>Operation</h2>
+<pre class="idl">Boolean will_write = xs1 != 0;
+
+Csr csr_handle = direct_csr_lookup(csr);
+
+# permission checks
+if (csr_handle.valid == false) {
+  unimplemented_csr($encoding);
+} else if (!compatible_mode?(csr_handle.mode, mode())) {
+  raise (ExceptionCode::IllegalInstruction, mode(), $encoding);
+} else if (will_write &amp;&amp; csr_handle.writable == false) {
+  raise (ExceptionCode::IllegalInstruction, mode(), $encoding);
+}
+
+XReg initial_csr_value = csr_sw_read(csr_handle);
+
+if (will_write) {
+  # set bits using the mask
+  # performing any WARL transformations first
+  XReg mask = X[xs1];
+  csr_sw_write(csr_handle, initial_csr_value | mask);
+}
+
+X[xd] = initial_csr_value;</pre>
+<p class='dim small'>Written in the UDB's Instruction Definition Language (IDL).</p>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/inst/Zicsr/csrrs.yaml">spec/std/isa/inst/Zicsr/csrrs.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

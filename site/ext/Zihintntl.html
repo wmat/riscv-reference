@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zihintntl extension — RISC-V Reference</title>
+<meta name="description" content="Non-Temporal Locality Hints">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>Zihintntl</h1>
+<p class="sub">Non-Temporal Locality Hints</p>
+<table class='ops'><tr><th>Version</th><th>State</th><th>Ratified</th></tr><tr><td>1.0.0</td><td>ratified</td><td>2023-05</td></tr></table>
+<p>The NTL instructions are HINTs that indicate that the explicit memory accesses of the immediately subsequent instruction (henceforth &quot;target instruction&quot;) exhibit poor temporal locality of reference. The NTL instructions do not change architectural state, nor do they alter the architecturally visible effects of the target instruction. Four variants are provided:</p>
+<p>The NTL.P1 instruction indicates that the target instruction does not exhibit temporal locality within the capacity of the innermost level of private cache in the memory hierarchy. NTL.P1 is encoded as ADD <em>x0, x0, x2</em>.</p>
+<p>The NTL.PALL instruction indicates that the target instruction does not exhibit temporal locality within the capacity of any level of private cache in the memory hierarchy. NTL.PALL is encoded as ADD <em>x0, x0, x3</em>.</p>
+<p>The NTL.S1 instruction indicates that the target instruction does not exhibit temporal locality within the capacity of the innermost level of shared cache in the memory hierarchy. NTL.S1 is encoded as ADD <em>x0, x0, x4</em>.</p>
+<p>The NTL.ALL instruction indicates that the target instruction does not exhibit temporal locality within the capacity of any level of cache in the memory hierarchy. NTL.ALL is encoded as ADD <em>x0, x0, x5</em>.</p>
+<p class='admon'><b>Note</b></p>
+<p>The NTL instructions can be used to avoid cache pollution when streaming data or traversing large data structures, or to reduce latency in producer-consumer interactions.</p>
+<p>A microarchitecture might use the NTL instructions to inform the cache replacement policy, or to decide which cache to allocate into, or to avoid cache allocation altogether. For example, NTL.P1 might indicate that an implementation should not allocate a line in a private L1 cache, but should allocate in L2 (whether private or shared). In another implementation, NTL.P1 might allocate the line in L1, but in the least-recently used state.</p>
+<p>NTL.ALL will typically inform implementations not to allocate anywhere in the cache hierarchy. Programmers should use NTL.ALL for accesses that have no exploitable temporal locality.</p>
+<p>Like any HINTs, these instructions may be freely ignored. Hence, although they are described in terms of cache-based memory hierarchies, they do not mandate the provision of caches.</p>
+<p>Some implementations might respect these HINTs for some memory accesses but not others: e.g., implementations that implement LR/SC by acquiring a cache line in the exclusive state in L1 might ignore NTL instructions on LR and SC, but might respect NTL instructions for AMOs and regular loads and stores.</p>
+<p>ntl-portable lists several software use cases and the recommended NTL variant that <em>portable</em> software i.e., software not tuned for any specific implementation&#x27;s memory hierarchy should use in each case.</p>
+<p>.Recommended NTL variant for portable software to employ in various scenarios.</p>
+<table class='prose'><tr><td>Scenario</td><td>Recommended NTL variant</td></tr><tr><td>Access to a working set between and in size</td><td>NTL.P1</td></tr><tr><td>Access to a working set between and in size</td><td>NTL.PALL</td></tr><tr><td>Access to a working set greater than in size</td><td>NTL.S1</td></tr><tr><td>Access with no exploitable temporal locality (e.g., streaming)</td><td>NTL.ALL</td></tr><tr><td>Access to a contended synchronization variable</td><td>NTL.PALL</td></tr></table>
+<p class='admon'><b>Note</b></p>
+<p>The working-set sizes listed in ntl-portable are not meant to constrain implementers&#x27; cache-sizing decisions. Cache sizes will obviously vary between implementations, and so software writers should only take these working-set sizes as rough guidelines.</p>
+<p>ntl lists several sample memory hierarchies and recommends how each NTL variant maps onto each cache level. The table also recommends which NTL variant that implementation-tuned software should use to avoid allocating in a particular cache level. For example, for a system with a private L1 and a shared L2, it is recommended that NTL.P1 and NTL.PALL indicate that temporal locality cannot be exploited by the L1, and that NTL.S1 and NTL.ALL indicate that temporal locality cannot be exploited by the L2. Furthermore, software tuned for such a system should use NTL.P1 to indicate a lack of temporal locality exploitable by the L1, or should use NTL.ALL indicate a lack of temporal locality exploitable by the L2.</p>
+<p>If the C extension is provided, compressed variants of these HINTs are also provided: C.NTL.P1 is encoded as C.ADD <em>x0, x2</em>; C.NTL.PALL is encoded as C.ADD <em>x0, x3</em>; C.NTL.S1 is encoded as C.ADD <em>x0, x4</em>; and C.NTL.ALL is encoded as C.ADD <em>x0, x5</em>.</p>
+<p>The NTL instructions affect all memory-access instructions except the cache-management instructions in the Zicbom extension.</p>
+<p class='admon'><b>Note</b></p>
+<p>As of this writing, there are no other exceptions to this rule, and so the NTL instructions affect all memory-access instructions defined in the base ISAs and the A, F, D, Q, C, and V standard extensions, as well as those defined within the hypervisor extension in Volume II.</p>
+<p>The NTL instructions can affect cache-management operations other than those in the Zicbom extension. For example, NTL.PALL followed by CBO.ZERO might indicate that the line should be allocated in L3 and zeroed, but not allocated in L1 or L2.</p>
+<p>&lt;&lt;&lt;</p>
+<p>.Mapping of NTL variants to various memory hierarchies.</p>
+<table class='prose'><tr><td>Memory hierarchy 4+</td><td>Recommended mapping of NTL +</td></tr><tr><td>Recommended NTL variant for +</td></tr><tr></tr><tr><td></td></tr><tr><td>P1</td><td>PALL</td><td>S1</td><td>ALL</td></tr><tr><td>L1</td><td>L2</td><td>L3</td><td>L4/L5</td></tr><tr><td>Common Scenarios</td></tr><tr><td>No caches 4+</td><td>--- 4+</td><td>none</td></tr><tr><td>Private L1 only</td><td>L1</td><td>L1</td><td>L1</td><td>L1</td><td>ALL</td><td>---</td><td>---</td><td>---</td></tr><tr><td>Private L1; shared L2</td><td>L1</td><td>L1</td><td>L2</td><td>L2</td><td>P1</td><td>ALL</td><td>---</td><td>---</td></tr><tr><td>Private L1; shared L2/L3</td><td>L1</td><td>L1</td><td>L2</td><td>L3</td><td>P1</td><td>S1</td><td>ALL</td><td>---</td></tr><tr><td>Private L1/L2</td><td>L1</td><td>L2</td><td>L2</td><td>L2</td><td>P1</td><td>ALL</td><td>---</td><td>---</td></tr><tr><td>Private L1/L2; shared L3</td><td>L1</td><td>L2</td><td>L3</td><td>L3</td><td>P1</td><td>PALL</td><td>ALL</td><td>---</td></tr><tr><td>Private L1/L2; shared L3/L4</td><td>L1</td><td>L2</td><td>L3</td><td>L4</td><td>P1</td><td>PALL</td><td>S1</td><td>ALL</td></tr><tr><td>Uncommon Scenarios</td></tr><tr><td>Private L1/L2/L3; shared L4</td><td>L1</td><td>L3</td><td>L4</td><td>L4</td><td>P1</td><td>P1</td><td>PALL</td><td>ALL</td></tr><tr><td>Private L1; shared L2/L3/L4</td><td>L1</td><td>L1</td><td>L2</td><td>L4</td><td>P1</td><td>S1</td><td>ALL</td><td>ALL</td></tr><tr><td>Private L1/L2; shared L3/L4/L5</td><td>L1</td><td>L2</td><td>L3</td><td>L5</td><td>P1</td><td>PALL</td><td>S1</td><td>ALL</td></tr><tr><td>Private L1/L2/L3; shared L4/L5</td><td>L1</td><td>L3</td><td>L4</td><td>L5</td><td>P1</td><td>P1</td><td>PALL</td><td>ALL</td></tr></table>
+<p>When an NTL instruction is applied to a prefetch hint in the Zicbop extension, it indicates that a cache line should be prefetched into a cache that is <em>outer</em> from the level specified by the NTL.</p>
+<p class='admon'><b>Note</b></p>
+<p>For example, in a system with a private L1 and shared L2, NTL.P1 followed by PREFETCH.R might prefetch into L2 with read intent.</p>
+<p>To prefetch into the innermost level of cache, do not prefix the prefetch instruction with an NTL instruction.</p>
+<p>In some systems, NTL.ALL followed by a prefetch instruction might prefetch into a cache or prefetch buffer internal to a memory controller.</p>
+<p>Software is discouraged from following an NTL instruction with an instruction that does not explicitly access memory. Nonadherence to this recommendation might reduce performance but otherwise has no architecturally visible effect.</p>
+<p>In the event that a trap is taken on the target instruction, implementations are discouraged from applying the NTL to the first instruction in the trap handler. Instead, implementations are recommended to ignore the HINT in this case.</p>
+<p class='admon'><b>Note</b></p>
+<p>If an interrupt occurs between the execution of an NTL instruction and its target instruction, execution will normally resume at the target instruction. That the NTL instruction is not reexecuted does not change the semantics of the program.</p>
+<p>Some implementations might prefer not to process the NTL instruction until the target instruction is seen (e.g., so that the NTL can be fused with the memory access it modifies). Such implementations might preferentially take the interrupt before the NTL, rather than between the NTL and the memory access.</p>
+<p>&#x27;&#x27;&#x27;</p>
+<p class='admon'><b>Note</b></p>
+<p>Since the NTL instructions are encoded as ADDs, they can be used within LR/SC loops without voiding the forward-progress guarantee. But, since using other loads and stores within an LR/SC loop <em>does</em> void the forward-progress guarantee, the only reason to use an NTL within such a loop is to modify the LR or the SC.</p>
+<h2>Instructions (8)</h2><ul class='idx'><li><a href="../inst/c.ntl.all.html">c.ntl.all</a>: Compressed non-temporal locality hint, all</li><li><a href="../inst/c.ntl.p1.html">c.ntl.p1</a>: Compressed non-temporal locality hint, innermost private</li><li><a href="../inst/c.ntl.pall.html">c.ntl.pall</a>: Compressed non-temporal locality hint, all private</li><li><a href="../inst/c.ntl.s1.html">c.ntl.s1</a>: Compressed non-temporal locality hint, innermost shared</li><li><a href="../inst/ntl.all.html">ntl.all</a>: Non-temporal locality hint, all</li><li><a href="../inst/ntl.p1.html">ntl.p1</a>: Non-temporal locality hint, innermost private</li><li><a href="../inst/ntl.pall.html">ntl.pall</a>: Non-temporal locality hint, all private</li><li><a href="../inst/ntl.s1.html">ntl.s1</a>: Non-temporal locality hint, innermost shared</li></ul>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

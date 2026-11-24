@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A extension — RISC-V Reference</title>
+<meta name="description" content="Atomic instructions">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>A</h1>
+<p class="sub">Atomic instructions</p>
+<table class='ops'><tr><th>Version</th><th>State</th><th>Ratified</th></tr><tr><td>2.1.0</td><td>ratified</td><td>2019-12</td></tr></table>
+<p>The atomic-instruction extension, named <code>A</code>, contains instructions that atomically read-modify-write memory to support synchronization between multiple RISC-V harts running in the same memory space. The two forms of atomic instruction provided are load-reserved/store-conditional instructions and atomic fetch-and-op memory instructions. Both types of atomic instruction support various memory consistency orderings including unordered, acquire, release, and sequentially consistent semantics. These instructions allow RISC-V to support the RCsc memory consistency model. cite:[Gharachorloo90memoryconsistency]</p>
+<p class='admon'><b>Note</b></p>
+<p>After much debate, the language community and architecture community appear to have finally settled on release consistency as the standard memory consistency model and so the RISC-V atomic support is built around this model.</p>
+<p>The <code>A</code> extension comprises instructions provided by the <code>Zaamo</code> and <code>Zalrsc</code> extensions.</p>
+<p>= Specifying Ordering of Atomic Instructions</p>
+<p>The base RISC-V ISA has a relaxed memory model, with the <code>FENCE</code> instruction used to impose additional ordering constraints. The address space is divided by the execution environment into memory and I/O domains, and the <code>FENCE</code> instruction provides options to order accesses to one or both of these two address domains.</p>
+<p>To provide more efficient support for release consistency cite:[Gharachorloo90memoryconsistency], each atomic instruction has two bits, <em>aq</em> and <em>rl</em>, used to specify additional memory ordering constraints as viewed by other RISC-V harts. The bits order accesses to one of the two address domains, memory or I/O, depending on which address domain the atomic instruction is accessing. No ordering constraint is implied to accesses to the other domain, and a FENCE instruction should be used to order across both domains.</p>
+<p>If both bits are clear, no additional ordering constraints are imposed on the atomic memory operation. If only the <em>aq</em> bit is set, the atomic memory operation is treated as an <em>acquire</em> access, i.e., no following memory operations on this RISC-V hart can be observed to take place before the acquire memory operation. If only the <em>rl</em> bit is set, the atomic memory operation is treated as a <em>release</em> access, i.e., the release memory operation cannot be observed to take place before any earlier memory operations on this RISC-V hart. If both the <em>aq</em> and <em>rl</em> bits are set, the atomic memory operation is <em>sequentially consistent</em> and cannot be observed to happen before any earlier memory operations or after any later memory operations in the same RISC-V hart and to the same address domain.</p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

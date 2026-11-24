@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pmpcfg8 — PMP Configuration Register 8 — RISC-V Reference</title>
+<meta name="description" content="PMP Configuration Register 8">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>pmpcfg8</h1>
+<p class="sub">PMP Configuration Register 8</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x3a8</span></td></tr><tr><th>Privilege mode</th><td>M</td></tr><tr><th>Length</th><td>MXLEN</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td>(<a href="../ext/Sm.html">Sm</a> and NUM_PMP_ENTRIES )</td></tr></table>
+<p>PMP entry configuration</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='pmp39cfg'><td class='mono'>63-56</td><td class='mono'>pmp39cfg</td><td><details><summary>computed</summary><pre class='idl'>if (NUM_USABLE_PMP_ENTRIES &gt; 39) {
+  return CsrFieldType::RWR;
+} else {
+  # entry is either not implemented or implemented as read-only zero
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return 0;</pre></details></td><td><b></b><p><strong>PMP configuration for entry 39</strong></p>
+<p>The bits are as follows:</p>
+<p>!=== ! Name ! Location ! Description</p>
+<p>h! L ! 63   ! Locks the entry from further modification. Additionally, when set, PMP checks also apply to M-mode for the entry. h! MT ! 62:61 ! When the <code>Smpmpmt</code> extension is implemented, MT (Memory Type) is a WARL field that overrides the memory type for accesses that match this PMP entry.  See the <code>Smpmpmt</code> extension definition for encodings.  When the <code>Smpmpmt</code> extension is not implemented, MT is <em>Reserved</em> Writes shall be ignored. h! A ! 60:59 a! Address matching mode. Encodings:</p>
+<ul><li><strong>OFF</strong> (0) - Null region (disabled)</li><li><strong>TOR</strong> (1) - Top of range</li><li><strong>NA4</strong> (2) - Naturally aligned four-byte region</li><li><strong>NAPOT</strong> (3) - Naturally aligned power of two</li></ul>
+<p>h! X ! 58 ! When clear, instruction fetches cause an <code>Access Fault</code> for the matching region and privilege mode. h! W ! 57 ! When clear, stores and AMOs cause an <code>Access Fault</code> for the matching region and privilege mode. h! R ! 56 ! When clear, loads cause an <code>Access Fault</code> for the matching region and privilege mode. !===</p>
+<p>The combination of R = 0, W = 1 is reserved.</p><p class='dim small'>Defined by: RV64</p></td></tr>
+<tr id='pmp38cfg'><td class='mono'>55-48</td><td class='mono'>pmp38cfg</td><td><details><summary>computed</summary><pre class='idl'>if (NUM_USABLE_PMP_ENTRIES &gt; 38) {
+  return CsrFieldType::RWR;
+} else {
+  # entry is either not implemented or implemented as read-only zero
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return 0;</pre></details></td><td><b></b><p><strong>PMP configuration for entry 38</strong></p>
+<p>The bits are as follows:</p>
+<p>!=== ! Name ! Location ! Description</p>
+<p>h! L ! 55   ! Locks the entry from further modification. Additionally, when set, PMP checks also apply to M-mode for the entry. h! MT ! 54:53 ! When the <code>Smpmpmt</code> extension is implemented, MT (Memory Type) is a WARL field that overrides the memory type for accesses that match this PMP entry.  See the <code>Smpmpmt</code> extension definition for encodings.  When the <code>Smpmpmt</code> extension is not implemented, MT is <em>Reserved</em> Writes shall be ignored. h! A ! 52:51 a! Address matching mode. Encodings:</p>
+<ul><li><strong>OFF</strong> (0) - Null region (disabled)</li><li><strong>TOR</strong> (1) - Top of range</li><li><strong>NA4</strong> (2) - Naturally aligned four-byte region</li><li><strong>NAPOT</strong> (3) - Naturally aligned power of two</li></ul>
+<p>h! X ! 50 ! When clear, instruction fetches cause an <code>Access Fault</code> for the matching region and privilege mode. h! W ! 49 ! When clear, stores and AMOs cause an <code>Access Fault</code> for the matching region and privilege mode. h! R ! 48 ! When clear, loads cause an <code>Access Fault</code> for the matching region and privilege mode. !===</p>
+<p>The combination of R = 0, W = 1 is reserved.</p><p class='dim small'>Defined by: RV64</p></td></tr>
+<tr id='pmp37cfg'><td class='mono'>47-40</td><td class='mono'>pmp37cfg</td><td><details><summary>computed</summary><pre class='idl'>if (NUM_USABLE_PMP_ENTRIES &gt; 37) {
+  return CsrFieldType::RWR;
+} else {
+  # entry is either not implemented or implemented as read-only zero
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return 0;</pre></details></td><td><b></b><p><strong>PMP configuration for entry 37</strong></p>
+<p>The bits are as follows:</p>
+<p>!=== ! Name ! Location ! Description</p>
+<p>h! L ! 47   ! Locks the entry from further modification. Additionally, when set, PMP checks also apply to M-mode for the entry. h! MT ! 46:45 ! When the <code>Smpmpmt</code> extension is implemented, MT (Memory Type) is a WARL field that overrides the memory type for accesses that match this PMP entry.  See the <code>Smpmpmt</code> extension definition for encodings.  When the <code>Smpmpmt</code> extension is not implemented, MT is <em>Reserved</em> Writes shall be ignored. h! A ! 44:43 a! Address matching mode. Encodings:</p>
+<ul><li><strong>OFF</strong> (0) - Null region (disabled)</li><li><strong>TOR</strong> (1) - Top of range</li><li><strong>NA4</strong> (2) - Naturally aligned four-byte region</li><li><strong>NAPOT</strong> (3) - Naturally aligned power of two</li></ul>
+<p>h! X ! 42 ! When clear, instruction fetches cause an <code>Access Fault</code> for the matching region and privilege mode. h! W ! 41 ! When clear, stores and AMOs cause an <code>Access Fault</code> for the matching region and privilege mode. h! R ! 40 ! When clear, loads cause an <code>Access Fault</code> for the matching region and privilege mode. !===</p>
+<p>The combination of R = 0, W = 1 is reserved.</p><p class='dim small'>Defined by: RV64</p></td></tr>
+<tr id='pmp36cfg'><td class='mono'>39-32</td><td class='mono'>pmp36cfg</td><td><details><summary>computed</summary><pre class='idl'>if (NUM_USABLE_PMP_ENTRIES &gt; 36) {
+  return CsrFieldType::RWR;
+} else {
+  # entry is either not implemented or implemented as read-only zero
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return 0;</pre></details></td><td><b></b><p><strong>PMP configuration for entry 36</strong></p>
+<p>The bits are as follows:</p>
+<p>!=== ! Name ! Location ! Description</p>
+<p>h! L ! 39   ! Locks the entry from further modification. Additionally, when set, PMP checks also apply to M-mode for the entry. h! MT ! 38:37 ! When the <code>Smpmpmt</code> extension is implemented, MT (Memory Type) is a WARL field that overrides the memory type for accesses that match this PMP entry.  See the <code>Smpmpmt</code> extension definition for encodings.  When the <code>Smpmpmt</code> extension is not implemented, MT is <em>Reserved</em> Writes shall be ignored. h! A ! 36:35 a! Address matching mode. Encodings:</p>
+<ul><li><strong>OFF</strong> (0) - Null region (disabled)</li><li><strong>TOR</strong> (1) - Top of range</li><li><strong>NA4</strong> (2) - Naturally aligned four-byte region</li><li><strong>NAPOT</strong> (3) - Naturally aligned power of two</li></ul>
+<p>h! X ! 34 ! When clear, instruction fetches cause an <code>Access Fault</code> for the matching region and privilege mode. h! W ! 33 ! When clear, stores and AMOs cause an <code>Access Fault</code> for the matching region and privilege mode. h! R ! 32 ! When clear, loads cause an <code>Access Fault</code> for the matching region and privilege mode. !===</p>
+<p>The combination of R = 0, W = 1 is reserved.</p><p class='dim small'>Defined by: RV64</p></td></tr>
+<tr id='pmp35cfg'><td class='mono'>31-24</td><td class='mono'>pmp35cfg</td><td><details><summary>computed</summary><pre class='idl'>if (NUM_USABLE_PMP_ENTRIES &gt; 35) {
+  return CsrFieldType::RWR;
+} else {
+  # entry is either not implemented or implemented as read-only zero
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return 0;</pre></details></td><td><b></b><p><strong>PMP configuration for entry 35</strong></p>
+<p>The bits are as follows:</p>
+<p>!=== ! Name ! Location ! Description</p>
+<p>h! L ! 31   ! Locks the entry from further modification. Additionally, when set, PMP checks also apply to M-mode for the entry. h! MT ! 30:29 ! When the <code>Smpmpmt</code> extension is implemented, MT (Memory Type) is a WARL field that overrides the memory type for accesses that match this PMP entry.  See the <code>Smpmpmt</code> extension definition for encodings.  When the <code>Smpmpmt</code> extension is not implemented, MT is <em>Reserved</em> Writes shall be ignored. h! A ! 28:27 a! Address matching mode. Encodings:</p>
+<ul><li><strong>OFF</strong> (0) - Null region (disabled)</li><li><strong>TOR</strong> (1) - Top of range</li><li><strong>NA4</strong> (2) - Naturally aligned four-byte region</li><li><strong>NAPOT</strong> (3) - Naturally aligned power of two</li></ul>
+<p>h! X ! 26 ! When clear, instruction fetches cause an <code>Access Fault</code> for the matching region and privilege mode. h! W ! 25 ! When clear, stores and AMOs cause an <code>Access Fault</code> for the matching region and privilege mode. h! R ! 24 ! When clear, loads cause an <code>Access Fault</code> for the matching region and privilege mode. !===</p>
+<p>The combination of R = 0, W = 1 is reserved.</p></td></tr>
+<tr id='pmp34cfg'><td class='mono'>23-16</td><td class='mono'>pmp34cfg</td><td><details><summary>computed</summary><pre class='idl'>if (NUM_USABLE_PMP_ENTRIES &gt; 34) {
+  return CsrFieldType::RWR;
+} else {
+  # entry is either not implemented or implemented as read-only zero
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return 0;</pre></details></td><td><b></b><p><strong>PMP configuration for entry 34</strong></p>
+<p>The bits are as follows:</p>
+<p>!=== ! Name ! Location ! Description</p>
+<p>h! L ! 23   ! Locks the entry from further modification. Additionally, when set, PMP checks also apply to M-mode for the entry. h! MT ! 22:21 ! When the <code>Smpmpmt</code> extension is implemented, MT (Memory Type) is a WARL field that overrides the memory type for accesses that match this PMP entry.  See the <code>Smpmpmt</code> extension definition for encodings.  When the <code>Smpmpmt</code> extension is not implemented, MT is <em>Reserved</em> Writes shall be ignored. h! A ! 20:19 a! Address matching mode. Encodings:</p>
+<ul><li><strong>OFF</strong> (0) - Null region (disabled)</li><li><strong>TOR</strong> (1) - Top of range</li><li><strong>NA4</strong> (2) - Naturally aligned four-byte region</li><li><strong>NAPOT</strong> (3) - Naturally aligned power of two</li></ul>
+<p>h! X ! 18 ! When clear, instruction fetches cause an <code>Access Fault</code> for the matching region and privilege mode. h! W ! 17 ! When clear, stores and AMOs cause an <code>Access Fault</code> for the matching region and privilege mode. h! R ! 16 ! When clear, loads cause an <code>Access Fault</code> for the matching region and privilege mode. !===</p>
+<p>The combination of R = 0, W = 1 is reserved.</p></td></tr>
+<tr id='pmp33cfg'><td class='mono'>15-8</td><td class='mono'>pmp33cfg</td><td><details><summary>computed</summary><pre class='idl'>if (NUM_USABLE_PMP_ENTRIES &gt; 33) {
+  return CsrFieldType::RWR;
+} else {
+  # entry is either not implemented or implemented as read-only zero
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return 0;</pre></details></td><td><b></b><p><strong>PMP configuration for entry 33</strong></p>
+<p>The bits are as follows:</p>
+<p>!=== ! Name ! Location ! Description</p>
+<p>h! L ! 15   ! Locks the entry from further modification. Additionally, when set, PMP checks also apply to M-mode for the entry. h! MT ! 14:13 ! When the <code>Smpmpmt</code> extension is implemented, MT (Memory Type) is a WARL field that overrides the memory type for accesses that match this PMP entry.  See the <code>Smpmpmt</code> extension definition for encodings.  When the <code>Smpmpmt</code> extension is not implemented, MT is <em>Reserved</em> Writes shall be ignored. h! A ! 12:11 a! Address matching mode. Encodings:</p>
+<ul><li><strong>OFF</strong> (0) - Null region (disabled)</li><li><strong>TOR</strong> (1) - Top of range</li><li><strong>NA4</strong> (2) - Naturally aligned four-byte region</li><li><strong>NAPOT</strong> (3) - Naturally aligned power of two</li></ul>
+<p>h! X ! 10 ! When clear, instruction fetches cause an <code>Access Fault</code> for the matching region and privilege mode. h! W ! 9 ! When clear, stores and AMOs cause an <code>Access Fault</code> for the matching region and privilege mode. h! R ! 8 ! When clear, loads cause an <code>Access Fault</code> for the matching region and privilege mode. !===</p>
+<p>The combination of R = 0, W = 1 is reserved.</p></td></tr>
+<tr id='pmp32cfg'><td class='mono'>7-0</td><td class='mono'>pmp32cfg</td><td><details><summary>computed</summary><pre class='idl'>if (NUM_USABLE_PMP_ENTRIES &gt; 32) {
+  return CsrFieldType::RWR;
+} else {
+  # entry is either not implemented or implemented as read-only zero
+  return CsrFieldType::RO;
+}</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return 0;</pre></details></td><td><b></b><p><strong>PMP configuration for entry 32</strong></p>
+<p>The bits are as follows:</p>
+<p>!=== ! Name ! Location ! Description</p>
+<p>h! L ! 7   ! Locks the entry from further modification. Additionally, when set, PMP checks also apply to M-mode for the entry. h! MT ! 6:5 ! When the <code>Smpmpmt</code> extension is implemented, MT (Memory Type) is a WARL field that overrides the memory type for accesses that match this PMP entry.  See the <code>Smpmpmt</code> extension definition for encodings.  When the <code>Smpmpmt</code> extension is not implemented, MT is <em>Reserved</em> Writes shall be ignored. h! A ! 4:3 a! Address matching mode. Encodings:</p>
+<ul><li><strong>OFF</strong> (0) - Null region (disabled)</li><li><strong>TOR</strong> (1) - Top of range</li><li><strong>NA4</strong> (2) - Naturally aligned four-byte region</li><li><strong>NAPOT</strong> (3) - Naturally aligned power of two</li></ul>
+<p>h! X ! 2 ! When clear, instruction fetches cause an <code>Access Fault</code> for the matching region and privilege mode. h! W ! 1 ! When clear, stores and AMOs cause an <code>Access Fault</code> for the matching region and privilege mode. h! R ! 0 ! When clear, loads cause an <code>Access Fault</code> for the matching region and privilege mode. !===</p>
+<p>The combination of R = 0, W = 1 is reserved.</p></td></tr>
+</table>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/I/pmpcfg8.yaml">spec/std/isa/csr/I/pmpcfg8.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

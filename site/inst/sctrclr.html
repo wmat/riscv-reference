@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sctrclr — Supervisor Control Transfer Record (CTR) clear — RISC-V Reference</title>
+<meta name="description" content="Supervisor Control Transfer Record (CTR) clear">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>sctrclr</h1>
+<p class="sub">Supervisor Control Transfer Record (CTR) clear</p>
+<p>When <code>mstateen0.CTR</code>=1, the SCTRCLR instruction performs the following operations:</p>
+<ul><li>Zeroes all CTR Entry Registers, for all DEPTH values</li><li>Reset to Zero the optional CTR cycle counter where implemented</li><li><code>ctrdata.CC</code> and <code>ctrdata.CCV</code> bit fields.</li></ul>
+<p>Any read of <code>ctrsource</code>, <code>ctrtarget</code>, or <code>ctrdata</code> that follows SCTRCLR, such that it precedes the next qualified control transfer, will return the value 0.</p>
+<p>Further, the first recorded transfer following SCTRCLR will have <code>ctrdata.CCV</code>=0.</p>
+<p>SCTRCLR execution causes an <code>IllegalInstruction</code> exception if:</p>
+<ul><li><code>Smctr</code> is not implemented</li><li>The instruction is executed in S/VS/VU-mode and <code>Ssctr</code> is not implemented, or <code>mstateen0.CTR</code>=0</li><li>The instruction is executed in U-mode</li></ul>
+<p>SCTRCLR execution  causes a <code>VirtualInstruciton</code> exception if <code>mstateen0.CTR</code>=1 and:</p>
+<ul><li>The instruction is executed in VS-mode and <code>hstateen0.CTR</code>=0</li><li>The instruction is executed in VU-mode</li></ul>
+<p class="meta"><b>Defined by:</b> (<a href="../ext/Smctr.html">Smctr</a> or <a href="../ext/Ssctr.html">Ssctr</a>) &nbsp;·&nbsp; <b>Category:</b> <a href="../inst/priv.html">Privileged &amp; Debug</a></p>
+<h2>Encoding</h2>
+<table class="enc w32"><tr><td colspan="32" class="bn"><span class="l">31</span><span class="r">0</span></td></tr><tr><td colspan="32" class="fixed">00010000010000000000000001110011</td></tr></table>
+<p class="meta mono">32-bit &nbsp; match 0x10400073 &nbsp; mask 0xffffffff</p>
+<h2>Assembly</h2>
+<pre class="asm">sctrclr</pre>
+<h2>Execution Modes</h2><table class='ops'><tr><th>S</th><th>U</th><th>VS</th><th>VU</th></tr><tr><td>always</td><td>always</td><td>always</td><td>always</td></tr></table>
+<h2>Operational Information</h2>
+<p>This instruction is not required to have data-independent timing.</p>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/inst/Smctr/sctrclr.yaml">spec/std/isa/inst/Smctr/sctrclr.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

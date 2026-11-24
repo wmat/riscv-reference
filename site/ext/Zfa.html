@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zfa extension — RISC-V Reference</title>
+<meta name="description" content="Additional Floating-Point Instructions">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>Zfa</h1>
+<p class="sub">Additional Floating-Point Instructions</p>
+<table class='ops'><tr><th>Version</th><th>State</th><th>Ratified</th></tr><tr><td>1.0.0</td><td>ratified</td><td>2023-09</td></tr></table>
+<p><code>Zfa</code> adds instructions for immediate loads, IEEE 754-2019 minimum and maximum operations, round-to-integer operations, and quiet floating-point comparisons. For RV32D, the <code>Zfa</code> extension also adds instructions to transfer double-precision floating-point values to and from integer registers, and for RV64Q, it adds analogous instructions for quad-precision floating-point values. The <code>Zfa</code> extension depends on the <code>F</code> extension.</p>
+<h2>Instructions (33)</h2><ul class='idx'><li><a href="../inst/fcvtmod.w.d.html">fcvtmod.w.d</a>: Floating-Point Convert Double-Precision to Word with Modulo</li><li><a href="../inst/fleq.d.html">fleq.d</a>: Floating-Point Less Than or Equal Quiet Double-Precision</li><li><a href="../inst/fleq.h.html">fleq.h</a>: No synopsis available</li><li><a href="../inst/fleq.q.html">fleq.q</a>: Floating-Point Less Than or Equal Quiet Quad-Precision</li><li><a href="../inst/fleq.s.html">fleq.s</a>: Floating-Point Less Than or Equal Quiet Single-Precision</li><li><a href="../inst/fli.d.html">fli.d</a>: Floating-Point Load Immediate Double-Precision</li><li><a href="../inst/fli.h.html">fli.h</a>: Floating-point Load Immediate Half-precision</li><li><a href="../inst/fli.q.html">fli.q</a>: Floating-Point Load Immediate Quad-Precision</li><li><a href="../inst/fli.s.html">fli.s</a>: No synopsis available</li><li><a href="../inst/fltq.d.html">fltq.d</a>: Floating-Point Less Than Quiet Double-Precision</li><li><a href="../inst/fltq.h.html">fltq.h</a>: No synopsis available</li><li><a href="../inst/fltq.q.html">fltq.q</a>: Floating-Point Less Than Quiet Quad-Precision</li><li><a href="../inst/fltq.s.html">fltq.s</a>: Floating-Point Less Than Quiet Single-Precision</li><li><a href="../inst/fmaxm.d.html">fmaxm.d</a>: Floating-Point Maximum-Number NaN Double-Precision</li><li><a href="../inst/fmaxm.h.html">fmaxm.h</a>: No synopsis available</li><li><a href="../inst/fmaxm.q.html">fmaxm.q</a>: Floating-Point Maximum-Number NaN Quad-Precision</li><li><a href="../inst/fmaxm.s.html">fmaxm.s</a>: No synopsis available</li><li><a href="../inst/fminm.d.html">fminm.d</a>: Floating-Point Minimum-Number NaN Double-Precision</li><li><a href="../inst/fminm.h.html">fminm.h</a>: No synopsis available</li><li><a href="../inst/fminm.q.html">fminm.q</a>: Floating-Point Minimum-Number NaN Quad-Precision</li><li><a href="../inst/fminm.s.html">fminm.s</a>: No synopsis available</li><li><a href="../inst/fmvh.x.d.html">fmvh.x.d</a>: Floating-Point Move High Half from Double-Precision Register to Integer Register</li><li><a href="../inst/fmvh.x.q.html">fmvh.x.q</a>: Floating-Point Move High Half to Integer from Quad-Precision</li><li><a href="../inst/fmvp.d.x.html">fmvp.d.x</a>: Floating-Point Move Pair from Integer Registers to Double-Precision Register</li><li><a href="../inst/fmvp.q.x.html">fmvp.q.x</a>: Floating-Point Move Pair from Integer Registers to Quad-Precision Register</li><li><a href="../inst/fround.d.html">fround.d</a>: Floating-Point Round Double-Precision</li><li><a href="../inst/fround.h.html">fround.h</a>: No synopsis available</li><li><a href="../inst/fround.q.html">fround.q</a>: Floating-Point Round Quad-Precision</li><li><a href="../inst/fround.s.html">fround.s</a>: Floating-point round single-precision float to integer</li><li><a href="../inst/froundnx.d.html">froundnx.d</a>: Floating-Point Round-to-Integer Inexact Double-Precision</li><li><a href="../inst/froundnx.h.html">froundnx.h</a>: No synopsis available</li><li><a href="../inst/froundnx.q.html">froundnx.q</a>: Floating-Point Round-to-Integer Inexact Quad-Precision</li><li><a href="../inst/froundnx.s.html">froundnx.s</a>: Floating-point Round Single-precision to Integer with Inexact</li></ul>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

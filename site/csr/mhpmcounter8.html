@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mhpmcounter8 — Machine Hardware Performance Counter 8 — RISC-V Reference</title>
+<meta name="description" content="Machine Hardware Performance Counter 8">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>mhpmcounter8</h1>
+<p class="sub">Machine Hardware Performance Counter 8</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0xb08</span></td></tr><tr><th>Indirect address</th><td><span class='mono'>0x48</span> (slot 1)</td></tr><tr><th>Privilege mode</th><td>M</td></tr><tr><th>Length</th><td>64</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td><a href="../ext/Sm.html">Sm</a></td></tr></table>
+<p>Programmable hardware performance counter.</p>
+<p>The <code>hpmcounter8</code> CSR is a read-only shadow of this CSR. Access to <code>hpmcounter8</code> is controlled with <code>mcounteren.HPM8</code> &lt;%- if ext?(:S) -%&gt; , <code>scounteren.HPM8</code> &lt;%- if ext?(:H) -%&gt; , and <code>hcounteren.HPM8</code> &lt;%- end -%&gt; &lt;%- end -%&gt; as follows:</p>
+<p>&lt;%- if ext?(:H) -%&gt;</p>
+<p>!=== .2+h![.rotate]#<code>mcounteren.HPM8</code># .2+h! [.rotate]#<code>scounteren.HPM8</code># .2+h! [.rotate]#<code>hcounteren.HPM8</code># 4+^.&gt;h! <code>hpmcounter8</code> behavior .^h! S-mode .^h! U-mode .^h! VS-mode .^h! VU-mode</p>
+<p>! 0 ! - ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 0 ! 0 ! read-only ! <code>IllegalInstruction</code> ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 1 ! 0 ! read-only ! read-only ! <code>VirtualInstruction</code> ! <code>VirtualInstruction</code> ! 1 ! 0 ! 1 ! read-only ! <code>IllegalInstruction</code> ! read-only ! <code>VirtualInstruction</code> ! 1 ! 1 ! 1 ! read-only ! read-only ! read-only ! read-only !=== &lt;%- elsif ext?(:S) -%&gt;</p>
+<p>!=== .2+h![.rotate]#<code>mcounteren.HPM8</code># .2+h! [.rotate]#<code>scounteren.HPM8</code># 2+^.&gt;h! <code>hpmcounter8</code> behavior .^h! S-mode .^h! U-mode</p>
+<p>! 0 ! - ! <code>IllegalInstruction</code> ! <code>IllegalInstruction</code> ! 1 ! 0 ! read-only ! <code>IllegalInstruction</code> ! 1 ! 1 ! read-only ! read-only !=== &lt;%- else -%&gt;</p>
+<p>!=== .2+h![.rotate]#<code>mcounteren.HPM8</code># ^.&gt;h! <code>hpmcounter8</code> behavior .^h! U-mode</p>
+<p>! 0 ! <code>IllegalInstruction</code> ! 1 ! read-only !=== &lt;%- end -%&gt;</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='COUNT'><td class='mono'>63-0</td><td class='mono'>COUNT</td><td><details><summary>computed</summary><pre class='idl'>return (HPM_COUNTER_EN[8]) ? CsrFieldType::RWH : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return (HPM_COUNTER_EN[8]) ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>-- Performance counter for event selected in <code>mhpmevent8.EVENT</code>.</p>
+<p>Increments every time event occurs unless:</p>
+<ul><li><code>mcountinhibit.HPM8</code> &lt;%- if ext?(:Smcdeleg) -%&gt;or its alias <code>scountinhibit.HPM8</code>&lt;%- end -%&gt; is set &lt;%- if ext?(:Sscofpmf) -%&gt;</li><li><code>mhpmevent8.MINH</code> is set and the current privilege level is M &lt;%- if ext?(:S) -%&gt;</li><li><code>mhpmevent8.SINH</code> &lt;%- if ext?(:Ssccfg) -%&gt;or its alias <code>hpmevent8.SINH</code>&lt;%- end -%&gt; is set and the current privilege level is (H)S &lt;%- end -%&gt; &lt;%- if ext?(:U) -%&gt;</li><li><code>mhpmevent8.UINH</code> &lt;%- if ext?(:Ssccfg) -%&gt;or its alias <code>hpmevent8.UINH</code>&lt;%- end -%&gt; is set and the current privilege level is U &lt;%- end -%&gt; &lt;%- if ext?(:H) -%&gt;</li><li><code>mhpmevent8.VSINH</code> &lt;%- if ext?(:Ssccfg) -%&gt;or its alias <code>hpmevent8.VSINH</code>&lt;%- end -%&gt; is set and the current privilege level is VS</li><li><code>mhpmevent8.VUINH</code> &lt;%- if ext?(:Ssccfg) -%&gt;or its alias <code>hpmevent8.VUINH</code>&lt;%- end -%&gt; is set and the current privilege level is VU &lt;%- end -%&gt; &lt;%- end -%&gt; --</li></ul>
+<p>Unimplemented performance counter. Must be read-only 0 (access does not cause trap).</p></td></tr>
+</table>
+<h2>Software Read</h2><pre class='idl'>if (HPM_COUNTER_EN[8]) {
+  return read_hpm_counter(8);
+} else {
+  return 0;
+}</pre>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/Zihpm/mhpmcounter8.yaml">spec/std/isa/csr/Zihpm/mhpmcounter8.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

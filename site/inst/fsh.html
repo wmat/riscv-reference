@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fsh — Half-precision floating-point store — RISC-V Reference</title>
+<meta name="description" content="Half-precision floating-point store">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>fsh</h1>
+<p class="sub">Half-precision floating-point store</p>
+<p>The <code>fsh</code> instruction stores a half-precision floating-point value from register <em>xd</em> to memory at address <em>xs1</em> + <em>imm</em>.</p>
+<p><code>fsh</code> does not modify the bits being transferred; in particular, the payloads of non-canonical NaNs are preserved.</p>
+<p><code>fsh</code> ignores all but the lower 16 bits in <em>fs2</em>.</p>
+<p><code>fsh</code> is only guaranteed to execute atomically if the effective address is naturally aligned.</p>
+<p class="meta"><b>Defined by:</b> (<a href="../ext/Zfhmin.html">Zfhmin</a> or <a href="../ext/Zfbfmin.html">Zfbfmin</a>) &nbsp;·&nbsp; <b>Category:</b> <a href="../inst/fp.html">Floating-Point</a></p>
+<h2>Encoding</h2>
+<table class="enc w32"><tr><td colspan="7" class="bn"><span class="l">31</span><span class="r">25</span></td><td colspan="5" class="bn"><span class="l">24</span><span class="r">20</span></td><td colspan="5" class="bn"><span class="l">19</span><span class="r">15</span></td><td colspan="3" class="bn"><span class="l">14</span><span class="r">12</span></td><td colspan="5" class="bn"><span class="l">11</span><span class="r">7</span></td><td colspan="7" class="bn"><span class="l">6</span><span class="r">0</span></td></tr><tr><td colspan="7" class="var">imm[11:5]</td><td colspan="5" class="var">fs2</td><td colspan="5" class="var">xs1</td><td colspan="3" class="fixed">001</td><td colspan="5" class="var">imm[4:0]</td><td colspan="7" class="fixed">0100111</td></tr></table>
+<p class="meta mono">32-bit &nbsp; match 0x00001027 &nbsp; mask 0x0000707f</p>
+<h2>Assembly</h2>
+<pre class="asm">fsh fs2, imm(xs1)</pre>
+<h2>Operands</h2><table class='ops'><tr><th>Field</th><th>Bits</th><th>Notes</th></tr>
+<tr><td class='mono'>imm</td><td class='mono'>31-25|11-7</td><td>sign-extended</td></tr>
+<tr><td class='mono'>xs1</td><td class='mono'>19-15</td><td></td></tr>
+<tr><td class='mono'>fs2</td><td class='mono'>24-20</td><td></td></tr>
+</table>
+<h2>Execution Modes</h2><table class='ops'><tr><th>S</th><th>U</th><th>VS</th><th>VU</th></tr><tr><td>always</td><td>always</td><td>always</td><td>always</td></tr></table>
+<h2>Operation</h2>
+<pre class="idl">check_f_ok($encoding);
+
+XReg virtual_address = X[xs1] + $signed(imm);
+
+Bits&lt;16&gt; hp_value = F[fs2][15:0];
+
+write_memory(16, virtual_address, hp_value, $encoding);</pre>
+<p class='dim small'>Written in the UDB's Instruction Definition Language (IDL).</p>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/inst/Zfh/fsh.yaml">spec/std/isa/inst/Zfh/fsh.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

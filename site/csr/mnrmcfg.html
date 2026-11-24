@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mnrmcfg — Machine Next-Privilege Resource Management Configuration — RISC-V Reference</title>
+<meta name="description" content="Machine Next-Privilege Resource Management Configuration">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>mnrmcfg</h1>
+<p class="sub">Machine Next-Privilege Resource Management Configuration</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x781</span></td></tr><tr><th>Privilege mode</th><td>M</td></tr><tr><th>Length</th><td>MXLEN</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td><a href="../ext/Smsdqosid.html">Smsdqosid</a></td></tr></table>
+<p>To facilitate delegation of srmcfg to the SD, the Smsdqosid extension introduces a MXLEN-wide WARL read/write machine-mode register called mnrmcfg. The CSR number for mnrmcfg is 0x781.</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='QRID'><td class='mono'>31-28</td><td class='mono'>QRID</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b>QoS Register Interface ID</b><p>The <code>QRID</code> is used to identify a QoS Register Interface to monitor resource usage.</p></td></tr>
+<tr id='MCID'><td class='mono'>27-16</td><td class='mono'>MCID</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b>Monitoring Counter ID</b><p>The <code>MCID</code> is used to identify a counter to monitor resource usage.</p></td></tr>
+<tr id='RCID'><td class='mono'>11-0</td><td class='mono'>RCID</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b>Resource Control ID</b><p>The <code>RCID</code> is used to determine the resource allocations (e.g., cache occupancy limits, memory bandwidth limits, etc.) to enforce.</p></td></tr>
+</table>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/Smsdqosid/mnrmcfg.yaml">spec/std/isa/csr/Smsdqosid/mnrmcfg.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

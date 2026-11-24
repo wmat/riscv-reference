@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S extension — RISC-V Reference</title>
+<meta name="description" content="Supervisor mode">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>S</h1>
+<p class="sub">Supervisor mode</p>
+<table class='ops'><tr><th>Version</th><th>State</th><th>Ratified</th></tr><tr><td>1.11.0</td><td>ratified</td><td>2019-06</td></tr><tr><td>1.12.0</td><td>ratified</td><td>2021-12</td></tr><tr><td>1.13.0</td><td>ratified</td><td>2024-10</td></tr></table>
+<p>This chapter describes the RISC-V supervisor-level architecture, which contains a common core that is used with various supervisor-level address translation and protection schemes.</p>
+<p class='admon'><b>Note</b></p>
+<p>Supervisor mode is deliberately restricted in terms of interactions with underlying physical hardware, such as physical memory and device interrupts, to support clean virtualization. In this spirit, certain supervisor-level facilities, including requests for timer and interprocessor interrupts, are provided by implementation-specific mechanisms. In some systems, a supervisor execution environment (SEE) provides these facilities in a manner specified by a supervisor binary interface (SBI). Other systems supply these facilities directly, through some other implementation-defined mechanism.</p>
+<h2>Instructions (2)</h2><ul class='idx'><li><a href="../inst/sfence.vma.html">sfence.vma</a>: Supervisor memory-management fence</li><li><a href="../inst/sret.html">sret</a>: Supervisor Mode Return from Trap</li></ul>
+<h2>Registers (16)</h2><ul class='idx'><li><a href="../csr/medeleg.html">medeleg</a>: Machine Exception Delegation</li><li><a href="../csr/medelegh.html">medelegh</a>: Machine Exception Delegation, High bits</li><li><a href="../csr/mideleg.html">mideleg</a>: Machine Interrupt Delegation</li><li><a href="../csr/mscontext.html">mscontext</a>: Machine Supervisor Context</li><li><a href="../csr/satp.html">satp</a>: Supervisor Address Translation and Protection</li><li><a href="../csr/scause.html">scause</a>: Supervisor Cause</li><li><a href="../csr/scontext.html">scontext</a>: Supervisor Context</li><li><a href="../csr/scounteren.html">scounteren</a>: Supervisor Counter Enable</li><li><a href="../csr/senvcfg.html">senvcfg</a>: Supervisor Environment Configuration</li><li><a href="../csr/sepc.html">sepc</a>: Supervisor Exception Program Counter</li><li><a href="../csr/sie.html">sie</a>: Supervisor interrupt-enable register</li><li><a href="../csr/sip.html">sip</a>: Supervisor Interrupt Pending</li><li><a href="../csr/sscratch.html">sscratch</a>: Supervisor Scratch Register</li><li><a href="../csr/sstatus.html">sstatus</a>: Supervisor Status</li><li><a href="../csr/stval.html">stval</a>: Supervisor Trap Value</li><li><a href="../csr/stvec.html">stvec</a>: Supervisor Trap Vector</li></ul>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

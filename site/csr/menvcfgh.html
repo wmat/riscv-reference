@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>menvcfgh — Machine Environment Configuration — RISC-V Reference</title>
+<meta name="description" content="Machine Environment Configuration">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>menvcfgh</h1>
+<p class="sub">Machine Environment Configuration</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x31a</span></td></tr><tr><th>Privilege mode</th><td>M</td></tr><tr><th>Length</th><td>32</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td>(RV32 and (<a href="../ext/Sm.html">Sm</a> <span class='dim'>&gt;=1.12</span> and <a href="../ext/U.html">U</a>))</td></tr></table>
+<p>Contains bits to enable/disable extensions</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='STCE'><td class='mono'>31</td><td class='mono'>STCE</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>STimecmp Enable</strong></p>
+<p>Alias of <code>menvcfg.STCE</code></p><p class='dim small'>Defined by: <a href="../ext/Sstc.html">Sstc</a></p></td></tr>
+<tr id='PBMTE'><td class='mono'>30</td><td class='mono'>PBMTE</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Page Based Memory Type Enable</strong></p>
+<p>Alias of <code>menvcfg.PBMTE</code></p><p class='dim small'>Defined by: <a href="../ext/Svpbmt.html">Svpbmt</a></p></td></tr>
+<tr id='ADUE'><td class='mono'>29</td><td class='mono'>ADUE</td><td><details><summary>computed</summary><pre class='idl'>return (implemented?(ExtensionName::Svadu)) ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return (implemented?(ExtensionName::Svadu)) ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>Alias of <code>menvcfg.ADUE</code></p><p class='dim small'>Defined by: <a href="../ext/Svadu.html">Svadu</a></p></td></tr>
+<tr id='CDE'><td class='mono'>28</td><td class='mono'>CDE</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Counter Delegation Enable</strong></p>
+<p>Alias of <code>menvcfg.CDE</code></p><p class='dim small'>Defined by: <a href="../ext/Smcdeleg.html">Smcdeleg</a></p></td></tr>
+</table>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/menvcfgh.yaml">spec/std/isa/csr/menvcfgh.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

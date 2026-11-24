@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zilx extension — RISC-V Reference</title>
+<meta name="description" content="Indexed Integer Load Instructions">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>Zilx</h1>
+<p class="sub">Indexed Integer Load Instructions</p>
+<table class='ops'><tr><th>Version</th><th>State</th><th>Ratified</th></tr><tr><td>0.1.0</td><td>development</td><td></td></tr></table>
+<p>The Zilx extension provides integer load instructions that compute their effective address from a base register and an index register. The extension defines unscaled indexed loads and scaled indexed loads. On RV64, the extension also defines scaled loads that zero-extend the low 32 bits of the index register before scaling and forming the effective address.</p>
+<p>Each Zilx instruction uses <code>xs1</code> as the index operand and <code>xs2</code> as the base operand, computes an effective address, loads a byte, halfword, word, or doubleword from memory, and writes the extended load result to <code>xd</code>. The operand roles match the shift-add instructions of the <code>Zba</code> extension, in which the shifted operand is <code>xs1</code> and the added base is <code>xs2</code>.</p>
+<p>Effective addresses are computed using XLEN-bit two&#x27;s-complement address arithmetic, and address arithmetic overflow is ignored:</p>
+<ul><li>For an unscaled indexed load, the effective address is the low XLEN bits of <code>X[xs2] + X[xs1]</code>.</li><li>For a scaled indexed load, the effective address is the low XLEN bits of <code>X[xs2] + (X[xs1] &lt;&lt; log2(access-size))</code>, where <em>access-size</em> is the number of bytes loaded by the instruction.</li><li>For a scaled unsigned-word-index load (mnemonic prefix <code>lxsuw</code>), the index operand is zero-extended from <code>X[xs1][31:0]</code> to 64 bits before scaling. These instructions are defined only for RV64.</li></ul>
+<p>Byte loads are provided only as scaled forms (mnemonic prefixes <code>lxs</code> and <code>lxsuw</code>). Because the scale factor for a byte access is 1, an unscaled byte load would be identical to the scaled byte load, so no unscaled byte load is defined. For convenience, <code>lxb</code> and <code>lxbu</code> are provided as assembler pseudoinstructions for <code>lxsb</code> and <code>lxsbu</code>, respectively.</p>
+<p>Zilx adds no architectural state, CSRs, or memory-ordering rules. Except for the effective-address calculation, each Zilx instruction behaves as the corresponding base integer load of the same access size and signedness, and follows the same exception, address-alignment, access-fault, page-fault, PMP, PMA, privilege, atomicity, and memory-ordering rules.</p>
+<p>Zilx instructions reuse the <code>AMO</code> major opcode. The access width and signedness are encoded in <em>funct3</em> using the same encoding as base integer loads, and the addressing mode is encoded in <em>funct5</em>. For all Zilx instructions the <em>aq</em> and <em>rl</em> bits must be 0; encodings with <em>aq</em> or <em>rl</em> set are reserved.</p>
+<h2>Instructions (19)</h2><ul class='idx'><li><a href="../inst/lxd.html">lxd</a>: Load indexed doubleword</li><li><a href="../inst/lxh.html">lxh</a>: Load indexed halfword</li><li><a href="../inst/lxhu.html">lxhu</a>: Load indexed halfword unsigned</li><li><a href="../inst/lxsb.html">lxsb</a>: Load scaled indexed byte</li><li><a href="../inst/lxsbu.html">lxsbu</a>: Load scaled indexed byte unsigned</li><li><a href="../inst/lxsd.html">lxsd</a>: Load scaled indexed doubleword</li><li><a href="../inst/lxsh.html">lxsh</a>: Load scaled indexed halfword</li><li><a href="../inst/lxshu.html">lxshu</a>: Load scaled indexed halfword unsigned</li><li><a href="../inst/lxsuwb.html">lxsuwb</a>: Load scaled indexed byte with unsigned word index</li><li><a href="../inst/lxsuwbu.html">lxsuwbu</a>: Load scaled indexed byte unsigned with unsigned word index</li><li><a href="../inst/lxsuwd.html">lxsuwd</a>: Load scaled indexed doubleword with unsigned word index</li><li><a href="../inst/lxsuwh.html">lxsuwh</a>: Load scaled indexed halfword with unsigned word index</li><li><a href="../inst/lxsuwhu.html">lxsuwhu</a>: Load scaled indexed halfword unsigned with unsigned word index</li><li><a href="../inst/lxsuww.html">lxsuww</a>: Load scaled indexed word with unsigned word index</li><li><a href="../inst/lxsuwwu.html">lxsuwwu</a>: Load scaled indexed word unsigned with unsigned word index</li><li><a href="../inst/lxsw.html">lxsw</a>: Load scaled indexed word</li><li><a href="../inst/lxswu.html">lxswu</a>: Load scaled indexed word unsigned</li><li><a href="../inst/lxw.html">lxw</a>: Load indexed word</li><li><a href="../inst/lxwu.html">lxwu</a>: Load indexed word unsigned</li></ul>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

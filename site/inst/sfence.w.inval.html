@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sfence.w.inval — Order writes before sfence — RISC-V Reference</title>
+<meta name="description" content="Order writes before sfence">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>sfence.w.inval</h1>
+<p class="sub">Order writes before sfence</p>
+<p>The <code>sfence.w.inval</code> instruction guarantees that any previous stores already visible to the current RISC-V hart are ordered before subsequent <code>sinval.vma</code> instructions executed by the same hart.</p>
+<p class="meta"><b>Defined by:</b> <a href="../ext/Svinval.html">Svinval</a> &nbsp;·&nbsp; <b>Category:</b> <a href="../inst/priv.html">Privileged &amp; Debug</a></p>
+<h2>Encoding</h2>
+<table class="enc w32"><tr><td colspan="32" class="bn"><span class="l">31</span><span class="r">0</span></td></tr><tr><td colspan="32" class="fixed">00011000000000000000000001110011</td></tr></table>
+<p class="meta mono">32-bit &nbsp; match 0x18000073 &nbsp; mask 0xffffffff</p>
+<h2>Assembly</h2>
+<pre class="asm">sfence.w.inval</pre>
+<h2>Execution Modes</h2><table class='ops'><tr><th>S</th><th>U</th><th>VS</th><th>VU</th></tr><tr><td>sometimes</td><td>never</td><td>sometimes</td><td>never</td></tr></table>
+<h2>Operation</h2>
+<pre class="idl">if (mode() == PrivilegeMode::U) {
+  raise (ExceptionCode::IllegalInstruction, mode(), $encoding);
+}
+
+if (CSR[misa].H == 1 &amp;&amp; mode() == PrivilegeMode::VU) {
+  raise (ExceptionCode::VirtualInstruction, mode(), $encoding);
+}
+
+# order all prior stores already visible to the current hart
+# before any following sfence
+# Unlike SFENCE.VMA/HFENCE.[GV]VMA, SFENCE.W.INVAL is indiscriminate;
+# it orders all writes before all page tables
+VmaOrderType vma_type;
+vma_type.global = true;
+vma_type.smode = true;
+if (CSR[misa].H == 1) {
+  vma_type.vsmode = true;
+  vma_type.gstage = true;
+}
+order_pgtbl_writes_before_vmafence(vma_type);</pre>
+<p class='dim small'>Written in the UDB's Instruction Definition Language (IDL).</p>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/inst/Svinval/sfence.w.inval.yaml">spec/std/isa/inst/Svinval/sfence.w.inval.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

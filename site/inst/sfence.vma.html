@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sfence.vma — Supervisor memory-management fence — RISC-V Reference</title>
+<meta name="description" content="Supervisor memory-management fence">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>sfence.vma</h1>
+<p class="sub">Supervisor memory-management fence</p>
+<p>The supervisor memory-management fence instruction <code>SFENCE.VMA</code> is used to synchronize updates to in-memory memory-management data structures with current execution. Instruction execution causes implicit reads and writes to these data structures; however, these implicit references are ordinarily not ordered with respect to explicit loads and stores. Executing an SFENCE.VMA instruction guarantees that any previous stores already visible to the current RISC-V hart are ordered before certain implicit references by subsequent instructions in that hart to the memory-management data structures. The specific set of operations ordered by SFENCE.VMA is determined by <em>xs1</em> and <em>xs2</em>, as described below. SFENCE.VMA is also used to invalidate entries in the address-translation cache associated with a hart (see sv32algorithm). Further details on the behavior of this instruction are described in virt-control and pmp-vmem.</p>
+<p class='admon'><b>Note</b></p>
+<p>The SFENCE.VMA is used to flush any local hardware caches related to address translation. It is specified as a fence rather than a TLB flush to provide cleaner semantics with respect to which instructions are affected by the flush operation and to support a wider variety of dynamic caching structures and memory-management schemes. SFENCE.VMA is also used by higher privilege levels to synchronize page table writes and the address translation hardware.</p>
+<p>SFENCE.VMA orders only the local hart&#x27;s implicit references to the memory-management data structures.</p>
+<p class='admon'><b>Note</b></p>
+<p>Consequently, other harts must be notified separately when the memory-management data structures have been modified. One approach is to use 1) a local data fence to ensure local writes are visible globally, then 2) an interprocessor interrupt to the other thread, then 3) a local SFENCE.VMA in the interrupt handler of the remote thread, and finally 4) signal back to originating thread that operation is complete. This is, of course, the RISC-V analog to a TLB shootdown.</p>
+<p>For the common case that the translation data structures have only been modified for a single address mapping (i.e., one page or superpage), <em>xs1</em> can specify a virtual address within that mapping to effect a translation fence for that mapping only. Furthermore, for the common case that the translation data structures have only been modified for a single address-space identifier, <em>xs2</em> can specify the address space. The behavior of SFENCE.VMA depends on <em>xs1</em> and <em>xs2</em> as follows:</p>
+<ul><li>If __xs1__=<code>x0</code> and __xs2__=<code>x0</code>, the fence orders all reads and writes made to any level of the page tables, for all address spaces. The fence also invalidates all address-translation cache entries, for all address spaces.</li><li>If __xs1__=<code>x0</code> and __xs2__&#8800;`<code>x0</code>`, the fence orders all reads and writes made to any level of the page tables, but only for the address space identified by integer register <em>xs2</em>. Accesses to <em>global</em> mappings (see translation) are not ordered. The fence also invalidates all address-translation cache entries matching the address space identified by integer register <em>xs2</em>, except for entries containing global mappings.</li><li>If __xs1__&#8800;`<code>x0</code><code> and __xs2__=</code>x0`, the fence orders only reads and writes made to leaf page table entries corresponding to the virtual address in __xs1__, for all address spaces. The fence also invalidates all address-translation cache entries that contain leaf page table entries corresponding to the virtual address in <em>xs1</em>, for all address spaces.</li><li>If __xs1__&#8800;`<code>x0</code><code> and __xs2__&#8800;</code><code>x0</code>`, the fence orders only reads and writes made to leaf page table entries corresponding to the virtual address in <em>xs1</em>, for the address space identified by integer register <em>xs2</em>. Accesses to global mappings are not ordered. The fence also invalidates all address-translation cache entries that contain leaf page table entries corresponding to the virtual address in <em>xs1</em> and that match the address space identified by integer register <em>xs2</em>, except for entries containing global mappings.</li></ul>
+<p>If the value held in <em>xs1</em> is not a valid virtual address, then the SFENCE.VMA instruction has no effect. No exception is raised in this case.</p>
+<p>When __xs2__&#8800;`<code>x0</code>`, bits SXLEN-1:ASIDMAX of the value held in <em>xs2</em> are reserved for future standard use. Until their use is defined by a standard extension, they should be zeroed by software and ignored by current implementations. Furthermore, if ASIDLEN&lt;ASIDMAX, the implementation shall ignore bits ASIDMAX-1:ASIDLEN of the value held in <em>xs2</em>.</p>
+<p class='admon'><b>Note</b></p>
+<p>It is always legal to over-fence, e.g., by fencing only based on a subset of the bits in <em>xs1</em> and/or <em>xs2</em>, and/or by simply treating all SFENCE.VMA instructions as having <em>xs1</em>=<code>x0</code> and/or <em>xs2</em>=<code>x0</code>. For example, simpler implementations can ignore the virtual address in <em>xs1</em> and the ASID value in <em>xs2</em> and always perform a global fence. The choice not to raise an exception when an invalid virtual address is held in <em>xs1</em> facilitates this type of simplification.</p>
+<p>An implicit read of the memory-management data structures may return any translation for an address that was valid at any time since the most recent SFENCE.VMA that subsumes that address. The ordering implied by SFENCE.VMA does not place implicit reads and writes to the memory-management data structures into the global memory order in a way that interacts cleanly with the standard RVWMO ordering rules. In particular, even though an SFENCE.VMA orders prior explicit accesses before subsequent implicit accesses, and those implicit accesses are ordered before their associated explicit accesses, SFENCE.VMA does not necessarily place prior explicit accesses before subsequent explicit accesses in the global memory order. These implicit loads also need not otherwise obey normal program order semantics with respect to prior loads or stores to the same address.</p>
+<p class='admon'><b>Note</b></p>
+<p>A consequence of this specification is that an implementation may use any translation for an address that was valid at any time since the most recent SFENCE.VMA that subsumes that address. In particular, if a leaf PTE is modified but a subsuming SFENCE.VMA is not executed, either the old translation or the new translation will be used, but the choice is unpredictable. The behavior is otherwise well-defined.</p>
+<p>In a conventional TLB design, it is possible for multiple entries to match a single address if, for example, a page is upgraded to a superpage without first clearing the original non-leaf PTE&#x27;s valid bit and executing an SFENCE.VMA with __xs1__=<code>x0</code>. In this case, a similar remark applies: it is unpredictable whether the old non-leaf PTE or the new leaf PTE is used, but the behavior is otherwise well defined.</p>
+<p>Another consequence of this specification is that it is generally unsafe to update a PTE using a set of stores of a width less than the width of the PTE, as it is legal for the implementation to read the PTE at any time, including when only some of the partial stores have taken effect.</p>
+<p>***</p>
+<p>This specification permits the caching of PTEs whose V (Valid) bit is clear. Operating systems must be written to cope with this possibility, but implementers are reminded that eagerly caching invalid PTEs will reduce performance by causing additional page faults.</p>
+<p>Implementations must only perform implicit reads of the translation data structures pointed to by the current contents of the <code>satp</code> register or a subsequent valid (V=1) translation data structure entry, and must only raise exceptions for implicit accesses that are generated as a result of instruction execution, not those that are performed speculatively.</p>
+<p>Changes to the <code>sstatus</code> fields SUM and MXR take effect immediately, without the need to execute an SFENCE.VMA instruction. Changing <code>satp</code>.MODE from Bare to other modes and vice versa also takes effect immediately, without the need to execute an SFENCE.VMA instruction. Likewise, changes to <code>satp</code>.ASID take effect immediately.</p>
+<p class='admon'><b>Tip</b></p>
+<p>The following common situations typically require executing an SFENCE.VMA instruction:</p>
+<ul><li>When software recycles an ASID (i.e., reassociates it with a different page table), it should <em>first</em> change <code>satp</code> to point to the new page table using the recycled ASID, <em>then</em> execute SFENCE.VMA with __xs1__=<code>x0</code> and <em>xs2</em> set to the recycled ASID. Alternatively, software can execute the same SFENCE.VMA instruction while a different ASID is loaded into <code>satp</code>, provided the next time <code>satp</code> is loaded with the recycled ASID, it is simultaneously loaded with the new page table.</li><li>If the implementation does not provide ASIDs, or software chooses to always use ASID 0, then after every <code>satp</code> write, software should execute SFENCE.VMA with __xs1__=<code>x0</code>. In the common case that no global translations have been modified, <em>xs2</em> should be set to a register other than <code>x0</code> but which contains the value zero, so that global translations are not flushed.</li><li>If software modifies a non-leaf PTE, it should execute SFENCE.VMA with __xs1__=<code>x0</code>. If any PTE along the traversal path had its G bit set, <em>xs2</em> must be <code>x0</code>; otherwise, <em>xs2</em> should be set to the ASID for which the translation is being modified.</li><li>If software modifies a leaf PTE, it should execute SFENCE.VMA with <em>xs1</em> set to a virtual address within the page. If any PTE along the traversal path had its G bit set, <em>xs2</em> must be <code>x0</code>; otherwise, <em>xs2</em> should be set to the ASID for which the translation is being modified.</li><li>For the special cases of increasing the permissions on a leaf PTE and changing an invalid PTE to a valid leaf, software may choose to execute the SFENCE.VMA lazily. After modifying the PTE but before executing SFENCE.VMA, either the new or old permissions will be used. In the latter case, a page-fault exception might occur, at which point software should execute SFENCE.VMA in accordance with the previous bullet point.</li></ul>
+<p>If a hart employs an address-translation cache, that cache must appear to be private to that hart. In particular, the meaning of an ASID is local to a hart; software may choose to use the same ASID to refer to different address spaces on different harts.</p>
+<p class='admon'><b>Note</b></p>
+<p>A future extension could redefine ASIDs to be global across the SEE, enabling such options as shared translation caches and hardware support for broadcast TLB shootdown. However, as OSes have evolved to significantly reduce the scope of TLB shootdowns using novel ASID-management techniques, we expect the local-ASID scheme to remain attractive for its simplicity and possibly better scalability.</p>
+<p>For implementations that make <code>satp</code>.MODE read-only zero (always Bare), attempts to execute an SFENCE.VMA instruction might raise an illegal-instruction exception.</p>
+<p class="meta"><b>Defined by:</b> <a href="../ext/S.html">S</a> &nbsp;·&nbsp; <b>Category:</b> <a href="../inst/priv.html">Privileged &amp; Debug</a></p>
+<h2>Encoding</h2>
+<table class="enc w32"><tr><td colspan="7" class="bn"><span class="l">31</span><span class="r">25</span></td><td colspan="5" class="bn"><span class="l">24</span><span class="r">20</span></td><td colspan="5" class="bn"><span class="l">19</span><span class="r">15</span></td><td colspan="15" class="bn"><span class="l">14</span><span class="r">0</span></td></tr><tr><td colspan="7" class="fixed">0001001</td><td colspan="5" class="var">xs2</td><td colspan="5" class="var">xs1</td><td colspan="15" class="fixed">000000001110011</td></tr></table>
+<p class="meta mono">32-bit &nbsp; match 0x12000073 &nbsp; mask 0xfe007fff</p>
+<h2>Assembly</h2>
+<pre class="asm">sfence.vma xs1, xs2</pre>
+<h2>Operands</h2><table class='ops'><tr><th>Field</th><th>Bits</th><th>Notes</th></tr>
+<tr><td class='mono'>xs2</td><td class='mono'>24-20</td><td></td></tr>
+<tr><td class='mono'>xs1</td><td class='mono'>19-15</td><td></td></tr>
+</table>
+<h2>Execution Modes</h2><table class='ops'><tr><th>S</th><th>U</th><th>VS</th><th>VU</th></tr><tr><td>always</td><td>never</td><td>always</td><td>never</td></tr></table>
+<h2>Operation</h2>
+<pre class="idl">XReg vaddr = X[xs1];
+Bits&lt;16&gt; asid = X[xs2][ASID_WIDTH-1:0];
+
+if (mode() == PrivilegeMode::U) {
+  raise (ExceptionCode::IllegalInstruction, mode(), $encoding);
+}
+
+if (CSR[misa].H == 1 &amp;&amp; mode() == PrivilegeMode::VU) {
+  raise (ExceptionCode::IllegalInstruction, mode(), $encoding);
+}
+
+if (CSR[mstatus].TVM == 1 &amp;&amp;
+    ((mode() == PrivilegeMode::S) || (mode() == PrivilegeMode::VS))) {
+  raise (ExceptionCode::IllegalInstruction, mode(), $encoding);
+}
+
+if (CSR[misa].H == 1 &amp;&amp; CSR[hstatus].VTVM == 1 &amp;&amp; mode() == PrivilegeMode::VS) {
+  raise (ExceptionCode::VirtualInstruction, mode(), $encoding);
+}
+
+if (!implemented?(ExtensionName::Sv32) &amp;&amp; !implemented?(ExtensionName::Sv39) &amp;&amp; !implemented?(ExtensionName::Sv48) &amp;&amp; !implemented?(ExtensionName::Sv57)) {
+  if (TRAP_ON_SFENCE_VMA_WHEN_SATP_MODE_IS_READ_ONLY) {
+    raise (ExceptionCode::IllegalInstruction, mode(), $encoding);
+  }
+}
+
+# note: this will default to &quot;all&quot;, without globals included
+VmaOrderType vma_type;
+if (CSR[misa].H == 1 &amp;&amp; mode() == PrivilegeMode::VS) {
+  vma_type.vsmode = true;
+  vma_type.single_vmid = true;
+  vma_type.vmid = CSR[hgatp].VMID;
+} else {
+  vma_type.smode = true;
+}
+
+if ((xs1 == 0) &amp;&amp; (xs2 == 0)) {
+  # invalidate all translations, from all addresses and all ASIDs
+  # includes global mappings
+  vma_type.global = true;
+
+  order_pgtbl_writes_before_vmafence(vma_type);
+  invalidate_translations(vma_type);
+  order_pgtbl_reads_after_vmafence(vma_type);
+
+} else if ((xs1 == 0) &amp;&amp; (xs2 != 0)) {
+  # invalidates all translations from ASID &#x27;asid&#x27;
+  # does not affect global mappings
+  vma_type.single_asid = true;
+  vma_type.asid = asid;
+
+  order_pgtbl_writes_before_vmafence(vma_type);
+  invalidate_translations(vma_type);
+  order_pgtbl_reads_after_vmafence(vma_type);
+
+} else if ((xs1 != 0) &amp;&amp; (xs2 == 0)) {
+  # invalidate all translations from leaf page tables containing &#x27;vaddr&#x27;
+  # does not affect global mappings
+  if (canonical_vaddr?(vaddr)) {
+    vma_type.single_vaddr = true;
+    vma_type.vaddr = vaddr;
+
+    order_pgtbl_writes_before_vmafence(vma_type);
+    invalidate_translations(vma_type);
+    order_pgtbl_reads_after_vmafence(vma_type);
+  }
+  # else, silently do nothing
+
+} else {
+  # invalidate all translations from leaf page tables for address space &#x27;asid&#x27; containing &#x27;vaddr&#x27;
+  # does not affect global mappings
+  if (canonical_vaddr?(vaddr)) {
+    vma_type.single_asid = true;
+    vma_type.asid = asid;
+    vma_type.single_vaddr = true;
+    vma_type.vaddr = vaddr;
+
+    order_pgtbl_writes_before_vmafence(vma_type);
+    invalidate_translations(vma_type);
+    order_pgtbl_reads_after_vmafence(vma_type);
+  }
+  # else, silently do nothing
+}</pre>
+<p class='dim small'>Written in the UDB's Instruction Definition Language (IDL).</p>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/inst/S/sfence.vma.yaml">spec/std/isa/inst/S/sfence.vma.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

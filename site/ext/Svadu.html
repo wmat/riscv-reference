@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Svadu extension — RISC-V Reference</title>
+<meta name="description" content="Hardware Updating of PTE A/D Bits">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>Svadu</h1>
+<p class="sub">Hardware Updating of PTE A/D Bits</p>
+<table class='ops'><tr><th>Version</th><th>State</th><th>Ratified</th></tr><tr><td>1.0.0</td><td>ratified</td><td>2023-11</td></tr></table>
+<p>The Svadu extension adds support and CSR controls for hardware updating of PTE A/D bits. The A and D bits are managed by these extensions as follows:</p>
+<ul><li>When a virtual page is accessed and the A bit is clear, the PTE is updated to set the A bit.  When the virtual page is written and the D bit is clear, the PTE is updated to set the D bit. When G-stage address translation is in use and is not Bare, the G-stage virtual pages may be accessed or written by implicit accesses to VS-level memory management data structures, such as page tables.</li></ul>
+<ul><li>When two-stage address translation is in use, an explicit access may cause both VS-stage and G-stage PTEs to be updated. The following rules apply to all PTE updates caused by an explicit or an implicit memory accesses.            + The PTE update must be atomic with respect to other accesses to the PTE, and must atomically perform all tablewalk checks for that leaf PTE as part of, and before, conditionally updating the PTE value. Updates of the A bit may be performed as a result of speculation, even if the associated memory access ultimately is not performed architecturally. However, updates to the D bit, resulting from an explicit store, must be exact (i.e., non-speculative), and observed in program order by the local hart. When two-stage address translation is active, updates of the D bit in G-stage PTEs may be performed as a result of speculative updates of the A bit in VS-stage PTEs.            + The PTE update must appear in the global memory order before the memory access that caused the PTE update and before any subsequent explicit memory access to that virtual page by the local hart. The ordering on loads and stores provided by FENCE instructions and the acquire/release bits on atomic instructions also orders the PTE updates associated with those loads and stores as observed by remote harts.                                                                + The PTE update is not required to be atomic with respect to the memory access that caused the update and a trap may occur between the PTE update and the memory access that caused the PTE update. If a trap occurs then the A and/or D bit may be updated but the memory access that caused the PTE update might not occur. The hart must not perform the memory access that caused the PTE update before the PTE update is globally visible.</li></ul>
+<p class='admon'><b>Note</b></p>
+<p>The PTE updates due to memory accesses ordered-after a FENCE are not themselves ordered by the FENCE.</p>
+<p>Simpler implementations that cannot precisely order the PTE update before subsequent explicit memory accesses to the associated virtual page by the local hart may simply order the PTE update before all subsequent explicit memory accesses to any virtual page by the local hart.</p>
+<p>Svadu extension requires the page tables to be located in memory with hardware page-table write access and <em>RsrvEventual</em> PMA.</p>
+<p>&lt;&lt;&lt;</p>
+<p>The translation of virtual addresses (or guest physical addresses) to physical (or guest physical) addresses is accomplished with the same algorithm as specified in the Supervisor-Level ISA extension (section &quot;Virtual Address Translation Process&quot;) and as modified by the hypervisor extension (section &quot;Two-stage Address Translation&quot;), except that step 7 of the translation process, instead of causing a page-fault exception due to A and/or D bits being 0 when required to be 1, continues as follows:</p>
+<ol><li>If <code>pte.a = 0</code>, or if the original memory access is a store and <code>pte.d = 0</code>:</li><li>If a store to <code>pte</code> would violate a PMA or PMP check, raise an access-fault exception corresponding to the original access type.</li><li>Perform the following steps atomically:</li><li>Compare <code>pte</code> to the value of the PTE at address <code>a + va.vpn[i] * PTESIZE</code>.</li><li>If the values match, set <code>pte.a</code> to 1 and, if the original memory access is a store, also set <code>pte.d</code> to 1.</li><li>If the comparison fails, return to step 2</li></ol>
+<p>The Svadu extension adds the <code>ADUE</code> bit (bit 61) to <code>menvcfg</code>. When <code>menvcfg.ADUE</code> is 1, hardware updating of PTE A/D bits is enabled during single-stage address translation. When the hypervisor extension is implemented, if <code>menvcfg.ADUE</code> is 1, hardware updating of PTE A/D bits is enabled during G-stage address translation.  When <code>menvcfg.ADUE</code> is zero, the implementation behaves as though Svadu were not implemented. If Svadu is not implemented, <code>menvcfg.ADUE</code> is read-only zero. Furthermore, for implementations with the hypervisor extension, <code>henvcfg.ADUE</code> is read-only zero if <code>menvcfg.ADUE</code> is zero.</p>
+<p>When the hypervisor extension is implemented, the Svadu extension adds the <code>ADUE</code> bit (bit 61) to <code>henvcfg</code>. When <code>henvcfg.ADUE</code> is 1, hardware updating of PTE A/D bits is enabled during VS-stage address translation. When <code>henvcfg.ADUE</code> is zero, the implementation behaves as though Svadu were not implemented for VS-stage address translation.</p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

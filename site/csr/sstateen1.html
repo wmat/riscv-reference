@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sstateen1 — Supervisor State Enable 1 Register — RISC-V Reference</title>
+<meta name="description" content="Supervisor State Enable 1 Register">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>sstateen1</h1>
+<p class="sub">Supervisor State Enable 1 Register</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x10d</span></td></tr><tr><th>Privilege mode</th><td>S</td></tr><tr><th>Length</th><td>64</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td>(<a href="../ext/Smstateen.html">Smstateen</a> and <a href="../ext/Ssstateen.html">Ssstateen</a>)</td></tr></table>
+<p>Each bit of a <code>stateen</code> CSR controls less-privileged access to an extension’s state, for an extension that was not deemed &quot;worthy&quot; of a full XS field in <code>sstatus</code> like the FS and VS fields for the F and V extensions.</p>
+<p>The number of registers provided at each level is four because it is believed that 4 <strong> 64 = 256 bits for machine and hypervisor levels, and 4 </strong> 32 = 128 bits for supervisor level, will be adequate for many years to come, perhaps for as long as the RISC-V ISA is in use. The exact number four is an attempted compromise between providing too few bits on the one hand and going overboard with CSRs that will never be used on the other.</p>
+<p>The <code>stateen</code> registers at each level control access to state at all less-privileged levels, but not at its own level.</p>
+<p>When a <code>stateen</code> CSR prevents access to state for a privilege mode, attempting to execute in that privilege mode an instruction that implicitly updates the state without reading it may or may not raise an illegal instruction or virtual instruction exception. Such cases must be disambiguated by being explicitly specified one way or the other. In some cases, the bits of the <code>stateen</code> CSRs will have a dual purpose as enables for the ISA extensions that introduce the controlled state.</p>
+<p>For every bit with a defined purpose in an <code>sstateen</code> CSR, the same bit is defined in the matching <code>mstateen</code> CSR to control access below machine level to the same state. The upper 32 bits of an <code>mstateen</code> CSR (or for RV32, the corresponding high-half CSR) control access to state that is inherently inaccessible to user level, so no corresponding enable bits in the supervisor-level <code>sstateen</code> CSR are applicable. The intention is to allocate bits for this purpose starting at the most-significant end, bit 63, through to bit 32, and then on to the next-higher <code>mstateen</code> CSR. If the rate that bits are being allocated from the least-significant end for <code>sstateen</code> CSRs is sufficiently low, allocation from the most-significant end of <code>mstateen</code> CSRs may be allowed to encroach on the lower 32 bits before jumping to the next-higher <code>mstateen</code> CSR. In that case, the bit positions of &quot;encroaching&quot; bits will remain forever read-only zeros in the matching <code>sstateen</code> CSRs.</p>
+<p>For every bit in an <code>mstateen</code> CSR that is zero (whether read-only zero or set to zero), the same bit appears as read-only zero in the matching <code>hstateen</code> and <code>sstateen</code> CSRs. For every bit in an <code>hstateen</code> CSR that is zero (whether read-only zero or set to zero), the same bit appears as read-only zero in <code>sstateen</code> when accessed in VS-mode.</p>
+<p>A bit in a supervisor-level <code>sstateen</code> CSR cannot be read-only one unless the same bit is read-only one in the matching <code>mstateen</code> CSR and, if it exists, in the matching <code>hstateen</code> CSR. Bit 63 of each <code>mstateen</code> CSR may be read-only zero only if the hypervisor extension is not implemented and the matching supervisor-level <code>sstateen</code> CSR is all read-only zeros.</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='DATA'><td class='mono'>31-0</td><td class='mono'>DATA</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p>Data value</p></td></tr>
+</table>
+<h2>Software Read</h2><pre class='idl'># For every bit in an mstateen CSR that is zero, the same bit
+# appears as read-only zero in the matching sstateen CSR.
+Bits&lt;64&gt; mstateen1_mask = $bits(CSR[mstateen1]);
+Bits&lt;64&gt; sstateen1_value = $bits(CSR[sstateen1]) &amp; mstateen1_mask;
+
+# For every bit in an hstateen CSR that is zero, the same bit
+# appears as read-only zero in sstateen when accessed in VS-mode.
+if (mode() == PrivilegeMode::VS) {
+  Bits&lt;64&gt; hstateen1_mask = $bits(CSR[hstateen1]);
+  sstateen1_value = sstateen1_value &amp; hstateen1_mask;
+}
+
+return sstateen1_value;</pre>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/sstateen1.yaml">spec/std/isa/csr/sstateen1.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

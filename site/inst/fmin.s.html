@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fmin.s — Floating-Point Minimum-Number Single-Precision — RISC-V Reference</title>
+<meta name="description" content="Floating-Point Minimum-Number Single-Precision">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>fmin.s</h1>
+<p class="sub">Floating-Point Minimum-Number Single-Precision</p>
+<p>The <code>fmin.s</code> instruction writes smaller of <code>fs1</code> and <code>fs2</code> to <code>fd</code>. For the purposes of this instruction, the value <code>-0.0</code> is considered to be less than the value <code>0.0</code>. If both inputs are NaNs, the result is the canonical NaN. If only one operand is a NaN, the result is the non-NaN operand. Signaling NaN inputs set the invalid operation exception flag, even when the result is not NaN.</p>
+<p class='admon'><b>Note</b></p>
+<p>Note that in version 2.2 of the F extension, the <code>fmin.s</code> and <code>fmax.s</code> instructions were amended to implement the proposed <em>IEEE 754-201x</em> <code>minimumNumber</code> and <code>maximumNumber</code> operations, rather than the <em>IEEE 754-2008</em> <em>minNum</em> and <em>maxNum</em> operations. These operations differ in their handling of signaling NaNs.</p>
+<p class="meta"><b>Defined by:</b> <a href="../ext/F.html">F</a> &nbsp;·&nbsp; <b>Category:</b> <a href="../inst/fp.html">Floating-Point</a></p>
+<h2>Encoding</h2>
+<table class="enc w32"><tr><td colspan="7" class="bn"><span class="l">31</span><span class="r">25</span></td><td colspan="5" class="bn"><span class="l">24</span><span class="r">20</span></td><td colspan="5" class="bn"><span class="l">19</span><span class="r">15</span></td><td colspan="3" class="bn"><span class="l">14</span><span class="r">12</span></td><td colspan="5" class="bn"><span class="l">11</span><span class="r">7</span></td><td colspan="7" class="bn"><span class="l">6</span><span class="r">0</span></td></tr><tr><td colspan="7" class="fixed">0010100</td><td colspan="5" class="var">fs2</td><td colspan="5" class="var">fs1</td><td colspan="3" class="fixed">000</td><td colspan="5" class="var">fd</td><td colspan="7" class="fixed">1010011</td></tr></table>
+<p class="meta mono">32-bit &nbsp; match 0x28000053 &nbsp; mask 0xfe00707f</p>
+<h2>Assembly</h2>
+<pre class="asm">fmin.s fd, fs1, fs2</pre>
+<h2>Operands</h2><table class='ops'><tr><th>Field</th><th>Bits</th><th>Notes</th></tr>
+<tr><td class='mono'>fs2</td><td class='mono'>24-20</td><td></td></tr>
+<tr><td class='mono'>fs1</td><td class='mono'>19-15</td><td></td></tr>
+<tr><td class='mono'>fd</td><td class='mono'>11-7</td><td></td></tr>
+</table>
+<h2>Execution Modes</h2><table class='ops'><tr><th>S</th><th>U</th><th>VS</th><th>VU</th></tr><tr><td>always</td><td>always</td><td>always</td><td>always</td></tr></table>
+<h2>Operation</h2>
+<pre class="idl">check_f_ok($encoding);
+
+Bits&lt;32&gt; sp_value_a = F[fs1][31:0];
+Bits&lt;32&gt; sp_value_b = F[fs2][31:0];
+
+if (is_sp_nan?(sp_value_a) || is_sp_nan?(sp_value_b)) {
+  if (is_sp_signaling_nan?(sp_value_a) || is_sp_signaling_nan?(sp_value_b)) {
+    set_fp_flag(FpFlag::NV);
+  }
+  # If both are NaN, return canonical NaN; otherwise return the non-NaN operand
+  if (is_sp_nan?(sp_value_a) &amp;&amp; is_sp_nan?(sp_value_b)) {
+    F[fd] = SP_CANONICAL_NAN;
+  } else if (is_sp_nan?(sp_value_a)) {
+    F[fd] = sp_value_b;
+  } else {
+    F[fd] = sp_value_a;
+  }
+} else {
+  Boolean sign_a = sp_value_a[31] == 1;
+  Boolean sign_b = sp_value_b[31] == 1;
+  Boolean a_lt_b;
+  if (sign_a != sign_b) {
+    # -0.0 is considered less than +0.0, so it&#x27;s not a special case
+    a_lt_b = sign_a;
+  } else {
+    a_lt_b = (sp_value_a != sp_value_b) &amp;&amp; (sign_a != (sp_value_a &lt; sp_value_b));
+  }
+  F[fd] = a_lt_b ? sp_value_a : sp_value_b;
+}
+mark_f_state_dirty();</pre>
+<p class='dim small'>Written in the UDB's Instruction Definition Language (IDL).</p>
+<h2>Operational Information</h2>
+<p>This instruction is not required to have data-independent timing.</p>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/inst/F/fmin.s.yaml">spec/std/isa/inst/F/fmin.s.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

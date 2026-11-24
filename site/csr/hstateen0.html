@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hstateen0 — Hypervisor State Enable 0 Register — RISC-V Reference</title>
+<meta name="description" content="Hypervisor State Enable 0 Register">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>hstateen0</h1>
+<p class="sub">Hypervisor State Enable 0 Register</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x60c</span></td></tr><tr><th>Privilege mode</th><td>S</td></tr><tr><th>Length</th><td>64</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td>(<a href="../ext/H.html">H</a> and <a href="../ext/Smstateen.html">Smstateen</a> and <a href="../ext/Ssstateen.html">Ssstateen</a>)</td></tr></table>
+<p>Each bit of a <code>stateen</code> CSR controls less-privileged access to an extension’s state, for an extension that was not deemed &quot;worthy&quot; of a full XS field in <code>sstatus</code> like the FS and VS fields for the F and V extensions.</p>
+<p>The number of registers provided at each level is four because it is believed that 4 <strong> 64 = 256 bits for machine and hypervisor levels, and 4 </strong> 32 = 128 bits for supervisor level, will be adequate for many years to come, perhaps for as long as the RISC-V ISA is in use. The exact number four is an attempted compromise between providing too few bits on the one hand and going overboard with CSRs that will never be used on the other.</p>
+<p>The <code>stateen</code> registers at each level control access to state at all less-privileged levels, but not at its own level.</p>
+<p>When a <code>stateen</code> CSR prevents access to state for a privilege mode, attempting to execute in that privilege mode an instruction that implicitly updates the state without reading it may or may not raise an illegal instruction or virtual instruction exception. Such cases must be disambiguated by being explicitly specified one way or the other. In some cases, the bits of the <code>stateen</code> CSRs will have a dual purpose as enables for the ISA extensions that introduce the controlled state.</p>
+<p>With the hypervisor extension, the <code>hstateen</code> CSRs have identical encodings to the <code>mstateen</code> CSRs, except controlling accesses for a virtual machine (from VS and VU modes).</p>
+<p>For every bit in an <code>hstateen</code> CSR that is zero (whether read-only zero or set to zero), the same bit appears as read-only zero in <code>sstateen</code> when accessed in VS-mode.</p>
+<p>A bit in an <code>hstateen</code> CSR cannot be read-only one unless the same bit is read-only one in the matching <code>mstateen</code> CSR.</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='SE0'><td class='mono'>63</td><td class='mono'>SE0</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b>sstateen0 access control</b><p>The SE0 bit in <code>hstateen0</code> controls access to the <code>sstateen0</code> CSR.</p></td></tr>
+<tr id='ENVCFG'><td class='mono'>62</td><td class='mono'>ENVCFG</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b>senvcfg access control</b><p>The ENVCFG bit in <code>hstateen0</code> controls access to the <code>senvcfg</code> CSRs.</p><p class='dim small'>Defined by: <a href="../ext/S.html">S</a> <span class='dim'>&gt;= 1.11</span></p></td></tr>
+<tr id='CSRIND'><td class='mono'>60</td><td class='mono'>CSRIND</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b>siselect and sireg* access control</b><p>The CSRIND bit in <code>hstateen0</code> controls access to the <code>siselect</code> and the <code>sireg*</code>, (really <code>vsiselect</code> and <code>vsireg*</code>) CSRs provided by the Sscsrind extensions.</p><p class='dim small'>Defined by: (<a href="../ext/H.html">H</a> and (<a href="../ext/Smcsrind.html">Smcsrind</a> or <a href="../ext/Sscsrind.html">Sscsrind</a>))</p></td></tr>
+<tr id='AIA'><td class='mono'>59</td><td class='mono'>AIA</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b>Ssaia state access control</b><p>The AIA bit in <code>hstateen0</code> controls access to all state introduced by the Ssaia extension and is not controlled by either the CSRIND or the IMSIC bits of <code>hstateen0</code>.</p><p class='dim small'>Defined by: <a href="../ext/Ssaia.html">Ssaia</a></p></td></tr>
+<tr id='IMSIC'><td class='mono'>58</td><td class='mono'>IMSIC</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b>IMSIC state access control</b><p>The IMSIC bit in <code>hstateen0</code> controls access to the guest IMSIC state, including CSRs <code>stopei</code> (really <code>vstopei</code>), provided by the Ssaia extension.</p>
+<p>Setting the IMSIC bit in <code>hstateen0</code> to zero prevents a virtual machine from accessing the hart’s IMSIC the same as setting <code>hstatus.</code>VGEIN = 0.</p><p class='dim small'>Defined by: <a href="../ext/Ssaia.html">Ssaia</a></p></td></tr>
+<tr id='CONTEXT'><td class='mono'>57</td><td class='mono'>CONTEXT</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b>scontext access control</b><p>The CONTEXT bit in <code>hstateen0</code> controls access to the <code>scontext</code> CSR provided by the Sdtrig extension.</p><p class='dim small'>Defined by: <a href="../ext/Sdtrig.html">Sdtrig</a></p></td></tr>
+<tr id='CTR'><td class='mono'>54</td><td class='mono'>CTR</td><td>RW</td><td>0</td><td><b>ctr access control</b><p>If the H extension is implemented and <code>mstateen0.CTR=1</code>, the <code>hstateen0.CTR</code> bit controls access to supervisor CTR state when V=1. This state includes <code>sctrctl</code> (really <code>vsctrctl</code>), <code>sctrstatus</code>, and <code>sireg*</code> (really <code>vsireg*</code>) when <code>siselect</code> (really <code>vsiselect</code>) is in 0x200..0x2FF. <code>hstateen0.CTR</code> is read-only 0 when <code>mstateen0.CTR=0</code>.</p></td></tr>
+<tr id='JVT'><td class='mono'>2</td><td class='mono'>JVT</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b>jvt access control</b><p>The JVT bit controls access to the <code>jvt</code> CSR provided by the Zcmt extension.</p><p class='dim small'>Defined by: <a href="../ext/Zcmt.html">Zcmt</a></p></td></tr>
+<tr id='FCSR'><td class='mono'>1</td><td class='mono'>FCSR</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b>fcsr access control</b><p>The FCSR bit controls access to <code>fcsr</code> for the case when floating-point instructions operate on <code>x</code> registers instead of <code>f</code> registers as specified by the Zfinx and related extensions (Zdinx, etc.). Whenever <code>misa.F</code> = 1, FCSR bit of <code>mstateen0</code> is read-only zero (and hence read-only zero in <code>hstateen0</code> and <code>sstateen0</code> too). For convenience, when the <code>stateen</code> CSRs are implemented and <code>misa.F</code> = 0, then if the FCSR bit of a controlling <code>stateen0</code> CSR is zero, all floating-point instructions cause an illegal instruction trap (or virtual instruction trap, if relevant), as though they all access <code>fcsr</code>, regardless of whether they really do.</p></td></tr>
+<tr id='C'><td class='mono'>0</td><td class='mono'>C</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b>custom state access control</b><p>The C bit controls access to any and all custom state. The C bit of these registers is not custom state itself; it is a standard field of a standard CSR, either <code>mstateen0</code>, <code>hstateen0</code>, or <code>sstateen0</code>.</p></td></tr>
+</table>
+<h2>Software Read</h2><pre class='idl'># for every bit in an mstateen CSR that is zero, the same bit
+# appears as read-only zero in the matching hstateen CSR
+
+Bits&lt;64&gt; mstateen0_mask = $bits(CSR[mstateen0]);
+Bits&lt;64&gt; hstateen0_value = $bits(CSR[hstateen0]) &amp; mstateen0_mask;
+return hstateen0_value;</pre>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/hstateen0.yaml">spec/std/isa/csr/hstateen0.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

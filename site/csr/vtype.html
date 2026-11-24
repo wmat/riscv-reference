@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vtype — Vector Type — RISC-V Reference</title>
+<meta name="description" content="Vector Type">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>vtype</h1>
+<p class="sub">Vector Type</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0xc21</span></td></tr><tr><th>Privilege mode</th><td>U</td></tr><tr><th>Length</th><td>XLEN</td></tr><tr><th>Writable</th><td>no</td></tr><tr><th>Defined by</th><td><a href="../ext/Zvl32b.html">Zvl32b</a></td></tr></table>
+<p>Provides the default type used to interpret the contents of the vector register file.</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='VILL'><td class='mono'><span class='dim'>RV32</span> 31<br><span class='dim'>RV64</span> 63</td><td class='mono'>VILL</td><td>RO-H</td><td><details><summary>computed</summary><pre class='idl'>return (FOLLOW_VTYPE_RESET_RECOMMENDATION)? 1 : UNDEFINED_LEGAL;</pre></details></td><td><b></b><p>The vill bit is used to encode that a previous vset<var>i</var>vl<var>i</var> instruction attempted to write an unsupported value to vtype.</p>
+<p class='admon'><b>Note</b></p>
+<p>The vill bit is held in bit XLEN-1 of the CSR to support checking for illegal values with a branch on the sign bit.</p>
+<p>If the vill bit is set, then any attempt to execute a vector instruction that depends upon vtype will raise an illegal-instruction exception.</p>
+<p>When the vill bit is set, the other XLEN-1 bits in vtype shall be zero.</p>
+<p>It is recommended that at reset, vill is set.</p></td></tr>
+<tr id='ALTFMT'><td class='mono'>8</td><td class='mono'>ALTFMT</td><td>RO-H</td><td><details><summary>computed</summary><pre class='idl'>return (FOLLOW_VTYPE_RESET_RECOMMENDATION)? 0 : UNDEFINED_LEGAL;</pre></details></td><td><b></b><p>Selects the alternate floating-point format for vector floating-point instructions.</p>
+<p>When ALTFMT is zero, the hart behaves as though Zvfbfa were not implemented.</p>
+<p>Setting ALTFMT to one when SEW is greater than or equal to 32 is reserved.</p>
+<p class='admon'><b>Note</b></p>
+<p>Implementations should set VILL when a reserved combination of ALTFMT and SEW is selected.</p>
+<p>It is recommended that at reset, vill is set, and the remaining bits in vtype are zero.</p><p class='dim small'>Defined by: <a href="../ext/Zvfbfa.html">Zvfbfa</a></p></td></tr>
+<tr id='VMA'><td class='mono'>7</td><td class='mono'>VMA</td><td>RO-H</td><td><details><summary>computed</summary><pre class='idl'>return (FOLLOW_VTYPE_RESET_RECOMMENDATION)? 0 : UNDEFINED_LEGAL;</pre></details></td><td><b></b><p>Vector mask agnostic bit. Modifies the behavior of destination inactive masked-off elements during the execution of vector instructions.</p>
+<p>A value of 0 means inactive elements are undisturbed, meaning the corresponding set of destination elements in a vector register group retain the value they previously held.</p>
+<p>A value of 1 means inactive elements are agnostic, meaning the corresponding set of destination elements in any vector destination operand can either retain the value they previously held, or are overwritten with 1s. Within a single vector instruction, each destination element can be either left undisturbed or overwritten with 1s, in any combination, and the pattern of undisturbed or overwritten with 1s is not required to be deterministic when the instruction is executed with the same inputs.</p>
+<p>It is recommended that at reset, vill is set, and the remaining bits in vtype are zero.</p></td></tr>
+<tr id='VTA'><td class='mono'>6</td><td class='mono'>VTA</td><td>RO-H</td><td><details><summary>computed</summary><pre class='idl'>return (FOLLOW_VTYPE_RESET_RECOMMENDATION)? 0 : UNDEFINED_LEGAL;</pre></details></td><td><b></b><p>Vector tail agnostic bit. Modifies the bahavior of destination tail elements during the execution of vector instructions.</p>
+<p>A value of 0 means tail elements are undisturbed, meaning the corresponding set of destination elements in a vector register group retain the value they previously held.</p>
+<p>A value of 1 means tail elements are agnostic, meaning the corresponding set of destination elements in any vector destination operand can either retain the value they previously held, or are overwritten with 1s. Within a single vector instruction, each destination element can be either left undisturbed or overwritten with 1s, in any combination, and the pattern of undisturbed or overwritten with 1s is not required to be deterministic when the instruction is executed with the same inputs.</p>
+<p>It is recommended that at reset, vill is set, and the remaining bits in vtype are zero.</p></td></tr>
+<tr id='VSEW'><td class='mono'>5-3</td><td class='mono'>VSEW</td><td>RO-H</td><td><details><summary>computed</summary><pre class='idl'>return (FOLLOW_VTYPE_RESET_RECOMMENDATION)? 0 : UNDEFINED_LEGAL;</pre></details></td><td><b></b><p>The value in vsew sets the dynamic selected element width (SEW).</p>
+<p>!=== ! vsew[2:0] ! SEW ! Elements per vector register ! 000 ! 8 ! 16 ! 001 ! 16 ! 8 ! 010 ! 32 ! 4 ! 011 ! 64 ! 2 ! 1XX ! Reserved ! Reserved !===</p>
+<p>It is recommended that at reset, vill is set, and the remaining bits in vtype are zero.</p></td></tr>
+<tr id='VLMUL'><td class='mono'>2-0</td><td class='mono'>VLMUL</td><td>RO-H</td><td><details><summary>computed</summary><pre class='idl'>return (FOLLOW_VTYPE_RESET_RECOMMENDATION)? 0 : UNDEFINED_LEGAL;</pre></details></td><td><b></b><p>Vector register group multiplier.</p>
+<p>Multiple vector registers can be grouped together, so that a single vector instruction can operate on multiple vector registers. The term vector register group is used herein to refer to one or more vector registers used as a single operand to a vector instruction. Vector register groups can be used to provide greater execution efficiency for longer application vectors, but the main reason for their inclusion is to allow double-width or larger elements to be operated on with the same vector length as single-width elements. The vector length multiplier, LMUL, when greater than 1, represents the default number of vector registers that are combined to form a vector register group. Implementations must support LMUL integer values of 1, 2, 4, and 8.</p>
+<p class='admon'><b>Note</b></p>
+<p>The vector architecture includes instructions that take multiple source and destination vector operands with different element widths, but the same number of elements. The effective LMUL (EMUL) of each vector operand is determined by the number of registers required to hold the elements. For example, for a widening add operation, such as add 32- bit values to produce 64-bit results, a double-width result requires twice the LMUL of the single-width inputs.</p>
+<p>LMUL can also be a fractional value, reducing the number of bits used in a single vector register. Fractional LMUL is used to increase the number of effective usable vector register groups when operating on mixed-width values.</p>
+<p>It is recommended that at reset, vill is set, and the remaining bits in vtype are zero.</p></td></tr>
+</table>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/V/vtype.yaml">spec/std/isa/csr/V/vtype.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

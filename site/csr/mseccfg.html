@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mseccfg — Machine Security Configuration — RISC-V Reference</title>
+<meta name="description" content="Machine Security Configuration">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>mseccfg</h1>
+<p class="sub">Machine Security Configuration</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x747</span></td></tr><tr><th>Privilege mode</th><td>M</td></tr><tr><th>Length</th><td>64</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td>(<a href="../ext/Sm.html">Sm</a> <span class='dim'>&gt;= 1.12</span> and (<a href="../ext/Zkr.html">Zkr</a> or <a href="../ext/Smmpm.html">Smmpm</a> or <a href="../ext/Zicfilp.html">Zicfilp</a> or <a href="../ext/Smepmp.html">Smepmp</a>))</td></tr></table>
+<p>Machine Security Configuration</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='SSEED'><td class='mono'>9</td><td class='mono'>SSEED</td><td><details><summary>computed</summary><pre class='idl'>return SSEED_READ_ONLY_ZERO ? CsrFieldType::RO : CsrFieldType::RW;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return SSEED_READ_ONLY_ZERO ? 0 : UNDEFINED_LEGAL;</pre></details></td><td><b></b><p>Controls access to the <code>seed</code> CSR from S-mode and VS-mode.</p><p class='dim small'>Defined by: (<a href="../ext/Zkr.html">Zkr</a> and <a href="../ext/S.html">S</a>)</p></td></tr>
+<tr id='USEED'><td class='mono'>8</td><td class='mono'>USEED</td><td><details><summary>computed</summary><pre class='idl'>return USEED_READ_ONLY_ZERO ? CsrFieldType::RO : CsrFieldType::RW;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return USEED_READ_ONLY_ZERO ? 0 : UNDEFINED_LEGAL;</pre></details></td><td><b></b><p>Controls access to the <code>seed</code> CSR from U-mode.</p><p class='dim small'>Defined by: (<a href="../ext/Zkr.html">Zkr</a> and <a href="../ext/U.html">U</a>)</p></td></tr>
+<tr id='RLB'><td class='mono'>2</td><td class='mono'>RLB</td><td>RW-R</td><td>UNDEFINED_LEGAL</td><td><b></b><p>Rule Locking Bypass.</p>
+<p>RLB is a WARL field that provides a mechanism to temporarily modify locked PMP rules. When RLB is 1, locked PMP rules may be removed or modified, and locked PMP entries may be edited.</p>
+<p>When RLB is 0 and <code>pmpcfg.L</code> is 1 in any rule or entry (including disabled entries), RLB remains 0 and any further modifications to RLB are ignored until a PMP reset.</p>
+<p>Vendors who don&#x27;t need this functionality may hardwire this field to 0.</p><p class='dim small'>Defined by: <a href="../ext/Smepmp.html">Smepmp</a></p></td></tr>
+<tr id='MMWP'><td class='mono'>1</td><td class='mono'>MMWP</td><td>RW-R</td><td>UNDEFINED_LEGAL</td><td><b></b><p>Machine-Mode Allowlist Policy.</p>
+<p>MMWP is a WARL field that changes the default PMP policy for M-mode when accessing memory regions that don&#x27;t have a matching PMP rule. When set, such accesses are denied instead of ignored.</p>
+<p>It is a sticky bit: once set, it cannot be cleared until a PMP reset.</p><p class='dim small'>Defined by: <a href="../ext/Smepmp.html">Smepmp</a></p></td></tr>
+<tr id='MML'><td class='mono'>0</td><td class='mono'>MML</td><td>RW-R</td><td>UNDEFINED_LEGAL</td><td><b></b><p>Machine Mode Lockdown.</p>
+<p>MML is a WARL field that changes the interpretation of the <code>pmpcfg.L</code> bit. It is a sticky bit: once set, it cannot be cleared until a PMP reset.</p>
+<p>When MML is set:</p>
+<ol><li><code>pmpcfg.L</code> no longer marks a rule as locked and enforced in all modes. Instead, it marks a rule as M-mode-only when set and S/U-mode-only when clear. The formerly reserved encoding <code>pmpcfg.RW=01</code>, and the encoding <code>pmpcfg.LRWX=1111</code>, now encode a Shared-Region.</li><li>Adding a rule with executable privileges that is either M-mode-only or a locked Shared-Region is not possible, and such <code>pmpcfg</code> writes are ignored, unless <code>mseccfg.RLB</code> is set.</li><li>M-mode can only execute code from regions with a matching M-mode-only rule or a locked Shared-Region rule with executable privileges.</li></ol>
+<p>When MML is clear, the combination <code>pmpcfg.RW=01</code> remains reserved.</p><p class='dim small'>Defined by: <a href="../ext/Smepmp.html">Smepmp</a></p></td></tr>
+</table>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/mseccfg.yaml">spec/std/isa/csr/mseccfg.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

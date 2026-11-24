@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cbo.zero — Cache Block Zero — RISC-V Reference</title>
+<meta name="description" content="Cache Block Zero">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>cbo.zero</h1>
+<p class="sub">Cache Block Zero</p>
+<p>Zeros an entire cache block</p>
+<p>The block zeroing does not need to be atomic.</p>
+<p><code>cbo.zero</code> is ordered by <code>FENCE</code> instructions but not <code>FENCE.I</code> or <code>SFENCE.VMA</code>.</p>
+<p>&lt;%- if (CACHE_BLOCK_SIZE.bit_length - 1) &gt; [PMP_GRANULARITY, PMA_GRANULARITY].min -%&gt; Both PMP and PMA access control must be the same for all bytes in the block; otherwise, <code>cbo.zero</code> has UNSPECIFIED behavior. &lt;%- end -%&gt;</p>
+<p>Zero operations are treated as stores for page and access permissions. If permission checks fail, one of the following exceptions will occur:</p>
+<p>&lt;%- if ext?(:H) -%&gt;</p>
+<ul><li><code>Store/AMO Guest-Page Fault</code> if virtual memory translation fails during G-stage translation. &lt;%- end -%&gt;</li><li><code>Store/AMO Page Fault</code> if virtual memory translation fails &lt;% if ext?(:H) %&gt;when V=0 or during VS-stage translation&lt;% end %&gt;</li><li><code>Store/AMO Access Fault</code> if a PMP or PMA access check fails.</li></ul>
+<p>&lt;%- if (CACHE_BLOCK_SIZE.bit_length - 1) &lt;= [PMP_GRANULARITY, PMA_GRANULARITY].min -%&gt; Because cache blocks are naturally aligned and always fit in a single PMP or PMA regions, the PMP and PMA access checks only need to check a single address in the line. &lt;%- end -%&gt;</p>
+<p>CBO operations never raise a misaligned address fault.</p>
+<p class="meta"><b>Defined by:</b> <a href="../ext/Zicboz.html">Zicboz</a> &nbsp;·&nbsp; <b>Category:</b> <a href="../inst/base.html">Base &amp; Integer</a></p>
+<h2>Encoding</h2>
+<table class="enc w32"><tr><td colspan="12" class="bn"><span class="l">31</span><span class="r">20</span></td><td colspan="5" class="bn"><span class="l">19</span><span class="r">15</span></td><td colspan="15" class="bn"><span class="l">14</span><span class="r">0</span></td></tr><tr><td colspan="12" class="fixed">000000000100</td><td colspan="5" class="var">xs1</td><td colspan="15" class="fixed">010000000001111</td></tr></table>
+<p class="meta mono">32-bit &nbsp; match 0x0040200f &nbsp; mask 0xfff07fff</p>
+<h2>Assembly</h2>
+<pre class="asm">cbo.zero (xs1)</pre>
+<h2>Operands</h2><table class='ops'><tr><th>Field</th><th>Bits</th><th>Notes</th></tr>
+<tr><td class='mono'>xs1</td><td class='mono'>19-15</td><td></td></tr>
+</table>
+<h2>Execution Modes</h2><table class='ops'><tr><th>M</th><th>S</th><th>U</th><th>VS</th><th>VU</th></tr><tr><td>always</td><td>sometimes</td><td>sometimes</td><td>sometimes</td><td>sometimes</td></tr></table>
+<p>Access is controlled through <code>menvcfg.CBZE</code>, <code>senvcfg.CBZE</code>, and <code>henvcfg.CBZE</code>. When access is denied, the instruction either raises an <code>Illegal Instruction</code> or <code>Virtual Instruction</code> exception according to the table below.</p>
+<p>!=== .2+h![.rotate]#<code>menvcfg.CBZE</code># .2+h! [.rotate]#<code>senvcfg.CBZE</code># .2+h! [.rotate]#<code>henvcfg.CBZE</code># 4+^.&gt;h! <code>cbo.zero</code> Instruction Behavior .^h! S-mode .^h! U-mode .^h! VS-mode .^h! VU-mode</p>
+<p>! 0 ! - ! - ! <code>Illegal Instruction</code> ! <code>Illegal Instruction</code> ! <code>Virtual Instruction</code> ! <code>Virtual Instruction</code> ! 1 ! 0 ! 0 ! executes  ! <code>Illegal Instruction</code> ! <code>Virtual Instruction</code> ! <code>Virtual Instruction</code> ! 1 ! 1 ! 0 ! executes ! executes ! <code>Virtual Instruction</code> ! <code>Virtual Instruction</code> ! 1 ! 0 ! 1 ! executes ! <code>Illegal Instruction</code> ! executes ! <code>Virtual Instruction</code> ! 1 ! 1 ! 1 ! executes ! executes ! executes ! executes !===</p>
+<h2>Operation</h2>
+<pre class="idl"># Access checks for cbo.zero per envcfg CBZE bits.
+# M-mode always has access.
+
+if (CSR[misa].S == 1) {
+  if (CSR[menvcfg].CBZE == 0) {
+    # menvcfg.CBZE=0: all non-M modes trap
+    if (mode() == PrivilegeMode::S || mode() == PrivilegeMode::U) {
+      raise(ExceptionCode::IllegalInstruction, mode(), $encoding);
+    }
+    if (CSR[misa].H == 1) {
+      if (mode() == PrivilegeMode::VS || mode() == PrivilegeMode::VU) {
+        raise(ExceptionCode::VirtualInstruction, mode(), $encoding);
+      }
+    }
+  } else {
+    # menvcfg.CBZE=1: check lower-level envcfg bits
+    if (mode() == PrivilegeMode::U &amp;&amp; CSR[senvcfg].CBZE == 0) {
+      raise(ExceptionCode::IllegalInstruction, mode(), $encoding);
+    }
+    if (CSR[misa].H == 1) {
+      if (CSR[henvcfg].CBZE == 0) {
+        if (mode() == PrivilegeMode::VS || mode() == PrivilegeMode::VU) {
+          raise(ExceptionCode::VirtualInstruction, mode(), $encoding);
+        }
+      } else if (mode() == PrivilegeMode::VU &amp;&amp; CSR[senvcfg].CBZE == 0) {
+        raise(ExceptionCode::VirtualInstruction, mode(), $encoding);
+      }
+    }
+  }
+}
+
+XReg mask = CACHE_BLOCK_SIZE - 1;
+XReg cache_block_vaddr = X[xs1] &amp; ~mask;
+
+TranslationResult result;
+result = translate(cache_block_vaddr, MemoryOperation::Write, effective_ldst_mode(), $encoding);
+access_check(result.paddr, CACHE_BLOCK_SIZE*8, cache_block_vaddr, MemoryOperation::Write, ExceptionCode::StoreAmoAccessFault, effective_ldst_mode());
+
+cache_block_zero(result.paddr);</pre>
+<p class='dim small'>Written in the UDB's Instruction Definition Language (IDL).</p>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/inst/Zicboz/cbo.zero.yaml">spec/std/isa/inst/Zicboz/cbo.zero.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

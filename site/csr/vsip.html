@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vsip — Virtual Supervisor Interrupt Pending — RISC-V Reference</title>
+<meta name="description" content="Virtual Supervisor Interrupt Pending">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>vsip</h1>
+<p class="sub">Virtual Supervisor Interrupt Pending</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x244</span></td></tr><tr><th>Virtual address</th><td><span class='mono'>0x144</span></td></tr><tr><th>Privilege mode</th><td>VS</td></tr><tr><th>Length</th><td>VSXLEN</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td><a href="../ext/H.html">H</a></td></tr></table>
+<p>The <code>vsip</code> register is a VSXLEN-bit read/write register that is VS-mode’s version of the <code>sip</code> CSR. When V=1, instructions that normally access <code>sip</code> instead access <code>vsip</code>. It holds the pending interrupt status for supervisor-level traps in a virtualized environment.</p>
+<p>However, interrupts directed to HS-level continue to be indicated in the HS-level <code>sip</code> register, not in <code>vsip</code>, when V=1.</p>
+<p>The standard portion (bits 15:0) includes individual interrupt-pending bits.</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='LCOFIP'><td class='mono'>13</td><td class='mono'>LCOFIP</td><td>RW-H</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Local Counter Overflow Interrupt Pending</strong> Indicates an overflow of a local counter. Read-only zero when <code>hideleg.LCOFI == 0</code>, else aliased to <code>sip.LCOFIP</code>.</p><p class='dim small'>Defined by: <a href="../ext/Sscofpmf.html">Sscofpmf</a></p></td></tr>
+<tr id='SEIP'><td class='mono'>9</td><td class='mono'>SEIP</td><td>RW-H</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Supervisor External Interrupt Pending</strong> Indicates a pending external interrupt at the supervisor level. Read-only zero when <code>hideleg.VSEI == 0</code>, else aliased to <code>hip.VSEIP</code>.</p></td></tr>
+<tr id='STIP'><td class='mono'>5</td><td class='mono'>STIP</td><td>RW-H</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Supervisor Timer Interrupt Pending</strong> Indicates a pending timer interrupt at the supervisor level. Read-only zero when <code>hideleg.VSTI == 0</code>, else aliased to <code>hip.VSTIP</code>.</p></td></tr>
+<tr id='SSIP'><td class='mono'>1</td><td class='mono'>SSIP</td><td>RW-H</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Supervisor Software Interrupt Pending</strong> Indicates a pending software interrupt at the supervisor level. Read-only zero when <code>hideleg.VSSI == 0</code>, else aliased to <code>hip.VSSIP</code>.</p></td></tr>
+</table>
+<h2>Software Read</h2><pre class='idl'>XReg result = 0;
+if (CSR[hideleg].VSSI == 1) {
+  result[1] = CSR[hip].VSSIP;
+}
+if (CSR[hideleg].VSTI == 1) {
+  result[5] = CSR[hip].VSTIP;
+}
+if (CSR[hideleg].VSEI == 1) {
+  result[9] = CSR[hip].VSEIP;
+}
+if (implemented?(ExtensionName::Sscofpmf)) {
+  if (CSR[hideleg].LCOFI == 1) {
+    result[13] = CSR[sip].LCOFIP;
+  }
+}
+return result;</pre>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/H/vsip.yaml">spec/std/isa/csr/H/vsip.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

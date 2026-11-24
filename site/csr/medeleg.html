@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>medeleg — Machine Exception Delegation — RISC-V Reference</title>
+<meta name="description" content="Machine Exception Delegation">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>medeleg</h1>
+<p class="sub">Machine Exception Delegation</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x302</span></td></tr><tr><th>Privilege mode</th><td>M</td></tr><tr><th>Length</th><td>64</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td><a href="../ext/S.html">S</a></td></tr></table>
+<p>Controls exception delegation from M-mode to (H)S-mode &lt;%- if ext?(:H) -%&gt; or, in conjunction with <code>hedeleg</code>, to VS-mode &lt;%- end -%&gt; .</p>
+<p>An exception cause is delegated to (H)S-mode when all of the following hold:</p>
+<ul><li>The corresponding field in <code>medeleg</code> is set.</li><li>The current privilege level is not M-mode. &lt;%- if ext?(:H) -%&gt;</li><li>The same field in <code>hedeleg</code> is clear. &lt;%- end -%&gt;</li></ul>
+<p>&lt;%- if ext?(:H) -%&gt; An exception cause is delegated to VS-mode when all of the following hold:</p>
+<ul><li>The corresponding field in <code>medeleg</code> is set.</li><li>The corresponding field in <code>hedeleg</code> is set.</li><li>The current privilege level is not M-mode or HS-mode. &lt;%- end -%&gt;</li></ul>
+<p>Otherwise, an exception cause is handled by M-mode.</p>
+<p>See xref:prose:interrupts.adoc[interrupt documentation] for more details.</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='SGPF'><td class='mono'>23</td><td class='mono'>SGPF</td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[23] ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[23] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p><strong>Store/AMO Guest Page Fault</strong></p>
+<p>Delegates Store/AMO Guest Page Fault exceptions to (H)S-mode. &lt;%- if ext?(:H) -%&gt; Store/AMO Guest Page Fault exceptions <em>cannot be delegated to VS-mode</em>. &lt;%- end -%&gt;</p>
+<p>Exceptions are never taken into a less-privileged mode, regardless of <code>medeleg</code>.</p>
+<p>The handling mode is determined as follows:</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.SGPF</code># 2+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>(H)S-mode</code></p>
+<p>! 0 ! M ! M ! 1 ! M ! HS !===</p><p class='dim small'>Defined by: <a href="../ext/H.html">H</a></p></td></tr>
+<tr id='VI'><td class='mono'>22</td><td class='mono'>VI</td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[22] ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[22] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p><strong>Virtual Instruction</strong></p>
+<p>Delegates Virtual Instruction exceptions to (H)S-mode. &lt;%- if ext?(:H) -%&gt; Virtual Instruction exceptions <em>cannot be delegated to VS-mode</em>. &lt;%- end -%&gt;</p>
+<p>Exceptions are never taken into a less-privileged mode, regardless of <code>medeleg</code>.</p>
+<p>The handling mode is determined as follows:</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.VI</code># 2+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>(H)S-mode</code></p>
+<p>! 0 ! M ! M ! 1 ! M ! HS !===</p><p class='dim small'>Defined by: <a href="../ext/H.html">H</a></p></td></tr>
+<tr id='LGPF'><td class='mono'>21</td><td class='mono'>LGPF</td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[21] ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[21] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p><strong>Load Guest Page Fault</strong></p>
+<p>Delegates Load Guest Page Fault exceptions to (H)S-mode. &lt;%- if ext?(:H) -%&gt; Load Guest Page Fault exceptions <em>cannot be delegated to VS-mode</em>. &lt;%- end -%&gt;</p>
+<p>Exceptions are never taken into a less-privileged mode, regardless of <code>medeleg</code>.</p>
+<p>The handling mode is determined as follows:</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.LGPF</code># 2+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>(H)S-mode</code></p>
+<p>! 0 ! M ! M ! 1 ! M ! HS !===</p><p class='dim small'>Defined by: <a href="../ext/H.html">H</a></p></td></tr>
+<tr id='IGPF'><td class='mono'>20</td><td class='mono'>IGPF</td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[20] ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[20] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p><strong>Instruction Guest Page Fault</strong></p>
+<p>Delegates Instruction Guest Page Fault exceptions to (H)S-mode. &lt;%- if ext?(:H) -%&gt; Instruction Guest Page Fault exceptions <em>cannot be delegated to VS-mode</em>. &lt;%- end -%&gt;</p>
+<p>Exceptions are never taken into a less-privileged mode, regardless of <code>medeleg</code>.</p>
+<p>The handling mode is determined as follows:</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.IGPF</code># 2+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>(H)S-mode</code></p>
+<p>! 0 ! M ! M ! 1 ! M ! HS !===</p><p class='dim small'>Defined by: <a href="../ext/H.html">H</a></p></td></tr>
+<tr id='SPF'><td class='mono'>15</td><td class='mono'>SPF</td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[15] ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[15] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p><strong>Store/AMO Page Fault</strong></p>
+<p>Delegates Store/AMO Page Fault exceptions to (H)S-mode. &lt;%- if ext?(:H) -%&gt; Store/AMO Page Fault exceptions may be further delegated to VS-mode if <code>hedeleg.SPF</code> is also set. &lt;%- end -%&gt;</p>
+<p>Exceptions are never taken into a less-privileged mode, regardless of <code>medeleg</code>.</p>
+<p>The handling mode is determined as follows:</p>
+<p>&lt;%- if ext?(:H) -%&gt;</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.SPF</code># .2+! [.rotate]#<code>hedeleg.SPF</code># 4+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>HS-mode</code> .&gt;h! <code>VS-mode</code> .&gt;h! <code>VU-mode</code></p>
+<p>! 0 ! 0 ! M ! M  ! M  ! M ! 0 ! 1 ! M ! M  ! M  ! M ! 1 ! 0 ! M ! HS ! HS ! HS ! 1 ! 1 ! M ! HS ! VS ! VS !=== &lt;%- else -%&gt;</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.LPF</code># 2+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>S-mode</code></p>
+<p>! 0 ! M ! M ! 1 ! M ! S !=== &lt;%- end -%&gt;</p></td></tr>
+<tr id='LPF'><td class='mono'>13</td><td class='mono'>LPF</td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[13] ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[13] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p><strong>Load Page Fault</strong></p>
+<p>Delegates Load Page Fault exceptions to (H)S-mode. &lt;%- if ext?(:H) -%&gt; Load Page Fault exceptions may be further delegated to VS-mode if <code>hedeleg.LPF</code> is also set. &lt;%- end -%&gt;</p>
+<p>Exceptions are never taken into a less-privileged mode, regardless of <code>medeleg</code>.</p>
+<p>The handling mode is determined as follows:</p>
+<p>&lt;%- if ext?(:H) -%&gt;</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.LPF</code># .2+! [.rotate]#<code>hedeleg.LPF</code># 4+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>HS-mode</code> .&gt;h! <code>VS-mode</code> .&gt;h! <code>VU-mode</code></p>
+<p>! 0 ! 0 ! M ! M  ! M  ! M ! 0 ! 1 ! M ! M  ! M  ! M ! 1 ! 0 ! M ! HS ! HS ! HS ! 1 ! 1 ! M ! HS ! VS ! VS !=== &lt;%- else -%&gt;</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.LPF</code># 2+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>S-mode</code></p>
+<p>! 0 ! M ! M ! 1 ! M ! S !=== &lt;%- end -%&gt;</p></td></tr>
+<tr id='IPF'><td class='mono'>12</td><td class='mono'>IPF</td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[12] ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[12] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p><strong>Instruction Page Fault</strong></p>
+<p>Delegates Instruction Page Fault exceptions to (H)S-mode. &lt;%- if ext?(:H) -%&gt; Instruction Page Fault exceptions may be further delegated to VS-mode if <code>hedeleg.IPF</code> is also set. &lt;%- end -%&gt;</p>
+<p>Exceptions are never taken into a less-privileged mode, regardless of <code>medeleg</code>.</p>
+<p>The handling mode is determined as follows:</p>
+<p>&lt;%- if ext?(:H) -%&gt;</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.IPF</code># .2+! [.rotate]#<code>hedeleg.IPF</code># 4+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>HS-mode</code> .&gt;h! <code>VS-mode</code> .&gt;h! <code>VU-mode</code></p>
+<p>! 0 ! 0 ! M ! M  ! M  ! M ! 0 ! 1 ! M ! M  ! M  ! M ! 1 ! 0 ! M ! HS ! HS ! HS ! 1 ! 1 ! M ! HS ! VS ! VS !=== &lt;%- else -%&gt;</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.IPF</code># 2+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>S-mode</code></p>
+<p>! 0 ! M ! M ! 1 ! M ! S !=== &lt;%- end -%&gt;</p></td></tr>
+<tr id='EM'><td class='mono'>11</td><td class='mono'>EM</td><td>RO</td><td>0</td><td><b></b><p><strong>Environment Call from M-Mode</strong></p>
+<p>An Environment Call from M-mode cannot be delegated, so this is a read-only field.</p>
+<p>All Environment Call from M-mode exceptions are taken by M-mode.</p></td></tr>
+<tr id='EVS'><td class='mono'>10</td><td class='mono'>EVS</td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[10] ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[10] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p><strong>Environment Call from VS-Mode</strong></p>
+<p>Delegates Environment Call from VS-mode exceptions to (H)S-mode. &lt;%- if ext?(:H) -%&gt; Environment Call from S-mode exceptions <em>cannot be delegated to VS-mode</em>. &lt;%- end -%&gt;</p>
+<p>Exceptions are never taken into a less-privileged mode, regardless of <code>medeleg</code>.</p>
+<p>The handling mode is determined as follows:</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.EVS</code># 2+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>(H)S-mode</code></p>
+<p>! 0 ! M ! M ! 1 ! M ! (H)S !===</p><p class='dim small'>Defined by: <a href="../ext/H.html">H</a></p></td></tr>
+<tr id='ES'><td class='mono'>9</td><td class='mono'>ES</td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[9] ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[9] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p><strong>Environment Call from S-Mode</strong></p>
+<p>Delegates Environment Call from S-mode exceptions to (H)S-mode. &lt;%- if ext?(:H) -%&gt; Environment Call from S-mode exceptions <em>cannot be delegated to VS-mode</em>. &lt;%- end -%&gt;</p>
+<p>Exceptions are never taken into a less-privileged mode, regardless of <code>medeleg</code>.</p>
+<p>The handling mode is determined as follows:</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.ES</code># 2+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>(H)S-mode</code></p>
+<p>! 0 ! M ! M ! 1 ! M ! (H)S !===</p></td></tr>
+<tr id='EU'><td class='mono'>8</td><td class='mono'>EU</td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[8] ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[8] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p><strong>Environment Call from U-Mode</strong></p>
+<p>Delegates Environment Call from U-mode exceptions to (H)S-mode. &lt;%- if ext?(:H) -%&gt; Environment Call from U-mode exceptions may be further delegated to VS-mode if <code>hedeleg.EU</code> is also set. &lt;%- end -%&gt;</p>
+<p>Exceptions are never taken into a less-privileged mode, regardless of <code>medeleg</code>.</p>
+<p>The handling mode is determined as follows:</p>
+<p>&lt;%- if ext?(:H) -%&gt;</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.EU</code># .2+! [.rotate]#<code>hedeleg.EU</code># 4+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>HS-mode</code> .&gt;h! <code>VS-mode</code> .&gt;h! <code>VU-mode</code></p>
+<p>! 0 ! 0 ! M ! M  ! M  ! M ! 0 ! 1 ! M ! M  ! M  ! M ! 1 ! 0 ! M ! HS ! HS ! HS ! 1 ! 1 ! M ! HS ! VS ! VS !=== &lt;%- else -%&gt;</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.EU</code># 2+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>S-mode</code></p>
+<p>! 0 ! M ! M ! 1 ! M ! S !=== &lt;%- end -%&gt;</p></td></tr>
+<tr id='SAF'><td class='mono'>7</td><td class='mono'>SAF</td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[7] ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[7] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p><strong>Store/AMO Access Fault</strong></p>
+<p>Delegates Store/AMO Access Fault exceptions to (H)S-mode. &lt;%- if ext?(:H) -%&gt; Store/AMO Access Fault exceptions may be further delegated to VS-mode if <code>hedeleg.SAM</code> is also set. &lt;%- end -%&gt;</p>
+<p>Exceptions are never taken into a less-privileged mode, regardless of <code>medeleg</code>.</p>
+<p>The handling mode is determined as follows:</p>
+<p>&lt;%- if ext?(:H) -%&gt;</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.SAF</code># .2+! [.rotate]#<code>hedeleg.SAF</code># 4+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>HS-mode</code> .&gt;h! <code>VS-mode</code> .&gt;h! <code>VU-mode</code></p>
+<p>! 0 ! 0 ! M ! M  ! M  ! M ! 0 ! 1 ! M ! M  ! M  ! M ! 1 ! 0 ! M ! HS ! HS ! HS ! 1 ! 1 ! M ! HS ! VS ! VS !=== &lt;%- else -%&gt;</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.SAF</code># 2+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>S-mode</code></p>
+<p>! 0 ! M ! M ! 1 ! M ! S !=== &lt;%- end -%&gt;</p></td></tr>
+<tr id='SAM'><td class='mono'>6</td><td class='mono'>SAM</td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[6] ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[6] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p><strong>Store/AMO Address Misaligned</strong></p>
+<p>Delegates Store/AMO Address Misaligned exceptions to (H)S-mode. &lt;%- if ext?(:H) -%&gt; Store/AMO Address Misaligned exceptions may be further delegated to VS-mode if <code>hedeleg.SAM</code> is also set. &lt;%- end -%&gt;</p>
+<p>Exceptions are never taken into a less-privileged mode, regardless of <code>medeleg</code>.</p>
+<p>Note that because the implementation supports misaligned stores and misaligned AMOs (or no AMOs), this exception will never occur. Even so, the writable bit should be presented anyway.</p>
+<p>The handling mode is determined as follows:</p>
+<p>&lt;%- if ext?(:H) -%&gt;</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.SAM</code># .2+! [.rotate]#<code>hedeleg.SAM</code># 4+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>HS-mode</code> .&gt;h! <code>VS-mode</code> .&gt;h! <code>VU-mode</code></p>
+<p>! 0 ! 0 ! M ! M  ! M  ! M ! 0 ! 1 ! M ! M  ! M  ! M ! 1 ! 0 ! M ! HS ! HS ! HS ! 1 ! 1 ! M ! HS ! VS ! VS !=== &lt;%- else -%&gt;</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.SAM</code># 2+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>S-mode</code></p>
+<p>! 0 ! M ! M ! 1 ! M ! S !=== &lt;%- end -%&gt;</p></td></tr>
+<tr id='LAF'><td class='mono'>5</td><td class='mono'>LAF</td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[5] ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[5] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p><strong>Load Access Fault</strong></p>
+<p>Delegates Load Access Fault exceptions to (H)S-mode. &lt;%- if ext?(:H) -%&gt; Load Access Fault exceptions may be further delegated to VS-mode if <code>hedeleg.LAF</code> is also set. &lt;%- end -%&gt;</p>
+<p>Exceptions are never taken into a less-privileged mode, regardless of <code>medeleg</code>.</p>
+<p>The handling mode is determined as follows:</p>
+<p>&lt;%- if ext?(:H) -%&gt;</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.LAF</code># .2+! [.rotate]#<code>hedeleg.LAF</code># 4+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>HS-mode</code> .&gt;h! <code>VS-mode</code> .&gt;h! <code>VU-mode</code></p>
+<p>! 0 ! 0 ! M ! M  ! M  ! M ! 0 ! 1 ! M ! M  ! M  ! M ! 1 ! 0 ! M ! HS ! HS ! HS ! 1 ! 1 ! M ! HS ! VS ! VS !=== &lt;%- else -%&gt;</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.LAF</code># 2+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>S-mode</code></p>
+<p>! 0 ! M ! M ! 1 ! M ! S !=== &lt;%- end -%&gt;</p></td></tr>
+<tr id='LAM'><td class='mono'>4</td><td class='mono'>LAM</td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[4] ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[4] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p><strong>Load Address Misaligned</strong></p>
+<p>Delegates Load Address Misaligned exceptions to (H)S-mode. &lt;%- if ext?(:H) -%&gt; Load Address Misaligned exceptions may be further delegated to VS-mode if <code>hedeleg.LAM</code> is also set. &lt;%- end -%&gt;</p>
+<p>Exceptions are never taken into a less-privileged mode, regardless of <code>medeleg</code>.</p>
+<p>Note that because this implementation supports misaligned loads, this exception will never occur. However, the writable bit should be presented anyway.</p>
+<p>The handling mode is determined as follows:</p>
+<p>&lt;%- if ext?(:H) -%&gt;</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.LAM</code># .2+! [.rotate]#<code>hedeleg.LAM</code># 4+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>HS-mode</code> .&gt;h! <code>VS-mode</code> .&gt;h! <code>VU-mode</code></p>
+<p>! 0 ! 0 ! M ! M  ! M  ! M ! 0 ! 1 ! M ! M  ! M  ! M ! 1 ! 0 ! M ! HS ! HS ! HS ! 1 ! 1 ! M ! HS ! VS ! VS !=== &lt;%- else -%&gt;</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.LAM</code># 2+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>S-mode</code></p>
+<p>! 0 ! M ! M ! 1 ! M ! S !=== &lt;%- end -%&gt;</p></td></tr>
+<tr id='B'><td class='mono'>3</td><td class='mono'>B</td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[3] ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[3] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p><strong>Breakpoint</strong></p>
+<p>Delegates Breakpoint exceptions to (H)S-mode. &lt;%- if ext?(:H) -%&gt; Breakpoint exceptions may be further delegated to VS-mode if <code>hedeleg.B</code> is also set. &lt;%- end -%&gt;</p>
+<p>Exceptions are never taken into a less-privileged mode, regardless of <code>medeleg</code>.</p>
+<p>The handling mode is determined as follows:</p>
+<p>&lt;%- if ext?(:H) -%&gt;</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.B</code># .2+! [.rotate]#<code>hedeleg.B</code># 4+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>HS-mode</code> .&gt;h! <code>VS-mode</code> .&gt;h! <code>VU-mode</code></p>
+<p>! 0 ! 0 ! M ! M  ! M  ! M ! 0 ! 1 ! M ! M  ! M  ! M ! 1 ! 0 ! M ! HS ! HS ! HS ! 1 ! 1 ! M ! HS ! VS ! VS !=== &lt;%- else -%&gt;</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.B</code># 2+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>S-mode</code></p>
+<p>! 0 ! M ! M ! 1 ! M ! S !=== &lt;%- end -%&gt;</p></td></tr>
+<tr id='II'><td class='mono'>2</td><td class='mono'>II</td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[2] ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[2] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p><strong>Illegal Instruction</strong></p>
+<p>Delegates Illegal Instruction exceptions to (H)S-mode. &lt;%- if ext?(:H) -%&gt; Illegal Instruction exceptions may be further delegated to VS-mode if <code>hedeleg.II</code> is also set. &lt;%- end -%&gt;</p>
+<p>Exceptions are never taken into a less-privileged mode, regardless of <code>medeleg</code>.</p>
+<p>The handling mode is determined as follows:</p>
+<p>&lt;%- if ext?(:H) -%&gt;</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.II</code># .2+! [.rotate]#<code>hedeleg.II</code># 4+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>HS-mode</code> .&gt;h! <code>VS-mode</code> .&gt;h! <code>VU-mode</code></p>
+<p>! 0 ! 0 ! M ! M  ! M  ! M ! 0 ! 1 ! M ! M  ! M  ! M ! 1 ! 0 ! M ! HS ! HS ! HS ! 1 ! 1 ! M ! HS ! VS ! VS !=== &lt;%- else -%&gt;</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.II</code># 2+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>S-mode</code></p>
+<p>! 0 ! M ! M ! 1 ! M ! S !=== &lt;%- end -%&gt;</p></td></tr>
+<tr id='IAF'><td class='mono'>1</td><td class='mono'>IAF</td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[1] ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[1] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p><strong>Instruction Access Fault</strong></p>
+<p>Delegates Instruction Access Fault exceptions to (H)S-mode. &lt;%- if ext?(:H) -%&gt; Instruction Access Fault exceptions may be further delegated to VS-mode if <code>hedeleg.IAM</code> is also set. &lt;%- end -%&gt;</p>
+<p>Exceptions are never taken into a less-privileged mode, regardless of <code>medeleg</code>.</p>
+<p>The handling mode is determined as follows:</p>
+<p>&lt;%- if ext?(:H) -%&gt;</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.IAF</code># .2+! [.rotate]#<code>hedeleg.IAF</code># 4+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>HS-mode</code> .&gt;h! <code>VS-mode</code> .&gt;h! <code>VU-mode</code></p>
+<p>! 0 ! 0 ! M ! M  ! M  ! M ! 0 ! 1 ! M ! M  ! M  ! M ! 1 ! 0 ! M ! HS ! HS ! HS ! 1 ! 1 ! M ! HS ! VS ! VS !=== &lt;%- else -%&gt;</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.IAF</code># 2+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>S-mode</code></p>
+<p>! 0 ! M ! M ! 1 ! M ! S !=== &lt;%- end -%&gt;</p></td></tr>
+<tr id='IAM'><td class='mono'>0</td><td class='mono'>IAM</td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[0] ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return MEDELEG_DELEGATABLE[0] ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p><strong>Instruction Address Misaligned</strong></p>
+<p>Delegates Instruction Address Misaligned exceptions to (H)S-mode. &lt;%- if ext?(:H) -%&gt; Instruction Address Misaligned exceptions may be further delegated to VS-mode if <code>hedeleg.IAM</code> is also set. &lt;%- end -%&gt;</p>
+<p>Exceptions are never taken into a less-privileged mode, regardless of <code>medeleg</code>.</p>
+<p>The handling mode is determined as follows:</p>
+<p>&lt;%- if ext?(:H) -%&gt;</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.IAM</code># .2+! [.rotate]#<code>hedeleg.IAM</code># 4+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>HS-mode</code> .&gt;h! <code>VS-mode</code> .&gt;h! <code>VU-mode</code></p>
+<p>! 0 ! 0 ! M ! M  ! M  ! M ! 0 ! 1 ! M ! M  ! M  ! M ! 1 ! 0 ! M ! HS ! HS ! HS ! 1 ! 1 ! M ! HS ! VS ! VS !=== &lt;%- else -%&gt;</p>
+<p>!=== .2+! [.rotate]#<code>medeleg.IAM</code># 2+^.&gt;! Current Mode .&gt;h! <code>M-mode</code> .&gt;h! <code>S-mode</code></p>
+<p>! 0 ! M ! M ! 1 ! M ! S !=== &lt;%- end -%&gt;</p></td></tr>
+</table>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/medeleg.yaml">spec/std/isa/csr/medeleg.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

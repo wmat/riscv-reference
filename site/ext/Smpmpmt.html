@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smpmpmt extension — RISC-V Reference</title>
+<meta name="description" content="PMP-based Memory Types Extension">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>Smpmpmt</h1>
+<p class="sub">PMP-based Memory Types Extension</p>
+<table class='ops'><tr><th>Version</th><th>State</th><th>Ratified</th></tr><tr><td>0.6</td><td>frozen</td><td></td></tr></table>
+<p>The Smpmpmt extension provides a mechanism analogous to Svpbmt but associated with the PMP registers rather than page-table entries. A new WARL field, MT (Memory Type), is added in the unallocated bits 6--5 in each PMP configuration register. The MT field of the lowest-numbered PMP register that an access matches, following the existing PMP address-matching rules, overrides the PMAs for that access. If an access matches no PMP registers, or if the MT field of the matching PMP register contains the value PMA, then the access proceeds as though the Smpmpmt extension were not implemented.</p>
+<p>NOTE: The permissions checks associated with a PMP register are unrelated to whether an access is considered to match a PMP register. For example, even though a PMP register with its L bit clear does not enforce its permissions checks on M-mode accesses, M-mode accesses within the address range of that PMP register are still considered to match. Hence, that PMP register&#x27;s MT field takes effect for matching M-mode accesses.</p>
+<p>The MT field is encoded as shown below. The encoding is identical to that of the PBMT field, and the meaning of each type is as specified by the Svpbmt extension. Refer to that specification for the semantics of each type.</p>
+<p>The MT field encoding is identical to Svpbmt&#x27;s PBMT field:</p>
+<ul><li>0 (PMA): No override; use platform PMAs.</li><li>1 (NC): Non-cacheable, idempotent, weakly-ordered (RVWMO) main memory.</li><li>2 (IO): Non-cacheable, non-idempotent, strongly-ordered (I/O ordering) I/O.</li><li>3: Reserved for future standard use.</li></ul>
+<p>The PMP-based memory types compose with the page-based memory types as follows. First, the PMP-based memory types override the PMAs, producing an intermediate set of attributes. Then, supervisor-level memory attributes (e.g. the page-based attributes described in the Svpbmt specification) override the intermediate attributes to produce a final set of attributes. As with Svpbmt, it is implementation-defined whether PMP-based memory types override additional PMAs not explicitly listed in the table above.</p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

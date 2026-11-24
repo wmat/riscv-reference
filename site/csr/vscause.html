@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vscause — Virtual Supervisor Cause — RISC-V Reference</title>
+<meta name="description" content="Virtual Supervisor Cause">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>vscause</h1>
+<p class="sub">Virtual Supervisor Cause</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x242</span></td></tr><tr><th>Virtual address</th><td><span class='mono'>0x142</span></td></tr><tr><th>Privilege mode</th><td>VS</td></tr><tr><th>Length</th><td>VSXLEN</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td><a href="../ext/H.html">H</a></td></tr></table>
+<p>Reports the cause of the latest exception taken in VS-mode.</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='INT'><td class='mono'><span class='dim'>RV32</span> 31<br><span class='dim'>RV64</span> 63</td><td class='mono'>INT</td><td>RW-RH</td><td>UNDEFINED_LEGAL</td><td><b></b><p>Written by hardware when a trap is taken into VS-mode.</p>
+<p>When set, the last exception was caused by an asynchronous Interrupt.</p>
+<p><code>vscause.INT</code> is writable.</p>
+<p>If <code>vscause</code> is written with an undefined cause (combination of <code>vscause.INT</code> and <code>vscause.CODE</code>), an <code>Illegal Instruction</code> exception occurs.</p>
+<p>If <code>vscause</code> is written with an undefined cause (combination of <code>vscause.INT</code> and <code>vscause.CODE</code>), neither <code>vscause.INT</code> nor <code>vscause.CODE</code> are modified.</p></td></tr>
+<tr id='CODE'><td class='mono'><span class='dim'>RV32</span> 30-0<br><span class='dim'>RV64</span> 62-0</td><td class='mono'>CODE</td><td>RW-RH</td><td>UNDEFINED_LEGAL</td><td><b></b><p>Written by hardware when a trap is taken into VS-mode.</p>
+<p>Holds the interrupt or exception code for the last taken trap.</p>
+<p><code>vscause.CODE</code> is writable.</p>
+<p>If <code>vscause</code> is written with an undefined cause (combination of <code>vscause.INT</code> and <code>vscause.CODE</code>), an <code>Illegal Instruction</code> exception occurs.</p>
+<p>If <code>vscause</code> is written with an undefined cause (combination of <code>vscause.INT</code> and <code>vscause.CODE</code>), neither <code>vscause.INT</code> nor <code>vscause.CODE</code> are modified.</p>
+<p>Valid interrupt codes are:</p>
+<p>!=== &lt;%- implemented_interrupt_codes.sort_by { |code| code.num }.each do |code| -%&gt; ! &lt;%= code.num %&gt; ! &lt;%= code.name %&gt; &lt;%- end -%&gt; !===</p>
+<p>Valid exception codes are:</p>
+<p>!=== &lt;%- implemented_exception_codes.sort_by { |code| code.num }.each do |code| -%&gt; ! &lt;%= code.num %&gt; ! &lt;%= code.name %&gt; &lt;%- end -%&gt; !===</p></td></tr>
+</table>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/vscause.yaml">spec/std/isa/csr/vscause.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>

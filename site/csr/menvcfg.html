@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>menvcfg — Machine Environment Configuration — RISC-V Reference</title>
+<meta name="description" content="Machine Environment Configuration">
+<link rel="stylesheet" href="../static/style.css">
+<script>window.SITE_ROOT = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/search.js"></script>
+</head>
+<body>
+<nav class="top"><a href="../index.html">← Home</a><span class="sp"></span><div class="search"><input type="search" placeholder="Search instructions, CSRs, extensions… (or paste an encoding, e.g. 0x00b50533)" autocomplete="off" spellcheck="false" aria-label="Search"><ul class="results" hidden></ul></div></nav>
+<main>
+<h1>menvcfg</h1>
+<p class="sub">Machine Environment Configuration</p>
+<table class='kv'><tr><th>Address</th><td><span class='mono'>0x30a</span></td></tr><tr><th>Privilege mode</th><td>M</td></tr><tr><th>Length</th><td>64</td></tr><tr><th>Writable</th><td>yes</td></tr><tr><th>Defined by</th><td>(<a href="../ext/Sm.html">Sm</a> <span class='dim'>&gt;=1.12</span> and <a href="../ext/U.html">U</a>)</td></tr></table>
+<p>Contains fields that control certain characteristics of the execution environment for modes less privileged than M-mode.</p>
+<p>The <code>menvcfg</code> CSR controls certain characteristics of the execution environment for modes less privileged than M.</p>
+<p>If bit FIOM (Fence of I/O implies Memory) is set to one in <code>menvcfg</code>, FENCE instructions executed in modes less privileged than M are modified so the requirement to order accesses to device I/O implies also the requirement to order main memory accesses. menvcfg-FIOM details the modified interpretation of FENCE instruction bits PI, PO, SI, and SO for modes less privileged than M when FIOM=1.</p>
+<p>Similarly, for modes less privileged than M when FIOM=1, if an atomic instruction that accesses a region ordered as device I/O has its <em>aq</em> and/or <em>rl</em> bit set, then that instruction is ordered as though it accesses both device I/O and memory.</p>
+<p>If S-mode is not supported, or if <code>satp</code>.MODE is read-only zero (always Bare), the implementation may make FIOM read-only zero.</p>
+<p>.Modified interpretation of FENCE predecessor and successor sets for modes less privileged than M when FIOM=1.</p>
+<p>!=== !Instruction bit |Meaning when set !PI + PO !Predecessor device input and memory reads (PR implied) + Predecessor device output and memory writes (PW implied) !SI + SO !Successor device input and memory reads (SR implied) + Successor device output and memory writes (SW implied) !===</p>
+<p class='admon'><b>Note</b></p>
+<p>Bit FIOM is needed in <code>menvcfg</code> so M-mode can emulate the <code>H</code> (hypervisor) extension, which has an equivalent FIOM bit in the hypervisor CSR <code>henvcfg</code>.</p>
+<p>The PBMTE bit controls whether the Svpbmt extension is available for use in S-mode and G-stage address translation (i.e., for page tables pointed to by <code>satp</code> or <code>hgatp</code>). When PBMTE=1, Svpbmt is available for S-mode and G-stage address translation. When PBMTE=0, the implementation behaves as though Svpbmt were not implemented. If Svpbmt is not implemented, PBMTE is read-only zero. Furthermore, for implementations with the hypervisor extension, <code>henvcfg</code>.PBMTE is read-only zero if <code>menvcfg</code>.PBMTE is zero.</p>
+<p>After changing <code>menvcfg</code>.PBMTE, executing an SFENCE.VMA instruction with <em>rs1</em>=<code>x0</code> and <em>rs2</em>=<code>x0</code> suffices to synchronize address-translation caches with respect to the altered interpretation of page-table entries&#x27; PBMT fields. See hyp-mm-fences for additional synchronization requirements when the hypervisor extension is implemented.</p>
+<p>If the Svadu extension is implemented, the ADUE bit controls whether hardware updating of PTE A/D bits is enabled for S-mode and G-stage address translations. When ADUE=1, hardware updating of PTE A/D bits is enabled during S-mode address translation, and the implementation behaves as though the Svade extension were not implemented for S-mode address translation. When the hypervisor extension is implemented, if ADUE=1, hardware updating of PTE A/D bits is enabled during G-stage address translation, and the implementation behaves as though the Svade extension were not implemented for G-stage address translation. When ADUE=0, the implementation behaves as though Svade were implemented for S-mode and G-stage address translation. If Svadu is not implemented, ADUE is read-only zero. Furthermore, for implementations with the hypervisor extension, <code>henvcfg</code>.ADUE is read-only zero if <code>menvcfg</code>.ADUE is zero.</p>
+<p>NOTE: The Svade extension requires page-fault exceptions be raised when PTE A/D bits need be set, hence Svade is implemented when ADUE=0.</p>
+<p>The definition of the CDE field is furnished by the Smcdeleg extension.</p>
+<p>The definition of the STCE field is furnished by the Sstc extension.</p>
+<p>The definition of the CBZE field is furnished by the Zicboz extension.</p>
+<p>The definitions of the CBCFE and CBIE fields are furnished by the Zicbom extension.</p>
+<p>The definition of the PMM field will be furnished by the forthcoming Smnpm extension. Its allocation within <code>menvcfg</code> may change prior to the ratification of that extension.</p>
+<p>The Zicfilp extension adds the <code>LPE</code> field in <code>menvcfg</code>. When the <code>LPE</code> field is set to 1 and S-mode is implemented, the Zicfilp extension is enabled in S-mode. If <code>LPE</code> field is set to 1 and S-mode is not implemented, the Zicfilp extension is enabled in U-mode. When the <code>LPE</code> field is 0, the Zicfilp extension is not enabled in S-mode, and the following rules apply to S-mode. If the <code>LPE</code> field is 0 and S-mode is not implemented, then the same rules apply to U-mode.</p>
+<ul><li>The hart does not update the <code>ELP</code> state; it remains as <code>NO_LP_EXPECTED</code>.</li><li>The <code>LPAD</code> instruction operates as a no-op.</li></ul>
+<p>The Zicfiss extension adds the <code>SSE</code> field to <code>menvcfg</code>. When the <code>SSE</code> field is set to 1 the Zicfiss extension is activated in S-mode. When <code>SSE</code> field is 0, the following rules apply to privilege modes that are less than M:</p>
+<ul><li>32-bit Zicfiss instructions will revert to their behavior as defined by Zimop.</li><li>16-bit Zicfiss instructions will revert to their behavior as defined by Zcmop.</li><li>The <code>pte.xwr=010b</code> encoding in VS/S-stage page tables becomes reserved.</li><li>The <code>henvcfg.SSE</code> and <code>senvcfg.SSE</code> fields will read as zero and are read-only.</li><li><code>SSAMOSWAP.W/D</code> raises an illegal-instruction exception.</li></ul>
+<p>The Ssdbltrp extension adds the double-trap-enable (<code>DTE</code>) field in <code>menvcfg</code>. When <code>menvcfg.DTE</code> is zero, the implementation behaves as though Ssdbltrp is not implemented. When Ssdbltrp is not implemented <code>sstatus.SDT</code>, <code>vsstatus.SDT</code>, and <code>henvcfg.DTE</code> bits are read-only zero.</p>
+<p>When XLEN=32, <code>menvcfgh</code> is a 32-bit read/write register that aliases bits 63:32 of <code>menvcfg</code>. The <code>menvcfgh</code> register does not exist when XLEN=64.</p>
+<p>If U-mode is not supported, then registers <code>menvcfg</code> and <code>menvcfgh</code> do not exist.</p>
+<h2>Fields</h2><table class='ops fields'><tr><th>Bits</th><th>Field</th><th>Type</th><th>Reset</th><th>Description</th></tr>
+<tr id='STCE'><td class='mono'>63</td><td class='mono'>STCE</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>STimecmp Enable</strong></p>
+<p>When set, <code>stimecmp</code> is operational.</p>
+<p>When clear, <code>stimecmp</code> access in a mode other than M-mode raises an <code>Illegal Instruction</code> trap. S-mode timer interrupts will not be generated when clear, and <code>mip</code> and <code>sip</code> revert to their prior behavior without <code>Sstc</code>.</p><p class='dim small'>Defined by: <a href="../ext/Sstc.html">Sstc</a></p></td></tr>
+<tr id='PBMTE'><td class='mono'>62</td><td class='mono'>PBMTE</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Page Based Memory Type Enable</strong></p>
+<p>The PBMTE bit controls whether the Svpbmt extension is available for use in S-mode&lt;% if ext?(:H) %&gt;and G-stage&lt;% end %&gt; address translation (i.e., for page tables pointed to by satp&lt;% if ext?(:H) %&gt; or hgatp&lt;% end %&gt;). When PBMTE=1, Svpbmt is available for S-mode &lt;% if ext?(:H) %&gt; and G-stage &lt;% end %&gt; address translation. When PBMTE=0, the implementation behaves as though Svpbmt were not implemented. If Svpbmt is not implemented, PBMTE is read-only zero.</p>
+<p>&lt;% if ext?(:H) %&gt; Furthermore, henvcfg.PBMTE is read-only zero if menvcfg.PBMTE is zero. &lt;% end %&gt;</p>
+<p>After changing <code>menvcfg.PBMTE</code>, executing an <code>sfence.vma</code> instruction with <em>rs1</em>=<em>x0</em> and <em>rs2</em>=<em>x0</em> suffices to synchronize address-translation caches with respect to the altered interpretation of page-table entries&#x27; PBMT fields.</p><p class='dim small'>Defined by: <a href="../ext/Svpbmt.html">Svpbmt</a></p></td></tr>
+<tr id='ADUE'><td class='mono'>61</td><td class='mono'>ADUE</td><td><details><summary>computed</summary><pre class='idl'>return (implemented?(ExtensionName::Svadu)) ? CsrFieldType::RW : CsrFieldType::RO;</pre></details></td><td><details><summary>computed</summary><pre class='idl'>return (implemented?(ExtensionName::Svadu)) ? UNDEFINED_LEGAL : 0;</pre></details></td><td><b></b><p>If the Svadu extension is implemented, the ADUE bit controls whether hardware updating of PTE A/D bits is enabled for S-mode and G-stage address translations. When ADUE=1, hardware updating of PTE A/D bits is enabled during S-mode address translation, and the implementation behaves as though the Svade extension were not implemented for S-mode address translation.</p>
+<p>When the hypervisor extension is implemented, if ADUE=1, hardware updating of PTE A/D bits is enabled during G-stage address translation, and the implementation behaves as though the Svade extension were not implemented for G-stage address translation. When ADUE=0, the implementation behaves as though Svade were implemented for S-mode and G-stage address translation.</p>
+<p>If Svadu is not implemented, ADUE is read-only zero.</p>
+<p>Furthermore, for implementations with the hypervisor extension, henvcfg.ADUE is read-only zero if menvcfg.ADUE is zero.</p><p class='dim small'>Defined by: <a href="../ext/Svadu.html">Svadu</a></p></td></tr>
+<tr id='CDE'><td class='mono'>60</td><td class='mono'>CDE</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Counter Delegation Enable</strong></p>
+<p>If the Smcdeleg extension is implemented, the CDE (Counter Delegation Enable) bit controls whether Zicntr and Zihpm counters can be delegated to S-mode. When CDE=1, the Smcdeleg extension is enabled, see smcdeleg. When CDE=0, the Smcdeleg and Ssccfg extensions appear to be not implemented. If Smcdeleg is not implemented, CDE is read-only zero.</p><p class='dim small'>Defined by: <a href="../ext/Smcdeleg.html">Smcdeleg</a></p></td></tr>
+<tr id='CBZE'><td class='mono'>7</td><td class='mono'>CBZE</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Cache Block Zero instruction Enable</strong></p>
+<p>Enables the execution of the cache block zero instruction, <code>CBO.ZERO</code>, &lt;% if ext?(:S) %&gt; in S-mode &lt;% elsif ext?(:U) %&gt; in U-mode &lt;% end %&gt;.</p>
+<ul><li><code>0</code>: The instruction raises an illegal instruction or virtual instruction exception</li><li><code>1</code>: The instruction is executed</li></ul><p class='dim small'>Defined by: <a href="../ext/Zicboz.html">Zicboz</a></p></td></tr>
+<tr id='CBCFE'><td class='mono'>6</td><td class='mono'>CBCFE</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Cache Block Clean and Flush instruction Enable</strong></p>
+<p>Enables the execution of the cache block clean instruction, <code>CBO.CLEAN</code>, and the cache block flush instruction, <code>CBO.FLUSH</code>, &lt;% if ext?(:S) %&gt; in S-mode &lt;% elsif ext?(:U) %&gt; in U-mode &lt;% end %&gt;.</p>
+<ul><li><code>0</code>: The instruction raises an illegal instruction or virtual instruction exception</li><li><code>1</code>: The instruction is executed</li></ul><p class='dim small'>Defined by: <a href="../ext/Zicbom.html">Zicbom</a></p></td></tr>
+<tr id='CBIE'><td class='mono'>5-4</td><td class='mono'>CBIE</td><td>RW-R</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Cache Block Invalidate instruction Enable</strong></p>
+<p>Enables the execution of the cache block invalidate instruction, <code>CBO.INVAL</code>, &lt;% if ext?(:S) %&gt; in S-mode &lt;% elsif ext?(:U) %&gt; in U-mode &lt;% end %&gt;.</p>
+<ul><li><code>00</code>: The instruction raises an illegal instruction or virtual instruction exception</li><li><code>01</code>: The instruction is executed and performs a flush operation</li><li><code>10</code>: <em>Reserved</em></li><li><code>11</code>: The instruction is executed and performs an invalidate operation</li></ul><p class='dim small'>Defined by: <a href="../ext/Zicbom.html">Zicbom</a></p></td></tr>
+<tr id='SSE'><td class='mono'>3</td><td class='mono'>SSE</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Shadow Stack Enable</strong></p>
+<p>When the SSE field is set to 1 the Zicfiss extension isactivated in S-mode. When SSE field is 0, the following rules apply to privilege modes that are less than M:</p>
+<ul><li>32-bit Zicfiss instructions will revert to their behavior as defined by Zimop.</li></ul>
+<ul><li>16-bit Zicfiss instructions will revert to their behavior as defined by Zcmop.</li></ul>
+<ul><li>The pte.xwr=010b encoding in VS/S-stage page tables becomes reserved.</li></ul>
+<ul><li>SSAMOSWAP.W/D raises an illegal-instruction exception.</li></ul>
+<p>When menvcfg.SSE is 0, the henvcfg.SSE and senvcfg.SSE fields are read-only zero.</p><p class='dim small'>Defined by: <a href="../ext/Zicfiss.html">Zicfiss</a></p></td></tr>
+<tr id='LPE'><td class='mono'>2</td><td class='mono'>LPE</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Landing Pad Enable</strong></p>
+<p>When the LPE field is set to 1 and S-mode is implemented, the Zicfilp extension is enabled in S-mode. If the LPE field is set to 1 and S-mode is not implemented, the Zicfilp extension is enabled in U-mode. When the LPE field is 0, the Zicfilp extension is not enabled in S-mode (or U-mode if S-mode is not implemented), and the following rules apply:</p>
+<ul><li>The hart does not update the <code>ELP</code> state; it remains as <code>NO_LP_EXPECTED</code>.</li><li>The <code>LPAD</code> instruction operates as a no-op.</li></ul><p class='dim small'>Defined by: <a href="../ext/Zicfilp.html">Zicfilp</a></p></td></tr>
+<tr id='FIOM'><td class='mono'>0</td><td class='mono'>FIOM</td><td>RW</td><td>UNDEFINED_LEGAL</td><td><b></b><p><strong>Fence of I/O implies Memory</strong></p>
+<p>When <code>menvcfg.FIOM</code> is set, FENCE instructions ordering I/O regions also implicitly order memory regions when executed in any mode less privileged than M-mode.</p>
+<p>!=== !Instruction bit !Meaning when set !PI + PO !Predecessor device input and memory reads (PR implied) + Predecessor device output and memory writes (PW implied) !SI + SO !Successor device input and memory reads (SR implied) + Successor device output and memory writes (SW implied) !===</p>
+<p>Similarly, for modes less privileged than M when FIOM=1, if an atomic instruction that accesses a region ordered as device I/O has its <em>aq</em> and/or <em>rl</em> bit set, then that instruction is ordered as though it accesses both device I/O and memory.</p></td></tr>
+</table>
+<p class="dim small">Source: <a href="https://github.com/riscv/riscv-unified-db/blob/5d1ded1f93ab36d3bb6720880a3d12d1d5a8c67e/spec/std/isa/csr/menvcfg.yaml">spec/std/isa/csr/menvcfg.yaml</a></p>
+</main>
+<footer>
+<hr>
+<p>Generated from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database</a>
+at commit <code>5d1ded1f93</code> (2026-11-19). Instruction and register data © its contributors,
+licensed under BSD-3-Clause-Clear / CC-BY-4.0. This is a community resource and is not an official
+RISC-V International publication; the <a href="https://docs.riscv.org/">ratified specifications</a> are authoritative.</p>
+</footer>
+</body>
+</html>
